@@ -1,0 +1,7 @@
+site_id,site_name,region,policy,crew
+S01,Riverside,North,planned,A
+S02,Hillcrest,North,planned,A
+S03,Eastfield,Central,mixed,B
+S04,Southbank,South,reactive,B
+S05,Westmoor,West,reactive,C
+S06,Northgate,North,planned,C

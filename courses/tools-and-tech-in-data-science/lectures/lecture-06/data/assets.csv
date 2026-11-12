@@ -1,0 +1,11 @@
+asset_id,site_id,asset_type,model,commissioned_on,status
+P01,S01,raw_water_pump,NW-450,2019-05-19,in_service
+P02,S01,booster_pump,NB-220,2021-07-27,in_service
+P03,S01,transfer_pump,NT-310,2024-01-13,in_service
+P04,S02,raw_water_pump,NW-450,2020-06-22,in_service
+P05,S02,booster_pump,NB-220,2022-12-09,in_service
+P06,S03,transfer_pump,NT-310,2024-07-31,in_service
+P07,S03,booster_pump,NB-260,2025-02-16,in_service
+P08,S04,raw_water_pump,NW-500,2025-07-06,in_service
+P09,S04,transfer_pump,NT-340,2025-11-03,in_service
+P10,S04,booster_pump,NB-260,2026-03-03,commissioning

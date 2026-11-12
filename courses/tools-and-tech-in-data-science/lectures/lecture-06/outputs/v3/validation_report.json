@@ -1,0 +1,51 @@
+{
+  "notebook": {
+    "cells": 37,
+    "code_cells": 25,
+    "errors": 0,
+    "sha256": "389e90fca94effc8e5a37f0dd3aeb32212b9a087a1c24103e58973bb8125611d"
+  },
+  "data": {
+    "files": 8,
+    "tables": {
+      "sites": 4,
+      "assets": 10,
+      "sensors": 22,
+      "deployments": 26,
+      "readings": 1932,
+      "events": 48,
+      "sensor_limits": 3
+    },
+    "accounting": {
+      "potential_sensor_days": 1980,
+      "present_unique_keys": 1926,
+      "absent_sensor_days": 54,
+      "raw_rows": 1932,
+      "duplicate_copies": 6,
+      "invalid_rows": 8,
+      "suspect_rows": 14,
+      "clean_rows": 1904,
+      "portable_raw_rows": 168,
+      "asset_only_join_rows": 2268,
+      "join_explosion_rows": 336
+    }
+  },
+  "outputs": {
+    "cohort_rows": 1904,
+    "site_day_rows": 831,
+    "queries": 22,
+    "parquet_rows": 1904
+  },
+  "assets": {
+    "assets": 18,
+    "notebook": "Lecture 6/lecture_6_v3.ipynb"
+  },
+  "slides": {
+    "file": "outputs\\CS808_Lecture_06_Analytical_SQL_V3.pptx",
+    "slides": 30,
+    "speaker_notes": 30,
+    "native_charts": 0,
+    "notebook_images": 18,
+    "sha256": "e81fdad7ea3f1ecb70340d88913583781a71e9b75843a1866e200c358a46be2e"
+  }
+}

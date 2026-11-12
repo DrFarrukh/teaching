@@ -1,0 +1,556 @@
+{
+  "notebook": "Lecture 7/lecture_7_v3.ipynb",
+  "notebook_sha256": "fe4550c94a80d9ea6048543ccf8616d3db292953d59459c06bf97a99f36016b4",
+  "source_manifest": {
+    "sites.csv": "61c409f0ac9a5735ce6e8c881f69a2a7c389483cafb834e9a957a1ae28699bd6",
+    "assets.csv": "045d1e7f02330d593bc05c74058e9d371d0c9466007facd66f2858bf6408cfb1",
+    "sensor_limits.csv": "7e4532bbe6d8445037d0bc4f2da7a861d93d4d3677ce859c0ad5bac7039d9ccf",
+    "asset_days.csv": "8cb9617fe26c78edc941ee56d6858dba575cb51550825fe2fdf47c0ee53b95b5"
+  },
+  "evidence_note": "executed offline notebook, Lecture 7/data/build_manifest.json, outputs/v3/analysis_frame.csv and outputs/v3/eda_findings.csv",
+  "notes_footer": "Synthetic Northline fixture; associations are EDA hypotheses, not causal effects.",
+  "deck_title": "Exploratory data analysis as a quality and decision tool \u2014 V3",
+  "assets": {
+    "l7_accounting": {
+      "file": "l7_accounting.png",
+      "cells_1_based": [
+        7
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "cfcac69896299c32f5a16f869e22351fc40bd1961c8dc72f271dadb182441743",
+      "headers": [
+        "measure",
+        "rows",
+        "note"
+      ],
+      "rows": [
+        [
+          "potential asset-days",
+          "17520",
+          "48 assets \u00d7 365 days"
+        ],
+        [
+          "raw export rows",
+          "17526",
+          "includes six duplicate copies"
+        ],
+        [
+          "unique asset-days",
+          "17520",
+          "the analysis denominator"
+        ],
+        [
+          "duplicate copies",
+          "6",
+          "remove the extra row only"
+        ],
+        [
+          "telemetry offline",
+          "614",
+          "row present; measurements absent"
+        ],
+        [
+          "vibration sentinels",
+          "14",
+          "impossible value, mask"
+        ],
+        [
+          "temperature sentinels",
+          "8",
+          "impossible value, mask"
+        ],
+        [
+          "failure days",
+          "88",
+          "discrete events"
+        ],
+        [
+          "label-positive asset-days",
+          "602",
+          "seven-day look-ahead"
+        ]
+      ]
+    },
+    "l7_label": {
+      "file": "l7_label.png",
+      "cells_1_based": [
+        8
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "56b312cfa4d4f76b82602fae9c73bfa76083ca6ec79fb542905067294713f773",
+      "headers": [
+        "label",
+        "asset-days",
+        "percent"
+      ],
+      "rows": [
+        [
+          "failure_next_7d = 0",
+          "16918",
+          "96.56"
+        ],
+        [
+          "failure_next_7d = 1",
+          "602",
+          "3.44"
+        ]
+      ]
+    },
+    "l7_stats": {
+      "file": "l7_stats.png",
+      "cells_1_based": [
+        10
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "153f15a45615fa8cf46b82d1d611dcfd0f1a169a2f20f344bde1629ffa6cee40",
+      "headers": [
+        "feature",
+        "count",
+        "mean",
+        "sd",
+        "median",
+        "p90",
+        "skew"
+      ],
+      "rows": [
+        [
+          "pressure_kpa",
+          "16885",
+          "373.11",
+          "21.08",
+          "373.29",
+          "401.13",
+          "0.01"
+        ],
+        [
+          "flow_lps",
+          "16885",
+          "12.97",
+          "1.57",
+          "12.98",
+          "15.06",
+          "-0.03"
+        ],
+        [
+          "vibration_mm_s",
+          "16885",
+          "3.22",
+          "0.58",
+          "3.22",
+          "3.99",
+          "0.09"
+        ],
+        [
+          "motor_temp_c",
+          "16885",
+          "54.51",
+          "3.80",
+          "54.56",
+          "59.52",
+          "-0.01"
+        ],
+        [
+          "alarms_7d",
+          "16885",
+          "0.16",
+          "0.42",
+          "0.00",
+          "1.00",
+          "2.70"
+        ],
+        [
+          "days_since_service",
+          "16885",
+          "66.09",
+          "47.94",
+          "58.00",
+          "138.00",
+          "0.87"
+        ],
+        [
+          "asset_age_years",
+          "16885",
+          "24.26",
+          "6.43",
+          "25.00",
+          "34.00",
+          "-0.05"
+        ]
+      ]
+    },
+    "l7_anomalies": {
+      "file": "l7_anomalies.png",
+      "cells_1_based": [
+        13
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "7fec2e00987aaaa760626d5ae358471096562ace804a2658fd66389838cac6e4",
+      "headers": [
+        "rule",
+        "rows",
+        "action"
+      ],
+      "rows": [
+        [
+          "duplicate (asset_id, observed_on)",
+          "6",
+          "drop one copy"
+        ],
+        [
+          "vibration > 12 mm/s",
+          "14",
+          "mask; 99.9 sentinel"
+        ],
+        [
+          "motor temperature < -20 C",
+          "8",
+          "mask; -999 sentinel"
+        ],
+        [
+          "telemetry offline",
+          "614",
+          "retain flag; never zero-fill"
+        ],
+        [
+          "repair cost missing",
+          "17432",
+          "structural: no failure recorded"
+        ]
+      ]
+    },
+    "l7_confound_table": {
+      "file": "l7_confound_table.png",
+      "cells_1_based": [
+        17
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "9fe0e3d1a64699749b4c7935192c6d454cceb8e2047d1a00e02982d060bf2c7b",
+      "headers": [
+        "unit",
+        "correlation with failure",
+        "what it mixes"
+      ],
+      "rows": [
+        [
+          "pooled asset-days",
+          "+0.09",
+          "days and assets mixed together"
+        ],
+        [
+          "between assets",
+          "+0.60",
+          "age and asset identity mixed in"
+        ],
+        [
+          "within assets",
+          "-0.04",
+          "daily variation only"
+        ]
+      ]
+    },
+    "l7_calibration_table": {
+      "file": "l7_calibration_table.png",
+      "cells_1_based": [
+        24
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "f1628131a8a58dc338f0a49206b3d259b8db38420c83f534d356a5298aa32e3e",
+      "headers": [
+        "group",
+        "period",
+        "asset-days",
+        "mean mm/s",
+        "failures",
+        "failure %"
+      ],
+      "rows": [
+        [
+          "A",
+          "after",
+          "4239",
+          "2.88",
+          "170",
+          "4.01"
+        ],
+        [
+          "A",
+          "before",
+          "4194",
+          "3.10",
+          "79",
+          "1.88"
+        ],
+        [
+          "B",
+          "after",
+          "4242",
+          "3.79",
+          "135",
+          "3.18"
+        ],
+        [
+          "B",
+          "before",
+          "4210",
+          "3.11",
+          "188",
+          "4.47"
+        ]
+      ]
+    },
+    "l7_leak_table": {
+      "file": "l7_leak_table.png",
+      "cells_1_based": [
+        26
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "55db4d311925af64e871b986475bc0ad8557752950175ba03a1807b029e4d547",
+      "headers": [
+        "future code",
+        "rows",
+        "positives",
+        "failure share",
+        "failure %"
+      ],
+      "rows": [
+        [
+          "absent",
+          "16918",
+          "0",
+          "0.0",
+          "0.0"
+        ],
+        [
+          "present",
+          "602",
+          "602",
+          "1.0",
+          "100.0"
+        ]
+      ]
+    },
+    "l7_holdout_table": {
+      "file": "l7_holdout_table.png",
+      "cells_1_based": [
+        29
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "86365387f052a646ed1b853486ce612ecb7788e3d677426b7d99b8967296e364",
+      "headers": [
+        "sample",
+        "vibration \u2265 3.5",
+        "rows",
+        "failures",
+        "failure %",
+        "CI low",
+        "CI high"
+      ],
+      "rows": [
+        [
+          "discovery",
+          "no",
+          "6214",
+          "157",
+          "2.53",
+          "2.16",
+          "2.95"
+        ],
+        [
+          "discovery",
+          "yes",
+          "2262",
+          "84",
+          "3.71",
+          "3.01",
+          "4.57"
+        ],
+        [
+          "holdout",
+          "no",
+          "5283",
+          "154",
+          "2.92",
+          "2.49",
+          "3.40"
+        ],
+        [
+          "holdout",
+          "yes",
+          "3126",
+          "177",
+          "5.66",
+          "4.91",
+          "6.53"
+        ]
+      ]
+    },
+    "l7_findings": {
+      "file": "l7_findings.png",
+      "cells_1_based": [
+        31
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "e5042d13223d3efacdef2187fc8d9ea2b157b084031012cceb457efffc6f897b",
+      "headers": [
+        "theme",
+        "evidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "Denominator",
+          "17,520 asset-days; 6 copies",
+          "Use asset-days; report copies"
+        ],
+        [
+          "Distribution",
+          "Cost median 6,581; mean 7,429 USD",
+          "Use median and quantiles"
+        ],
+        [
+          "Missingness",
+          "Offline 4.89% vs online 3.38%",
+          "Keep a flag; never zero-fill"
+        ],
+        [
+          "Nonlinearity",
+          "About 2% below 3.5; 4.8% above",
+          "Test the threshold out of sample"
+        ],
+        [
+          "Confounding",
+          "Between +0.60; within \u22120.04",
+          "Adjust for age; not causal"
+        ],
+        [
+          "Uncertainty",
+          "S05 6.30%; S06 1.44%",
+          "Report intervals and denominators"
+        ],
+        [
+          "Drift",
+          "+0.9 mm/s on 2026-04-01",
+          "Flag the calibration change"
+        ],
+        [
+          "Leakage",
+          "602/602 positives; 0/16,918 negatives",
+          "Drop both leak columns"
+        ],
+        [
+          "Confirmation",
+          "Direction holds; magnitude differs",
+          "Treat 3.5 mm/s as a hypothesis"
+        ]
+      ]
+    },
+    "l7_missingness": {
+      "file": "l7_missingness.png",
+      "cells_1_based": [
+        11
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "a07ca4b3d5107652c392be3f389cd88a7c7830a8b7b44ed7cd1ab3dee868bd73",
+      "headers": [],
+      "rows": []
+    },
+    "l7_distribution": {
+      "file": "l7_distribution.png",
+      "cells_1_based": [
+        12
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "79163ca184aad2dac9d1ed5fa11f7f1e5a8db70f890a8f7a62177863a4918b8e",
+      "headers": [],
+      "rows": []
+    },
+    "l7_correlation": {
+      "file": "l7_correlation.png",
+      "cells_1_based": [
+        15
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "8c15f675a9916a3c8da9e9b5c51f0b85002ab187e99dae44dce41de90bc2cbc1",
+      "headers": [],
+      "rows": []
+    },
+    "l7_vibration": {
+      "file": "l7_vibration.png",
+      "cells_1_based": [
+        16
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "56babc36e36bf65f47f982a74b2fe6f7fc31cccc25f66d510720fe894f72c6ee",
+      "headers": [],
+      "rows": []
+    },
+    "l7_pressure": {
+      "file": "l7_pressure.png",
+      "cells_1_based": [
+        18
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "b98c0b5b3b478cbe485a5446ed1d2bf12743c189c98039e8652b8f2fca528843",
+      "headers": [],
+      "rows": []
+    },
+    "l7_sites": {
+      "file": "l7_sites.png",
+      "cells_1_based": [
+        20
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "fb64ad9ca513ca67d834681894baaeffda7e8fb551f8e2539037505e8953be06",
+      "headers": [],
+      "rows": []
+    },
+    "l7_small_n": {
+      "file": "l7_small_n.png",
+      "cells_1_based": [
+        21
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "325ead5440eb92a50661fe6724ab1b80e2cb6b877d01444c2fc41ed9f12c0dbb",
+      "headers": [],
+      "rows": []
+    },
+    "l7_calibration": {
+      "file": "l7_calibration.png",
+      "cells_1_based": [
+        23
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "d3212d90d636798064b80cc8dffb1e3109c5d1574d4bf513a15c7803138bd083",
+      "headers": [],
+      "rows": []
+    },
+    "l7_leakage": {
+      "file": "l7_leakage.png",
+      "cells_1_based": [
+        27
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "3df70f289896a732768bbb7bf3cb511df94f535a16fa4e177567c218cec11744",
+      "headers": [],
+      "rows": []
+    },
+    "l7_holdout": {
+      "file": "l7_holdout.png",
+      "cells_1_based": [
+        29
+      ],
+      "method": "Recomputed from outputs/v3/analysis_frame.csv",
+      "output_sha256": "75fbd458404ec72efd57e7116d8607d228da3010a5d3062b4e1fdccdba4f1222",
+      "headers": [],
+      "rows": []
+    },
+    "l7_questions": {
+      "file": "l7_questions.png",
+      "cells_1_based": [],
+      "method": "Authored diagram for the six-question EDA contract",
+      "output_sha256": "c71ce0d692286e441ee9169d2b9f2fc4827a018145261d2e3a404bdc2876f7f1",
+      "headers": [],
+      "rows": []
+    }
+  }
+}

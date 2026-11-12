@@ -1,0 +1,167 @@
+{
+  "record": {
+    "duckdb": "2.0.0",
+    "pandas": "3.1.0",
+    "database": "Lecture 6/data/northline.duckdb",
+    "db_sha256": "332ee40c551d351e070916445fb7d9c4518e2e3552ed3d4d9dc08ec02f8849a8",
+    "manifest": {
+      "assets.csv": "6dfcc6990414aba0b4a376a90032c0c53d64115e37238e3d651f3dc8bc8ce1f0",
+      "deployments.csv": "6d74722e4c87257e9778c342cfe46f97b91a4d6fc0490aabd48f4873a382d3bc",
+      "events.csv": "edb2baa0db9bd704a363a717770a31586b98f5f9c30fc41faac466227433a77e",
+      "readings.csv": "5739eb1a45947586361d01440a1976bd2859821aeb001c0a3aeda244c3465c73",
+      "sensor_limits.csv": "f74d3741edc4d4f3927d0b30668b291dcbad430fccc3ec71b07466e9dcca5b7d",
+      "sensors.csv": "d38868a86f61d55e68e670ccfc3bd28c185870d93e3c84ccfb55032ffc0514a5",
+      "sites.csv": "25e71318b2d3d35446aa7ca3be2537a735e492aba0d1f3f91d0e2261746c4c7f",
+      "northline.duckdb": "332ee40c551d351e070916445fb7d9c4518e2e3552ed3d4d9dc08ec02f8849a8"
+    },
+    "accounting": {
+      "potential_sensor_days": 1980,
+      "present_unique_keys": 1926,
+      "absent_sensor_days": 54,
+      "raw_rows": 1932,
+      "duplicate_copies": 6,
+      "invalid_rows": 8,
+      "suspect_rows": 14,
+      "clean_rows": 1904,
+      "portable_raw_rows": 168,
+      "asset_only_join_rows": 2268,
+      "join_explosion_rows": 336
+    },
+    "queries": 22,
+    "clean_rows": 1904
+  },
+  "queries": [
+    {
+      "name": "key_checks",
+      "sql": "SELECT 'sites.site_id' AS check_name, count(*) AS duplicate_keys FROM (SELECT site_id FROM sites GROUP BY site_id HAVING count(*) > 1) UNION ALL SELECT 'assets.asset_id' AS check_name, count(*) AS duplicate_keys FROM (SELECT asset_id FROM assets GROUP BY asset_id HAVING count(*) > 1) UNION ALL SELECT 'sensors.sensor_id' AS check_name, count(*) AS duplicate_keys FROM (SELECT sensor_id FROM sensors GROUP BY sensor_id HAVING count(*) > 1) UNION ALL SELECT 'deployments.deployment_id' AS check_name, count(*) AS duplicate_keys FROM (SELECT deployment_id FROM deployments GROUP BY deployment_id HAVING count(*) > 1) UNION ALL SELECT 'readings.reading_id' AS check_name, count(*) AS duplicate_keys FROM (SELECT reading_id FROM readings GROUP BY reading_id HAVING count(*) > 1) UNION ALL SELECT 'readings.(sensor_id, observed_on)' AS check_name, count(*) AS duplicate_keys FROM (SELECT sensor_id, observed_on FROM readings GROUP BY sensor_id, observed_on HAVING count(*) > 1) UNION ALL SELECT 'events.event_id' AS check_name, count(*) AS duplicate_keys FROM (SELECT event_id FROM events GROUP BY event_id HAVING count(*) > 1) UNION ALL SELECT 'sensor_limits.quantity' AS check_name, count(*) AS duplicate_keys FROM (SELECT quantity FROM sensor_limits GROUP BY quantity HAVING count(*) > 1)",
+      "rows": 8,
+      "sha256": "25ac5fd46b8ea0ef444d3bbf8c990065d0f6e78ae7f9dcaa76b1a16c9d85bc32"
+    },
+    {
+      "name": "foreign_key_checks",
+      "sql": "SELECT 'assets.site_id -> sites.site_id' AS foreign_key, count(*) AS orphans FROM assets c LEFT JOIN sites p ON c.site_id = p.site_id WHERE p.site_id IS NULL UNION ALL SELECT 'deployments.sensor_id -> sensors.sensor_id' AS foreign_key, count(*) AS orphans FROM deployments c LEFT JOIN sensors p ON c.sensor_id = p.sensor_id WHERE p.sensor_id IS NULL UNION ALL SELECT 'deployments.asset_id -> assets.asset_id' AS foreign_key, count(*) AS orphans FROM deployments c LEFT JOIN assets p ON c.asset_id = p.asset_id WHERE p.asset_id IS NULL UNION ALL SELECT 'readings.sensor_id -> sensors.sensor_id' AS foreign_key, count(*) AS orphans FROM readings c LEFT JOIN sensors p ON c.sensor_id = p.sensor_id WHERE p.sensor_id IS NULL UNION ALL SELECT 'events.asset_id -> assets.asset_id' AS foreign_key, count(*) AS orphans FROM events c LEFT JOIN assets p ON c.asset_id = p.asset_id WHERE p.asset_id IS NULL",
+      "rows": 5,
+      "sha256": "49087ba77191e502f40c1f2ad7228aa9a926b30517c280b2ff1f614233642dc7"
+    },
+    {
+      "name": "portable_deployments",
+      "sql": "SELECT sensor_id, deployment_id, asset_id, installed_on, removed_on FROM deployments WHERE sensor_id IN ('VS01', 'VS02') ORDER BY sensor_id, installed_on",
+      "rows": 6,
+      "sha256": "93fa6ed221be821bde643d73e02c9d968a1232e16dc886c4e3b55cf2daf61dbd"
+    },
+    {
+      "name": "coverage_by_quantity",
+      "sql": "SELECT se.quantity, count(DISTINCT se.sensor_id) AS sensors, count(*) AS raw_rows, min(r.observed_on) AS first_day, max(r.observed_on) AS last_day FROM readings r JOIN sensors se ON se.sensor_id = r.sensor_id GROUP BY 1 ORDER BY 1",
+      "rows": 3,
+      "sha256": "50dd533d80ec8a152afae8a10dce22fc2e20e9771342422619cdad39d0135eb7"
+    },
+    {
+      "name": "ps02_week",
+      "sql": "SELECT reading_id, sensor_id, observed_on, value, quality_flag FROM readings WHERE sensor_id = 'PS02' AND observed_on BETWEEN DATE '2026-09-01' AND DATE '2026-09-07' ORDER BY observed_on",
+      "rows": 7,
+      "sha256": "abe14c93f6dae6743bd6b02e1899fa88141891a32fa28687a2e90a59ad7bf9d3"
+    },
+    {
+      "name": "quality_counts",
+      "sql": "SELECT quality_flag, count(*) AS rows, round(100.0 * count(*) / (SELECT count(*) FROM readings), 1) AS pct FROM readings GROUP BY 1 ORDER BY 1",
+      "rows": 3,
+      "sha256": "a2a0746d3424785eb732133c3b6df12cf818bc4a8636a2902d671d4897370e7e"
+    },
+    {
+      "name": "quality_decisions",
+      "sql": "SELECT reading_id, sensor_id, observed_on, value, quality_flag, CASE WHEN quality_flag = 'invalid' THEN 'exclude' WHEN quality_flag = 'suspect' THEN 'review' ELSE 'include' END AS decision FROM readings WHERE quality_flag <> 'ok' ORDER BY reading_id LIMIT 8",
+      "rows": 8,
+      "sha256": "7448d1996a973bf4a4febd11ea3523f19a83ca46eeef2edbc2c22ee6e555fc91"
+    },
+    {
+      "name": "missingness",
+      "sql": "SELECT count(*) AS raw_rows, count(value) AS non_null_values, count(*) - count(value) AS null_values, (SELECT count(DISTINCT sensor_id || '|' || observed_on) FROM readings) AS present_keys, (SELECT count(DISTINCT sensor_id) FROM sensors) * 90 AS potential_sensor_days, (SELECT count(DISTINCT sensor_id) FROM sensors) * 90 - (SELECT count(DISTINCT sensor_id || '|' || observed_on) FROM readings) AS absent_sensor_days FROM readings",
+      "rows": 1,
+      "sha256": "7b97ba3c5759446b740404a9b1344eea28e79cfa012dc5bd45790da51692a6ef"
+    },
+    {
+      "name": "joined_preview",
+      "sql": "SELECT r.reading_id, r.sensor_id, d.asset_id, a.site_id, se.quantity, r.observed_on, r.value FROM readings r JOIN deployments d ON r.sensor_id = d.sensor_id AND r.observed_on >= d.installed_on AND (d.removed_on IS NULL OR r.observed_on < d.removed_on) JOIN assets a ON a.asset_id = d.asset_id JOIN sites s ON s.site_id = a.site_id JOIN sensors se ON se.sensor_id = r.sensor_id ORDER BY r.reading_id LIMIT 8",
+      "rows": 8,
+      "sha256": "2a3e3a5b37d4c4b661d5d2fe0e45e08645dfed612e6b22575a2dbf9c36d574c2"
+    },
+    {
+      "name": "join_cardinality",
+      "sql": "SELECT 'sensor_id only' AS join_rule, count(*) AS rows FROM readings r JOIN deployments d USING (sensor_id) UNION ALL SELECT 'sensor_id + deployment window', count(*) FROM readings r JOIN deployments d ON r.sensor_id = d.sensor_id AND r.observed_on >= d.installed_on AND (d.removed_on IS NULL OR r.observed_on < d.removed_on)",
+      "rows": 2,
+      "sha256": "4cf0b455dfa43a630004439c559fbc06f8ebf9e211603656265747e6434cbfbf"
+    },
+    {
+      "name": "event_join_cardinality",
+      "sql": "SELECT 'asset_id only' AS join_rule, count(*) AS rows FROM clean_readings r JOIN events e ON e.asset_id = r.asset_id UNION ALL SELECT 'asset_id + event window', count(*) FROM clean_readings r JOIN events e ON e.asset_id = r.asset_id AND r.observed_on BETWEEN e.started_on AND e.ended_on",
+      "rows": 2,
+      "sha256": "83131addf7692ab852ef34a523553ef8f7e89fb87ef4b0e2dcad8ea65102f937"
+    },
+    {
+      "name": "current_deployment_coverage",
+      "sql": "SELECT 'inner join to current deployment' AS join_rule, count(*) AS rows FROM clean_readings r JOIN deployments d ON d.sensor_id = r.sensor_id AND d.removed_on IS NULL AND r.observed_on >= d.installed_on UNION ALL SELECT 'left join, unmatched retained', count(*) FROM clean_readings r LEFT JOIN deployments d ON d.sensor_id = r.sensor_id AND d.removed_on IS NULL AND r.observed_on >= d.installed_on UNION ALL SELECT 'anti-join: unmatched only', count(*) FROM clean_readings r WHERE NOT EXISTS ( SELECT 1 FROM deployments d WHERE d.sensor_id = r.sensor_id AND d.removed_on IS NULL AND r.observed_on >= d.installed_on)",
+      "rows": 3,
+      "sha256": "928ad096a71f59838cf32c6e814beb12b99f6b252fcc9c419da397424d166309"
+    },
+    {
+      "name": "site_pressure_summary",
+      "sql": "SELECT a.site_id, s.site_name, count(*) AS readings, count(DISTINCT r.sensor_id) AS sensors, count(DISTINCT r.observed_on) AS days, round(avg(r.value), 2) AS mean_pressure_kpa FROM clean_readings r JOIN assets a ON a.asset_id = r.asset_id JOIN sites s ON s.site_id = a.site_id WHERE r.quantity = 'pressure_kpa' GROUP BY 1, 2 ORDER BY 1",
+      "rows": 4,
+      "sha256": "302f28a6e891a26bd3c6236801a5420397746087568636e439a7dbb55caa6f40"
+    },
+    {
+      "name": "sites_with_many_readings",
+      "sql": "SELECT a.site_id, count(*) AS readings FROM clean_readings r JOIN assets a ON a.asset_id = r.asset_id WHERE r.quantity = 'pressure_kpa' GROUP BY 1 HAVING count(*) > 180 ORDER BY readings DESC",
+      "rows": 2,
+      "sha256": "66317474ddb7114b155981d5896c0f9c2091ff748c22d083af2460d6de99c5de"
+    },
+    {
+      "name": "set_operations",
+      "sql": "SELECT 'event_type UNION' AS operation, count(*) AS rows FROM (SELECT event_type FROM events UNION SELECT event_type FROM events) UNION ALL SELECT 'event_type UNION ALL', count(*) FROM (SELECT event_type FROM events UNION ALL SELECT event_type FROM events) UNION ALL SELECT 'sensors EXCEPT sensors with invalid', count(*) FROM (SELECT sensor_id FROM sensors EXCEPT SELECT sensor_id FROM readings WHERE quality_flag = 'invalid') UNION ALL SELECT 'failure INTERSECT maintenance assets', count(*) FROM (SELECT asset_id FROM events WHERE event_type = 'failure' INTERSECT SELECT asset_id FROM events WHERE event_type = 'maintenance')",
+      "rows": 4,
+      "sha256": "7981b7c6450e32068810a86003d7a9699ba9976f8b321eb659ef5bb5a9346176"
+    },
+    {
+      "name": "sensor_latest_and_flags",
+      "sql": "SELECT se.sensor_id, se.quantity, (SELECT max(r.observed_on) FROM readings r WHERE r.sensor_id = se.sensor_id) AS latest_raw, EXISTS (SELECT 1 FROM readings r WHERE r.sensor_id = se.sensor_id AND r.quality_flag = 'invalid') AS has_invalid FROM sensors se ORDER BY se.sensor_id",
+      "rows": 22,
+      "sha256": "44b6225d5ae06a2c6cff9b63751a75e62bb55734c117ca96924710546b5d6e12"
+    },
+    {
+      "name": "latest_clean_reading",
+      "sql": "WITH ranked AS ( SELECT r.*, row_number() OVER ( PARTITION BY sensor_id ORDER BY observed_on DESC, reading_id DESC) AS rn FROM clean_readings r ) SELECT sensor_id, quantity, observed_on AS latest_day, value, date_diff('day', observed_on, DATE '2026-09-28') AS days_before_end FROM ranked WHERE rn = 1 ORDER BY sensor_id",
+      "rows": 22,
+      "sha256": "644236bec4d74ec910799d5751d3b9739aac415b33422f7e87e11e2882f6b35b"
+    },
+    {
+      "name": "ps02_rolling",
+      "sql": "SELECT observed_on, value, lag(value) OVER (ORDER BY observed_on) AS previous_value, value - lag(value) OVER (ORDER BY observed_on) AS day_change, avg(value) OVER (ORDER BY observed_on ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS rolling_7 FROM clean_readings WHERE sensor_id = 'PS02' ORDER BY observed_on",
+      "rows": 87,
+      "sha256": "6b98d2f1010c71cf2c42e784545ac06d880c7d07adcfe1b5c5c47ea9b3262e94"
+    },
+    {
+      "name": "p02_events",
+      "sql": "SELECT * FROM events WHERE asset_id = 'P02' ORDER BY started_on",
+      "rows": 5,
+      "sha256": "d1473cb17ddb7cca305800cd66fbdfbae73820580a5a6c9fc48d1df3c8ee6c83"
+    },
+    {
+      "name": "alert_counts",
+      "sql": "SELECT r.quantity, count(*) AS readings_above_alert FROM clean_readings r JOIN alert_thresholds t USING (quantity) WHERE r.value > t.alert_high GROUP BY 1 ORDER BY 1",
+      "rows": 3,
+      "sha256": "287b1243efbaf3a7d656251a368ba2d085a220d3c41a452aaeed1df02b3fd061"
+    },
+    {
+      "name": "site_parameter",
+      "sql": "SELECT site_id, count(*) AS clean_readings FROM clean_readings r JOIN assets a USING (asset_id) WHERE site_id = ? GROUP BY 1",
+      "rows": 1,
+      "sha256": "ab55c833b9384bceb17c18d052d76c60f8b93b74be1dad4979a85fe91a715b83"
+    },
+    {
+      "name": "site_day_summary",
+      "sql": "SELECT a.site_id, s.site_name, r.observed_on, r.quantity, count(*) AS readings, round(avg(r.value), 3) AS mean_value FROM clean_readings r JOIN assets a ON a.asset_id = r.asset_id JOIN sites s ON s.site_id = a.site_id GROUP BY 1, 2, 3, 4 ORDER BY 1, 3, 4",
+      "rows": 831,
+      "sha256": "0c8d44874ed47b901a9c87200129c3cb405a49efae800f80524916775134998d"
+    }
+  ]
+}

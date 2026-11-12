@@ -1,0 +1,386 @@
+{
+  "counts": {
+    "sites": 6,
+    "assets": 48,
+    "sensor_limits": 4,
+    "asset_days": 17526
+  },
+  "accounting": {
+    "raw_rows": 17526,
+    "unique_asset_days": 17520,
+    "duplicate_copies": 6,
+    "assets": 48,
+    "sites": 6,
+    "days": 365,
+    "potential_asset_days": 17520,
+    "sensor_offline_rows": 614,
+    "sentinel_vibration_rows": 14,
+    "sentinel_temperature_rows": 8,
+    "failures": 88,
+    "label_positive_rows": 602,
+    "label_positive_raw_rows": 603,
+    "assets_with_any_failure": 37,
+    "failure_rate_pct": 3.44,
+    "calibration_group_b": 8762,
+    "calibration_shift_day": "2026-04-01"
+  },
+  "cost": {
+    "n": 88,
+    "median": 6580.776209619811,
+    "mean": 7429.12216517869,
+    "p90": 13118.39460887452,
+    "max": 27749.640602330754,
+    "skew": 2.064526417187093
+  },
+  "missing": {
+    "offline_rows": 614,
+    "online_rows": 16906,
+    "offline_rate": 4.88599348534202,
+    "online_rate": 3.383414172483142
+  },
+  "vibration": [
+    {
+      "bin": "0\u20132.5",
+      "count": 1751,
+      "sum": 37,
+      "mean": 0.021,
+      "rate": 2.113,
+      "lo": 1.537,
+      "hi": 2.899
+    },
+    {
+      "bin": "2.5\u20133",
+      "count": 4421,
+      "sum": 99,
+      "mean": 0.022,
+      "rate": 2.239,
+      "lo": 1.843,
+      "hi": 2.719
+    },
+    {
+      "bin": "3\u20133.5",
+      "count": 5325,
+      "sum": 175,
+      "mean": 0.033,
+      "rate": 3.286,
+      "lo": 2.84,
+      "hi": 3.8
+    },
+    {
+      "bin": "3.5\u20134",
+      "count": 3772,
+      "sum": 181,
+      "mean": 0.048,
+      "rate": 4.799,
+      "lo": 4.161,
+      "hi": 5.528
+    },
+    {
+      "bin": "4\u20134.5",
+      "count": 1373,
+      "sum": 68,
+      "mean": 0.05,
+      "rate": 4.953,
+      "lo": 3.925,
+      "hi": 6.231
+    },
+    {
+      "bin": "4.5\u20135",
+      "count": 234,
+      "sum": 11,
+      "mean": 0.047,
+      "rate": 4.701,
+      "lo": 2.645,
+      "hi": 8.22
+    },
+    {
+      "bin": "5\u20136",
+      "count": 9,
+      "sum": 1,
+      "mean": 0.111,
+      "rate": 11.111,
+      "lo": 1.989,
+      "hi": 43.501
+    }
+  ],
+  "pressure": [
+    {
+      "band": "low",
+      "assets": 16,
+      "mean_pressure": 351.531,
+      "mean_age": 17.125,
+      "failure_rate": 0.016,
+      "failure_pct": 1.644
+    },
+    {
+      "band": "mid",
+      "assets": 16,
+      "mean_pressure": 373.804,
+      "mean_age": 24.75,
+      "failure_rate": 0.029,
+      "failure_pct": 2.877
+    },
+    {
+      "band": "high",
+      "assets": 16,
+      "mean_pressure": 394.648,
+      "mean_age": 31.125,
+      "failure_rate": 0.058,
+      "failure_pct": 5.788
+    }
+  ],
+  "corr": {
+    "pooled": 0.08694431976404733,
+    "between_assets": 0.6005271693289503,
+    "within_assets": -0.04020177525794306
+  },
+  "sites": [
+    {
+      "site_id": "S05",
+      "count": 2920,
+      "sum": 184,
+      "mean": 0.063,
+      "rate": 6.301,
+      "lo": 5.476,
+      "hi": 7.241
+    },
+    {
+      "site_id": "S04",
+      "count": 2920,
+      "sum": 124,
+      "mean": 0.042,
+      "rate": 4.247,
+      "lo": 3.573,
+      "hi": 5.04
+    },
+    {
+      "site_id": "S02",
+      "count": 2920,
+      "sum": 106,
+      "mean": 0.036,
+      "rate": 3.63,
+      "lo": 3.01,
+      "hi": 4.372
+    },
+    {
+      "site_id": "S03",
+      "count": 2920,
+      "sum": 86,
+      "mean": 0.029,
+      "rate": 2.945,
+      "lo": 2.391,
+      "hi": 3.623
+    },
+    {
+      "site_id": "S01",
+      "count": 2920,
+      "sum": 60,
+      "mean": 0.021,
+      "rate": 2.055,
+      "lo": 1.6,
+      "hi": 2.636
+    },
+    {
+      "site_id": "S06",
+      "count": 2920,
+      "sum": 42,
+      "mean": 0.014,
+      "rate": 1.438,
+      "lo": 1.066,
+      "hi": 1.938
+    }
+  ],
+  "small_n": [
+    {
+      "site_id": "S05",
+      "count": 8,
+      "sum": 8,
+      "mean": 1.0,
+      "rate": 100.0,
+      "lo": 67.558,
+      "hi": 100.0
+    },
+    {
+      "site_id": "S04",
+      "count": 8,
+      "sum": 7,
+      "mean": 0.875,
+      "rate": 87.5,
+      "lo": 52.911,
+      "hi": 97.758
+    },
+    {
+      "site_id": "S02",
+      "count": 8,
+      "sum": 6,
+      "mean": 0.75,
+      "rate": 75.0,
+      "lo": 40.927,
+      "hi": 92.852
+    },
+    {
+      "site_id": "S01",
+      "count": 8,
+      "sum": 6,
+      "mean": 0.75,
+      "rate": 75.0,
+      "lo": 40.927,
+      "hi": 92.852
+    },
+    {
+      "site_id": "S03",
+      "count": 8,
+      "sum": 5,
+      "mean": 0.625,
+      "rate": 62.5,
+      "lo": 30.574,
+      "hi": 86.316
+    },
+    {
+      "site_id": "S06",
+      "count": 8,
+      "sum": 5,
+      "mean": 0.625,
+      "rate": 62.5,
+      "lo": 30.574,
+      "hi": 86.316
+    }
+  ],
+  "calibration": [
+    {
+      "calibration_group": "A",
+      "period": "after",
+      "asset_days": 4239,
+      "mean_vibration": 2.88,
+      "failures": 170,
+      "failure_rate": 4.01
+    },
+    {
+      "calibration_group": "A",
+      "period": "before",
+      "asset_days": 4194,
+      "mean_vibration": 3.1,
+      "failures": 79,
+      "failure_rate": 1.88
+    },
+    {
+      "calibration_group": "B",
+      "period": "after",
+      "asset_days": 4242,
+      "mean_vibration": 3.79,
+      "failures": 135,
+      "failure_rate": 3.18
+    },
+    {
+      "calibration_group": "B",
+      "period": "before",
+      "asset_days": 4210,
+      "mean_vibration": 3.11,
+      "failures": 188,
+      "failure_rate": 4.47
+    }
+  ],
+  "leak": {
+    "positive": 602,
+    "negative": 16918
+  },
+  "holdout": [
+    {
+      "half": "discovery",
+      "high": false,
+      "count": 6214,
+      "sum": 157,
+      "mean": 0.025,
+      "rate": 2.527,
+      "lo": 2.165,
+      "hi": 2.947
+    },
+    {
+      "half": "discovery",
+      "high": true,
+      "count": 2262,
+      "sum": 84,
+      "mean": 0.037,
+      "rate": 3.714,
+      "lo": 3.009,
+      "hi": 4.575
+    },
+    {
+      "half": "holdout",
+      "high": false,
+      "count": 5283,
+      "sum": 154,
+      "mean": 0.029,
+      "rate": 2.915,
+      "lo": 2.494,
+      "hi": 3.404
+    },
+    {
+      "half": "holdout",
+      "high": true,
+      "count": 3126,
+      "sum": 177,
+      "mean": 0.057,
+      "rate": 5.662,
+      "lo": 4.905,
+      "hi": 6.528
+    }
+  ],
+  "findings": [
+    {
+      "theme": "Denominator",
+      "evidence": "17,526 raw rows = 17,520 asset-days + 6 copies; 602 label-positive rows.",
+      "decision": "Use asset-day denominators; report the six copies separately.",
+      "residual risk": "Low"
+    },
+    {
+      "theme": "Distribution",
+      "evidence": "Repair cost median $6,581, mean $7,429, skew 2.06.",
+      "decision": "Report median and quantiles; use a log scale for shape.",
+      "residual risk": "Low"
+    },
+    {
+      "theme": "Missingness",
+      "evidence": "614 offline asset-days fail at 4.89% versus 3.38% online.",
+      "decision": "Retain an offline flag; never zero-fill or silently drop.",
+      "residual risk": "Medium"
+    },
+    {
+      "theme": "Nonlinearity",
+      "evidence": "Failure rises from about 2% to 4.8\u20135.0% across the 3.5 mm/s boundary.",
+      "decision": "Test a threshold rule out of sample; do not assume linearity.",
+      "residual risk": "Medium"
+    },
+    {
+      "theme": "Confounding",
+      "evidence": "Asset-level pressure correlation +0.60; within-asset -0.04.",
+      "decision": "Do not treat pressure as causal; adjust for age or omit it.",
+      "residual risk": "High"
+    },
+    {
+      "theme": "Subgroup uncertainty",
+      "evidence": "S05 6.30% [5.48, 7.24] versus S06 1.44% [1.07, 1.94].",
+      "decision": "Prioritise S05, but report intervals and denominators.",
+      "residual risk": "Medium"
+    },
+    {
+      "theme": "Temporal drift",
+      "evidence": "Group B vibration steps about +0.9 mm/s on 2026-04-01; group A does not.",
+      "decision": "Flag the calibration change; do not attribute it to pump health.",
+      "residual risk": "High"
+    },
+    {
+      "theme": "Leakage",
+      "evidence": "Post-outcome code perfect on 602/602 positives and 0/16,918 negatives.",
+      "decision": "Drop next_failure_code and repair_hours_next_7d.",
+      "residual risk": "High"
+    },
+    {
+      "theme": "Confirmation",
+      "evidence": "Threshold direction replicates in held-out sites; magnitude differs.",
+      "decision": "Treat 3.5 mm/s as a hypothesis, not a population constant.",
+      "residual risk": "Medium"
+    }
+  ],
+  "plots": 10
+}

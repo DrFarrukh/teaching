@@ -1,0 +1,4 @@
+quantity,unit,min_valid,max_valid
+pressure_kpa,kPa,0.0,1200.0
+flow_lps,L/s,0.0,60.0
+vibration_mm_s,mm/s,0.0,20.0

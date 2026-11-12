@@ -1,0 +1,331 @@
+[
+  {
+    "slide": 1,
+    "title": "Exploratory data analysis: trust the data before the model",
+    "section": "Opening",
+    "cells_1_based": [],
+    "note": "Opening frame: Week 7 is not a chart tour. It is a quality and decision audit. The same synthetic Northline utility continues from Lecture 6, now at asset-day grain.",
+    "optional": false,
+    "dark": true
+  },
+  {
+    "slide": 2,
+    "title": "After SQL: from query to judgment",
+    "section": "Opening",
+    "cells_1_based": [],
+    "note": "Lecture 6 produced a queryable, validated cohort. Week 7 asks whether the columns mean what a model would assume. Do not re-teach SQL.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 3,
+    "title": "Six questions before a model",
+    "section": "The audit contract",
+    "cells_1_based": [
+      3
+    ],
+    "note": "These six questions organise the notebook. Every chart in the deck maps to one of them. A chart that does not change a decision is removed.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 4,
+    "title": "One case, one row, one label",
+    "section": "The audit contract",
+    "cells_1_based": [
+      4,
+      7,
+      8
+    ],
+    "note": "State the unit before reading any result. The extract is synthetic; the label is a seven-day look-ahead. Two columns are recorded after the outcome and will be removed.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 5,
+    "title": "The denominator comes first",
+    "section": "Denominator and shape",
+    "cells_1_based": [
+      7
+    ],
+    "note": "DEMO cell 7. 17,526 raw rows contain six exact copies. After deduplication there are 17,520 asset-days. The accounting table is an assertion, not a description.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 6,
+    "title": "A label is not an event",
+    "section": "Denominator and shape",
+    "cells_1_based": [
+      8
+    ],
+    "note": "DEMO cell 8. There are 88 failure days and 602 label-positive asset-days. A positive row is a day that can see a failure in the next seven days. The denominator for prevalence is all 17,520 asset-days.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 7,
+    "title": "Shape and spread before the model",
+    "section": "Denominator and shape",
+    "cells_1_based": [
+      10
+    ],
+    "note": "DEMO cell 10. Pressure and vibration are roughly symmetric; alarms and days-since-service are not. Report median and quantiles, not only the mean. Cost is reported only on failure days.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 8,
+    "title": "Sentinels and skew",
+    "section": "Denominator and shape",
+    "cells_1_based": [
+      12
+    ],
+    "note": "DEMO cell 12. The vibration axis uses a log scale so the main mass and the 14 values at 99.9 are both visible. A log scale clarifies a tail; it does not make a sentinel valid. Repair cost is right-skewed.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 9,
+    "title": "Anomalies become decisions",
+    "section": "Denominator and shape",
+    "cells_1_based": [
+      13
+    ],
+    "note": "DEMO cell 13. Every anomaly rule has a row count and an action. Mask impossible values; retain offline rows with a flag; do not impute structural cost missingness.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 10,
+    "title": "Missing telemetry is a finding",
+    "section": "Denominator and shape",
+    "cells_1_based": [
+      11
+    ],
+    "note": "DEMO cell 11. Offline asset-days fail at 4.89% versus 3.38% online. The mechanism is informative. A silent dropna() would remove higher-risk rows and shrink the denominator.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 11,
+    "title": "Correlation at which unit?",
+    "section": "Relationships and subgroups",
+    "cells_1_based": [
+      15
+    ],
+    "note": "DEMO cell 15. Age and pressure move together at 0.88. Vibration and failure look almost uncorrelated in the pooled matrix, yet the binned curve is not flat. A pooled correlation is a first look.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 12,
+    "title": "Risk is threshold-like, not linear",
+    "section": "Relationships and subgroups",
+    "cells_1_based": [
+      16
+    ],
+    "note": "DEMO cell 16. Failure is about 2% below 3.5 mm/s and 4.8–5.0% above it. The highest bin has only nine rows, so its interval is wide. The threshold is a hypothesis, not a law.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 13,
+    "title": "Pressure is confounded by age",
+    "section": "Relationships and subgroups",
+    "cells_1_based": [
+      18
+    ],
+    "note": "DEMO cell 18. High-pressure assets fail more often (5.8% versus 1.6%) but are 31 versus 17 years old. Within one asset, pressure carries almost no failure signal.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 14,
+    "title": "The same column, three correlations",
+    "section": "Relationships and subgroups",
+    "cells_1_based": [
+      17
+    ],
+    "note": "DEMO cell 17. Pooled asset-days +0.09, between assets +0.60, within assets -0.04. The unit of analysis changes the answer. State the unit before naming an association.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 15,
+    "title": "Sites differ, and the intervals are tight",
+    "section": "Relationships and subgroups",
+    "cells_1_based": [
+      20
+    ],
+    "note": "DEMO cell 20. With 2,920 asset-days per site, S05 is 6.30% [5.48, 7.24] and S06 is 1.44% [1.07, 1.94]. The intervals do not overlap. That is a precise site difference, not a causal effect.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 16,
+    "title": "Percentages with n = 8 are fragile",
+    "section": "Relationships and subgroups",
+    "cells_1_based": [
+      21
+    ],
+    "note": "DEMO cell 21. S05 has 8/8 assets with at least one failure, interval [67.6, 100]. S06 has 5/8, interval [30.6, 86.3]. The ranking is coarse when the denominator is assets.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 17,
+    "title": "A step on one date is a sensor event",
+    "section": "Time and leakage",
+    "cells_1_based": [
+      23
+    ],
+    "note": "DEMO cell 23. Group B vibration jumps by about 0.9 mm/s on 2026-04-01 while group A stays near its previous level. A synchronized step across half the fleet is a calibration event until proved otherwise.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 18,
+    "title": "The failure rate does not step with it",
+    "section": "Time and leakage",
+    "cells_1_based": [
+      24
+    ],
+    "note": "DEMO cell 24. Group A failure rate changes by +2.13 percentage points; group B by -1.29. The change is small, inconsistent and not aligned with the sensor step. Do not read the step as a health trend.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 19,
+    "title": "Post-outcome columns predict perfectly",
+    "section": "Time and leakage",
+    "cells_1_based": [
+      27
+    ],
+    "note": "DEMO cell 27. next_failure_code is present on all 602 positive rows and absent on all 16,918 negative rows. Perfect separation is a warning, not a discovery. The column could not exist at prediction time.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 20,
+    "title": "Remove the leak, record why",
+    "section": "Time and leakage",
+    "cells_1_based": [
+      26
+    ],
+    "note": "DEMO cell 26. next_failure_code and repair_hours_next_7d are recorded after the outcome. Drop both before any model and document the decision in the data card. A leak left in a notebook becomes a leak in production.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 21,
+    "title": "Explore here, confirm there",
+    "section": "Confirmation and memo",
+    "cells_1_based": [
+      29
+    ],
+    "note": "DEMO cell 29. The 3.5 mm/s threshold was suggested on S01–S03 and tested on S04–S06. Direction replicates; magnitude does not. A held-out check is a confirmation, not a decoration.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 22,
+    "title": "Direction replicates, magnitude does not",
+    "section": "Confirmation and memo",
+    "cells_1_based": [
+      29
+    ],
+    "note": "DEMO cell 29. The holdout table reports counts and Wilson intervals. The threshold is a hypothesis for a monitoring rule, not a universal constant. Report the changed magnitude rather than hiding it.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 23,
+    "title": "The decision log is the output",
+    "section": "Confirmation and memo",
+    "cells_1_based": [
+      31
+    ],
+    "note": "DEMO cell 31. Nine findings, each with evidence, a decision and residual risk. This is the bridge between the notebook and the memo. A finding without a decision is unfinished work.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 24,
+    "title": "The memo is the deliverable",
+    "section": "Confirmation and memo",
+    "cells_1_based": [
+      32
+    ],
+    "note": "DEMO cell 32. The memo is two pages: question, data, evidence, decisions, limits and next steps. It is written for a decision-maker, not for the notebook author.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 25,
+    "title": "Every plot answers a written question",
+    "section": "Limits and hand-off",
+    "cells_1_based": [
+      12,
+      15,
+      16,
+      18,
+      20,
+      21,
+      23,
+      27,
+      29
+    ],
+    "note": "Ten diagnostic plots, ten written questions. Decorative charts are removed. The plot log records question, chart, finding and decision.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 26,
+    "title": "What this EDA cannot say",
+    "section": "Limits and hand-off",
+    "cells_1_based": [],
+    "note": "State the limits before questions. The fixture is synthetic; 88 events are few; the label is a seven-day look-ahead; no maintenance effect, failure probability or repair budget is identified.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 27,
+    "title": "Reproducibility: hashes, not memory",
+    "section": "Limits and hand-off",
+    "cells_1_based": [
+      4,
+      33
+    ],
+    "note": "The notebook verifies every input hash, saves the deduplicated analysis frame, the plot log, the findings and the memo. The deck builder rejects stale assets. No HTTP request is sent.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 28,
+    "title": "In-class audit: 45 minutes, six questions",
+    "section": "Limits and hand-off",
+    "cells_1_based": [],
+    "note": "Students work in pairs on a new extract. Each plot must answer a written question. Decorative or redundant plots receive no credit. The deliverable is a two-page memo.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 29,
+    "title": "Exit check: defend the decision",
+    "section": "Limits and hand-off",
+    "cells_1_based": [],
+    "note": "Exit questions: denominator, shape, missingness, nonlinearity, confounding, uncertainty, drift, leakage, decision. Ask for one number and one action per answer.",
+    "optional": false,
+    "dark": true
+  },
+  {
+    "slide": 30,
+    "title": "Week 8: the memo becomes a project data card",
+    "section": "Limits and hand-off",
+    "cells_1_based": [],
+    "note": "Bridge to Week 8. The EDA memo supplies the unit, quality risks, missingness policy, leakage decisions and validation questions for Project Milestone 1.",
+    "optional": false,
+    "dark": true
+  }
+]

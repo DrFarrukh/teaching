@@ -1,0 +1,331 @@
+[
+  {
+    "slide": 1,
+    "title": "Analytical SQL: data belongs in related tables",
+    "section": "After OHT 1",
+    "cells_1_based": [
+      1
+    ],
+    "note": "Opening bridge: OHT 1 just finished. This is the 95-minute post-OHT block. Synthetic Northline case; no network. Do not re-teach OHT material.",
+    "optional": false,
+    "dark": true
+  },
+  {
+    "slide": 2,
+    "title": "After OHT 1: the second half of Week 6",
+    "section": "After OHT 1",
+    "cells_1_based": [
+      2
+    ],
+    "note": "The paper covered Weeks 1–5. This block starts from the relational model and ends at a saved query log. Assignment 2 uses the same logic.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 3,
+    "title": "One system, seven tables",
+    "section": "Relational model",
+    "cells_1_based": [
+      6
+    ],
+    "note": "Orient students in the schema before writing SQL. Counts are actual table counts from the build manifest. The model is deliberately small enough to hold in working memory.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 4,
+    "title": "Grain is a promise",
+    "section": "Relations and grain",
+    "cells_1_based": [
+      6
+    ],
+    "note": "ASK: what is one row in deployments? One row in readings? The declared key is the smallest identifier of the observation unit, not necessarily the table primary key.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 5,
+    "title": "Primary key is not the analytical key",
+    "section": "Relations and grain",
+    "cells_1_based": [
+      7
+    ],
+    "note": "DEMO: cell 7. reading_id is unique. The analytical key (sensor_id, observed_on) has six duplicate groups. source_row would not help either: it is unique by construction, not by meaning.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 6,
+    "title": "Foreign keys: check with an anti-join",
+    "section": "Relations and grain",
+    "cells_1_based": [
+      8
+    ],
+    "note": "DEMO: cell 8. Each foreign key is checked by a LEFT JOIN ... WHERE parent key IS NULL. Zero orphans is a result to report, not an assumption.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 7,
+    "title": "Cardinality is a property of the relationship",
+    "section": "Cardinality",
+    "cells_1_based": [
+      9
+    ],
+    "note": "DEMO: cell 9. VS01 and VS02 each have three deployment intervals. One sensor is therefore one-to-many with deployments. sensor_id alone cannot identify the active deployment.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 8,
+    "title": "Projection, selection, order",
+    "section": "Query shape",
+    "cells_1_based": [
+      12
+    ],
+    "note": "DEMO: cell 12. Keep the syntax tour short. Name the columns, the row filter and the ordering. Seven rows return for PS02 in the first week of September.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 9,
+    "title": "CASE makes the policy visible",
+    "section": "Quality policy",
+    "cells_1_based": [
+      13
+    ],
+    "note": "DEMO: cell 13. The source flag and the decision are separate columns. CASE shows the rule; it does not silently filter the rows. Eight invalid and fourteen suspect rows are retained for audit.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 10,
+    "title": "Absent rows are not NULLs",
+    "section": "Quality policy",
+    "cells_1_based": [
+      14
+    ],
+    "note": "DEMO: cell 14. There are zero NULL values in the value column. Missingness is 54 absent sensor-days. Zero-filling would invent observations; the denominator would change.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 11,
+    "title": "Joins follow keys - and time",
+    "section": "Joins and cardinality",
+    "cells_1_based": [
+      16
+    ],
+    "note": "DEMO: cell 16. The chain is reading → active deployment → asset → site. The temporal condition is part of the join key, not a post-filter.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 12,
+    "title": "The dangerous join: sensor_id only",
+    "section": "Joins and cardinality",
+    "cells_1_based": [
+      17
+    ],
+    "note": "DEMO: cell 17. Joining readings to deployments on sensor_id alone returns 2,268 rows. The 336 extra rows are portable-sensor readings duplicated across historical intervals.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 13,
+    "title": "The temporal join closes the trap",
+    "section": "Joins and cardinality",
+    "cells_1_based": [
+      17,
+      19
+    ],
+    "note": "The interval condition is installed_on <= observed_on < removed_on. removed_on is exclusive, so the handover day belongs to the new deployment. The window keeps one active interval per sensor-day.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 14,
+    "title": "Events are windows, not labels",
+    "section": "Joins and cardinality",
+    "cells_1_based": [
+      21
+    ],
+    "note": "DEMO: cell 21. Joining on asset_id alone matches every event for that asset. Adding the date containment returns only readings that actually fell inside an event window. Both numbers are reported.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 15,
+    "title": "Coverage: inner, left, anti",
+    "section": "Joins and cardinality",
+    "cells_1_based": [
+      22
+    ],
+    "note": "DEMO: cell 22. Restricting to current deployments is a coverage decision. The inner join returns 1,865 rows, the left join retains all 1,904, and the anti-join reports the 39 historical readings.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 16,
+    "title": "Make the clean cohort explicit",
+    "section": "Cleaning policy",
+    "cells_1_based": [
+      19
+    ],
+    "note": "DEMO: cell 19. Deduplicate the six confirmed copies, exclude source-flagged suspect/invalid rows, enforce engineering limits, and attach the active deployment. 1,904 rows remain.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 17,
+    "title": "Aggregate at the grain of the question",
+    "section": "Aggregation",
+    "cells_1_based": [
+      24
+    ],
+    "note": "DEMO: cell 24. COUNT(*) is readings, not sites or sensors. S04 has 262 pressure readings because it has three pressure sensors, not because it is more important.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 18,
+    "title": "WHERE filters rows; HAVING filters groups",
+    "section": "Aggregation",
+    "cells_1_based": [
+      25
+    ],
+    "note": "DEMO: cell 25. WHERE removes rows before grouping. HAVING removes groups after aggregation. S04 (262) and S01 (261) pass the >180 threshold.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 19,
+    "title": "Set operations compare whole rows",
+    "section": "Set operations and CTEs",
+    "cells_1_based": [
+      27
+    ],
+    "note": "DEMO: cell 27. UNION removes duplicate event types; UNION ALL preserves all 96 rows. EXCEPT finds sensors never flagged invalid. INTERSECT finds assets with both failures and maintenance.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 20,
+    "title": "Name each grain before the next join",
+    "section": "Set operations and CTEs",
+    "cells_1_based": [
+      19,
+      24,
+      36
+    ],
+    "note": "A CTE is not decoration. It gives the intermediate result a name and a declared grain, so the next join cannot quietly reuse the wrong one.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 21,
+    "title": "Subqueries answer coverage questions",
+    "section": "Set operations and CTEs",
+    "cells_1_based": [
+      28
+    ],
+    "note": "DEMO: cell 28. A correlated scalar subquery finds the latest raw date per sensor; EXISTS reports whether any invalid reading exists. Neither collapses the sensor grain.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 22,
+    "title": "Window functions keep the row grain",
+    "section": "Window functions",
+    "cells_1_based": [
+      30
+    ],
+    "note": "DEMO: cell 30. ROW_NUMBER partitions by sensor and orders by date. The result is one latest row per sensor; all 22 sensors remain in the output.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 23,
+    "title": "LAG and frames compare within a partition",
+    "section": "Window functions",
+    "cells_1_based": [
+      31
+    ],
+    "note": "DEMO: cell 31. LAG gives the previous day; the 7-row frame gives a trailing mean. Shaded bands are P02 event windows, not causal effects.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 24,
+    "title": "SQL and pandas must agree",
+    "section": "Reconciliation",
+    "cells_1_based": [
+      33
+    ],
+    "note": "DEMO: cell 33. The pandas groupby reproduces the SQL summary exactly. The assertion is the check; visual inspection is not enough.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 25,
+    "title": "Register a DataFrame; parameterise the query",
+    "section": "Reconciliation",
+    "cells_1_based": [
+      34
+    ],
+    "note": "DEMO: cell 34. A pandas DataFrame becomes a queryable view. Parameter binding keeps the filter separate from the SQL text. Alert thresholds are policy, not defects.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 26,
+    "title": "Write Parquet, then read it back",
+    "section": "Reconciliation",
+    "cells_1_based": [
+      35
+    ],
+    "note": "DEMO: cell 35. DuckDB writes the clean cohort to Parquet and reads it back. The round-trip count must equal 1,904 before the file is treated as a hand-off.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 27,
+    "title": "Reconcile every row",
+    "section": "Reconciliation",
+    "cells_1_based": [
+      35
+    ],
+    "note": "The accounting table is an assertion: 1,932 raw = 1,904 clean + 6 copies + 14 suspect + 8 invalid. Separately, 54 sensor-days are absent. Both statements are needed.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 28,
+    "title": "Save the query log, not just the CSV",
+    "section": "Reproducibility",
+    "cells_1_based": [
+      36
+    ],
+    "note": "DEMO END: cell 36. Each named query saves SQL text, row count and a result hash. Another person can see what was executed, not only the final cohort.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 29,
+    "title": "Assignment 2: the same logic, a different dataset",
+    "section": "Assignment 2 bridge",
+    "cells_1_based": [],
+    "note": "Bridge to Assignment 2. The students keep the structure: validated cohort, query log, explicit checks and a short interpretation. The dataset changes; the evidence standard does not.",
+    "optional": false,
+    "dark": false
+  },
+  {
+    "slide": 30,
+    "title": "Exit check: defend the query, not just run it",
+    "section": "Exit check",
+    "cells_1_based": [],
+    "note": "Exit questions: name the grain, state the key, state the join cardinality, report coverage. Recommended final answer uses the actual Northline tables and numbers.",
+    "optional": false,
+    "dark": true
+  }
+]

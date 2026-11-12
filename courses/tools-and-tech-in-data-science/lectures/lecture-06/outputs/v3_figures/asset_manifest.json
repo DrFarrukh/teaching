@@ -1,0 +1,794 @@
+{
+  "notebook": "Lecture 6/lecture_6_v3.ipynb",
+  "notebook_sha256": "389e90fca94effc8e5a37f0dd3aeb32212b9a087a1c24103e58973bb8125611d",
+  "source_manifest": {
+    "assets.csv": "6dfcc6990414aba0b4a376a90032c0c53d64115e37238e3d651f3dc8bc8ce1f0",
+    "deployments.csv": "6d74722e4c87257e9778c342cfe46f97b91a4d6fc0490aabd48f4873a382d3bc",
+    "events.csv": "edb2baa0db9bd704a363a717770a31586b98f5f9c30fc41faac466227433a77e",
+    "readings.csv": "5739eb1a45947586361d01440a1976bd2859821aeb001c0a3aeda244c3465c73",
+    "sensor_limits.csv": "f74d3741edc4d4f3927d0b30668b291dcbad430fccc3ec71b07466e9dcca5b7d",
+    "sensors.csv": "d38868a86f61d55e68e670ccfc3bd28c185870d93e3c84ccfb55032ffc0514a5",
+    "sites.csv": "25e71318b2d3d35446aa7ca3be2537a735e492aba0d1f3f91d0e2261746c4c7f",
+    "northline.duckdb": "332ee40c551d351e070916445fb7d9c4518e2e3552ed3d4d9dc08ec02f8849a8"
+  },
+  "evidence_note": "executed offline notebook, Lecture 6/data/build_manifest.json and outputs/v3/query_log.json",
+  "notes_footer": "No network access; the Northline fixture is synthetic teaching data.",
+  "deck_title": "Analytical SQL and relational joins \u2014 V3",
+  "assets": {
+    "l6_grain": {
+      "file": "l6_grain.png",
+      "cells_1_based": [
+        6
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "0d00856569da64902afc3c32dff79f6d1f9134350e26662031d767217247850e",
+      "headers": [
+        "table",
+        "declared key",
+        "grain"
+      ],
+      "rows": [
+        [
+          "sites",
+          "site_id",
+          "one row per site"
+        ],
+        [
+          "assets",
+          "asset_id",
+          "one row per pump asset"
+        ],
+        [
+          "sensors",
+          "sensor_id",
+          "one row per physical sensor"
+        ],
+        [
+          "deployments",
+          "deployment_id",
+          "one row per sensor deployment interval"
+        ],
+        [
+          "readings",
+          "reading_id",
+          "one row per sensor-day reading"
+        ],
+        [
+          "events",
+          "event_id",
+          "one row per maintenance or calibration event"
+        ],
+        [
+          "sensor_limits",
+          "quantity",
+          "one valid range per measurement quantity"
+        ]
+      ]
+    },
+    "l6_pk": {
+      "file": "l6_pk.png",
+      "cells_1_based": [
+        7
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "67107b4837a7e15e648af7b09f185d1b906aad7efd785e90d110a2c2cd56dee0",
+      "headers": [
+        "check_name",
+        "duplicate_keys"
+      ],
+      "rows": [
+        [
+          "sites.site_id",
+          "0"
+        ],
+        [
+          "assets.asset_id",
+          "0"
+        ],
+        [
+          "sensors.sensor_id",
+          "0"
+        ],
+        [
+          "deployments.deployment_id",
+          "0"
+        ],
+        [
+          "readings.reading_id",
+          "0"
+        ],
+        [
+          "readings.(sensor_id, observed_on)",
+          "6"
+        ],
+        [
+          "events.event_id",
+          "0"
+        ],
+        [
+          "sensor_limits.quantity",
+          "0"
+        ]
+      ]
+    },
+    "l6_fk": {
+      "file": "l6_fk.png",
+      "cells_1_based": [
+        8
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "00fd94a02cf009113a22a2c593afe50cd2bc1da05a43bcc443571bd8a94462ab",
+      "headers": [
+        "foreign_key",
+        "orphans"
+      ],
+      "rows": [
+        [
+          "assets.site_id -> sites.site_id",
+          "0"
+        ],
+        [
+          "deployments.sensor_id -> sensors.sensor_id",
+          "0"
+        ],
+        [
+          "deployments.asset_id -> assets.asset_id",
+          "0"
+        ],
+        [
+          "readings.sensor_id -> sensors.sensor_id",
+          "0"
+        ],
+        [
+          "events.asset_id -> assets.asset_id",
+          "0"
+        ]
+      ]
+    },
+    "l6_portable_deployments": {
+      "file": "l6_portable_deployments.png",
+      "cells_1_based": [
+        9
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "06d5aa4024e5e69842e5f37c83484def5a451680f9eb3fb749ba33ff80f06f01",
+      "headers": [
+        "sensor",
+        "deploy",
+        "asset",
+        "from",
+        "to"
+      ],
+      "rows": [
+        [
+          "VS01",
+          "D021",
+          "P02",
+          "2026-01-02",
+          "2026-04-01"
+        ],
+        [
+          "VS01",
+          "D022",
+          "P05",
+          "2026-04-01",
+          "2026-07-15"
+        ],
+        [
+          "VS01",
+          "D023",
+          "P08",
+          "2026-07-15",
+          "current"
+        ],
+        [
+          "VS02",
+          "D024",
+          "P03",
+          "2026-01-02",
+          "2026-05-01"
+        ],
+        [
+          "VS02",
+          "D025",
+          "P07",
+          "2026-05-01",
+          "2026-08-01"
+        ],
+        [
+          "VS02",
+          "D026",
+          "P09",
+          "2026-08-01",
+          "current"
+        ]
+      ]
+    },
+    "l6_quality_decisions": {
+      "file": "l6_quality_decisions.png",
+      "cells_1_based": [
+        13
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "596b2b97de0adaff563fc5084cc2281338cd18ec7e73c87fb5282ce3ec73be66",
+      "headers": [
+        "reading",
+        "sensor",
+        "date",
+        "value",
+        "flag",
+        "decision"
+      ],
+      "rows": [
+        [
+          "R00002",
+          "FS02",
+          "2026-07-01",
+          "21.725",
+          "suspect",
+          "review"
+        ],
+        [
+          "R00112",
+          "FS02",
+          "2026-07-06",
+          "999.000",
+          "invalid",
+          "exclude"
+        ],
+        [
+          "R00118",
+          "FS09",
+          "2026-07-06",
+          "999.000",
+          "invalid",
+          "exclude"
+        ],
+        [
+          "R00121",
+          "PS03",
+          "2026-07-06",
+          "-12.400",
+          "invalid",
+          "exclude"
+        ],
+        [
+          "R00125",
+          "PS07",
+          "2026-07-06",
+          "-3.200",
+          "invalid",
+          "exclude"
+        ],
+        [
+          "R00128",
+          "PS10",
+          "2026-07-06",
+          "-1.500",
+          "invalid",
+          "exclude"
+        ],
+        [
+          "R00129",
+          "VS01",
+          "2026-07-06",
+          "150.000",
+          "invalid",
+          "exclude"
+        ],
+        [
+          "R00130",
+          "VS02",
+          "2026-07-06",
+          "150.000",
+          "invalid",
+          "exclude"
+        ]
+      ]
+    },
+    "l6_missingness": {
+      "file": "l6_missingness.png",
+      "cells_1_based": [
+        14
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "901804a61bfb9194c551f200d1c57d4ee56dc74e058a4d335e1eb3913c3235d1",
+      "headers": [
+        "raw",
+        "non-null",
+        "nulls",
+        "keys",
+        "potential",
+        "absent"
+      ],
+      "rows": [
+        [
+          "1932",
+          "1932",
+          "0",
+          "1926",
+          "1980",
+          "54"
+        ]
+      ]
+    },
+    "l6_joined_preview": {
+      "file": "l6_joined_preview.png",
+      "cells_1_based": [
+        16
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "950e235d235f8145a722262d6b518557ccba2840bc5dac9edd5fa5581555ed97",
+      "headers": [
+        "reading",
+        "sensor",
+        "asset_id",
+        "site_id",
+        "quantity",
+        "date",
+        "value"
+      ],
+      "rows": [
+        [
+          "R00001",
+          "FS01",
+          "P01",
+          "S01",
+          "flow_lps",
+          "2026-07-01",
+          "13.978"
+        ],
+        [
+          "R00002",
+          "FS02",
+          "P02",
+          "S01",
+          "flow_lps",
+          "2026-07-01",
+          "21.725"
+        ],
+        [
+          "R00003",
+          "FS03",
+          "P03",
+          "S01",
+          "flow_lps",
+          "2026-07-01",
+          "19.346"
+        ],
+        [
+          "R00004",
+          "FS04",
+          "P04",
+          "S02",
+          "flow_lps",
+          "2026-07-01",
+          "10.903"
+        ],
+        [
+          "R00005",
+          "FS05",
+          "P05",
+          "S02",
+          "flow_lps",
+          "2026-07-01",
+          "11.725"
+        ],
+        [
+          "R00006",
+          "FS06",
+          "P06",
+          "S03",
+          "flow_lps",
+          "2026-07-01",
+          "15.750"
+        ],
+        [
+          "R00007",
+          "FS07",
+          "P07",
+          "S03",
+          "flow_lps",
+          "2026-07-01",
+          "19.144"
+        ],
+        [
+          "R00008",
+          "FS08",
+          "P08",
+          "S04",
+          "flow_lps",
+          "2026-07-01",
+          "12.484"
+        ]
+      ]
+    },
+    "l6_site_summary": {
+      "file": "l6_site_summary.png",
+      "cells_1_based": [
+        24
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "1608d23d6b433f13dae7ab6fbd425e1af107020d70741fcc077966fb06eb5e17",
+      "headers": [
+        "site_id",
+        "site_name",
+        "readings",
+        "sensors",
+        "days",
+        "mean kPa"
+      ],
+      "rows": [
+        [
+          "S01",
+          "Riverside",
+          "261",
+          "3",
+          "90",
+          "380.00"
+        ],
+        [
+          "S02",
+          "Hillcrest",
+          "175",
+          "2",
+          "90",
+          "380.17"
+        ],
+        [
+          "S03",
+          "Eastfield",
+          "173",
+          "2",
+          "90",
+          "372.36"
+        ],
+        [
+          "S04",
+          "Southbank",
+          "262",
+          "3",
+          "90",
+          "385.23"
+        ]
+      ]
+    },
+    "l6_set_operations": {
+      "file": "l6_set_operations.png",
+      "cells_1_based": [
+        27
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "85b46ea7c881410969fc229bae213ebacef22c3c11766d50aa1857ee74b213f4",
+      "headers": [
+        "operation",
+        "rows"
+      ],
+      "rows": [
+        [
+          "event_type UNION",
+          "4"
+        ],
+        [
+          "event_type UNION ALL",
+          "96"
+        ],
+        [
+          "sensors EXCEPT sensors with invalid",
+          "14"
+        ],
+        [
+          "failure INTERSECT maintenance assets",
+          "10"
+        ]
+      ]
+    },
+    "l6_sensor_flags": {
+      "file": "l6_sensor_flags.png",
+      "cells_1_based": [
+        28
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "28b569b614f7cef3b8e13782338b96201883107ef40aeaef8fc0dfebf0522fa9",
+      "headers": [
+        "sensor_id",
+        "quantity",
+        "latest raw",
+        "invalid?"
+      ],
+      "rows": [
+        [
+          "FS01",
+          "flow_lps",
+          "2026-09-28",
+          "no"
+        ],
+        [
+          "FS02",
+          "flow_lps",
+          "2026-09-28",
+          "yes"
+        ],
+        [
+          "FS03",
+          "flow_lps",
+          "2026-09-28",
+          "no"
+        ],
+        [
+          "FS04",
+          "flow_lps",
+          "2026-09-28",
+          "no"
+        ],
+        [
+          "FS05",
+          "flow_lps",
+          "2026-09-28",
+          "no"
+        ],
+        [
+          "FS06",
+          "flow_lps",
+          "2026-09-28",
+          "yes"
+        ],
+        [
+          "FS07",
+          "flow_lps",
+          "2026-09-28",
+          "no"
+        ],
+        [
+          "FS08",
+          "flow_lps",
+          "2026-09-28",
+          "no"
+        ],
+        [
+          "FS09",
+          "flow_lps",
+          "2026-09-28",
+          "yes"
+        ],
+        [
+          "FS10",
+          "flow_lps",
+          "2026-09-28",
+          "no"
+        ]
+      ]
+    },
+    "l6_latest": {
+      "file": "l6_latest.png",
+      "cells_1_based": [
+        30
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "87469c211cdf7da852a87d89d2d1a2277cf5a49fff5937516401bc09c7ee8b2a",
+      "headers": [
+        "sensor",
+        "quantity",
+        "latest",
+        "value",
+        "days old"
+      ],
+      "rows": [
+        [
+          "FS01",
+          "flow_lps",
+          "2026-09-28",
+          "14.889",
+          "0"
+        ],
+        [
+          "FS02",
+          "flow_lps",
+          "2026-09-28",
+          "13.986",
+          "0"
+        ],
+        [
+          "FS03",
+          "flow_lps",
+          "2026-09-28",
+          "15.649",
+          "0"
+        ],
+        [
+          "FS04",
+          "flow_lps",
+          "2026-09-28",
+          "7.326",
+          "0"
+        ],
+        [
+          "FS05",
+          "flow_lps",
+          "2026-09-28",
+          "14.860",
+          "0"
+        ],
+        [
+          "FS06",
+          "flow_lps",
+          "2026-09-28",
+          "16.758",
+          "0"
+        ],
+        [
+          "FS07",
+          "flow_lps",
+          "2026-09-28",
+          "16.325",
+          "0"
+        ],
+        [
+          "FS08",
+          "flow_lps",
+          "2026-09-28",
+          "8.373",
+          "0"
+        ],
+        [
+          "FS09",
+          "flow_lps",
+          "2026-09-28",
+          "9.306",
+          "0"
+        ],
+        [
+          "FS10",
+          "flow_lps",
+          "2026-09-28",
+          "16.915",
+          "0"
+        ]
+      ]
+    },
+    "l6_accounting_table": {
+      "file": "l6_accounting_table.png",
+      "cells_1_based": [
+        35
+      ],
+      "method": "Reformatted notebook display output",
+      "output_sha256": "22df1c2d14d089e01880ec81073d873e2d830ca8ebaf56f26feffea0dae8c949",
+      "headers": [
+        "measure",
+        "rows"
+      ],
+      "rows": [
+        [
+          "potential sensor-days",
+          "1980"
+        ],
+        [
+          "present unique sensor-days",
+          "1926"
+        ],
+        [
+          "absent sensor-days",
+          "54"
+        ],
+        [
+          "raw rows",
+          "1932"
+        ],
+        [
+          "clean rows",
+          "1904"
+        ],
+        [
+          "duplicate copies",
+          "6"
+        ],
+        [
+          "suspect rows",
+          "14"
+        ],
+        [
+          "invalid rows",
+          "8"
+        ]
+      ]
+    },
+    "l6_model": {
+      "file": "l6_model.png",
+      "cells_1_based": [],
+      "method": "Recomputed from saved cohort/manifest",
+      "output_sha256": "1b96406bc8d3e7ce85db9fda42e27b81a49b2f0c4c95812d843537187342e375",
+      "headers": [],
+      "rows": []
+    },
+    "l6_join_explosion": {
+      "file": "l6_join_explosion.png",
+      "cells_1_based": [],
+      "method": "Recomputed from saved cohort/manifest",
+      "output_sha256": "1141ed7473d0d78a3390d011d2b441e25fc118a256fcf6d14a49731bb25375ed",
+      "headers": [],
+      "rows": []
+    },
+    "l6_event_explosion": {
+      "file": "l6_event_explosion.png",
+      "cells_1_based": [],
+      "method": "Recomputed from saved cohort/manifest",
+      "output_sha256": "6234d111dcbd65a8abd3978efb73308bc3799b9946cdbc365621849c3fefcb59",
+      "headers": [],
+      "rows": []
+    },
+    "l6_coverage": {
+      "file": "l6_coverage.png",
+      "cells_1_based": [],
+      "method": "Recomputed from saved cohort/manifest",
+      "output_sha256": "b07fcf6f431dfb5756c766a6ca7581930faf72439acf79a37d29e6909bcda682",
+      "headers": [],
+      "rows": []
+    },
+    "l6_rolling": {
+      "file": "l6_rolling.png",
+      "cells_1_based": [],
+      "method": "Recomputed from saved cohort/manifest",
+      "output_sha256": "c789bcd235736c7339e382508b6906bcb57b6e7a2bfc14217d9aa5d172c4b92e",
+      "headers": [],
+      "rows": []
+    },
+    "l6_query_log": {
+      "file": "l6_query_log.png",
+      "cells_1_based": [],
+      "method": "Summary of outputs/v3/query_log.csv; each row is an executed named query",
+      "output_sha256": "02e022308a2d84bcd972721f3fc8186a2adf54c531bc01e01ed452d1d52e977f",
+      "headers": [
+        "query",
+        "rows",
+        "result hash"
+      ],
+      "rows": [
+        [
+          "key_checks",
+          8,
+          "25ac5fd46b\u2026"
+        ],
+        [
+          "foreign_key_checks",
+          5,
+          "49087ba771\u2026"
+        ],
+        [
+          "portable_deployments",
+          6,
+          "93fa6ed221\u2026"
+        ],
+        [
+          "coverage_by_quantity",
+          3,
+          "50dd533d80\u2026"
+        ],
+        [
+          "ps02_week",
+          7,
+          "abe14c93f6\u2026"
+        ],
+        [
+          "quality_counts",
+          3,
+          "a2a0746d34\u2026"
+        ],
+        [
+          "quality_decisions",
+          8,
+          "7448d1996a\u2026"
+        ],
+        [
+          "missingness",
+          1,
+          "7b97ba3c57\u2026"
+        ],
+        [
+          "joined_preview",
+          8,
+          "2a3e3a5b37\u2026"
+        ]
+      ]
+    }
+  }
+}

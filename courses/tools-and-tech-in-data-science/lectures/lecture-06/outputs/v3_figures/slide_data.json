@@ -1,0 +1,161 @@
+{
+  "counts": {
+    "sites": 4,
+    "assets": 10,
+    "sensors": 22,
+    "deployments": 26,
+    "readings": 1932,
+    "events": 48,
+    "sensor_limits": 3
+  },
+  "accounting": {
+    "potential_sensor_days": 1980,
+    "present_unique_keys": 1926,
+    "absent_sensor_days": 54,
+    "raw_rows": 1932,
+    "duplicate_copies": 6,
+    "invalid_rows": 8,
+    "suspect_rows": 14,
+    "clean_rows": 1904,
+    "portable_raw_rows": 168,
+    "asset_only_join_rows": 2268,
+    "join_explosion_rows": 336
+  },
+  "join": {
+    "correct": 1932,
+    "wrong": 2268,
+    "explosion": 336,
+    "fixed": 1764,
+    "portable": 168
+  },
+  "events": {
+    "asset_only": 9118,
+    "window": 306
+  },
+  "coverage": {
+    "inner": 1865,
+    "left": 1904,
+    "unmatched": 39
+  },
+  "sites": [
+    {
+      "site_id": "S01",
+      "site_name": "Riverside",
+      "readings": "261",
+      "sensors": "3",
+      "days": "90",
+      "mean_pressure_kpa": "380.00"
+    },
+    {
+      "site_id": "S02",
+      "site_name": "Hillcrest",
+      "readings": "175",
+      "sensors": "2",
+      "days": "90",
+      "mean_pressure_kpa": "380.17"
+    },
+    {
+      "site_id": "S03",
+      "site_name": "Eastfield",
+      "readings": "173",
+      "sensors": "2",
+      "days": "90",
+      "mean_pressure_kpa": "372.36"
+    },
+    {
+      "site_id": "S04",
+      "site_name": "Southbank",
+      "readings": "262",
+      "sensors": "3",
+      "days": "90",
+      "mean_pressure_kpa": "385.23"
+    }
+  ],
+  "alerts": [
+    {
+      "quantity": "flow_lps",
+      "readings_above_alert": "337"
+    },
+    {
+      "quantity": "pressure_kpa",
+      "readings_above_alert": "317"
+    },
+    {
+      "quantity": "vibration_mm_s",
+      "readings_above_alert": "3"
+    }
+  ],
+  "queries": 22,
+  "latest": [
+    {
+      "sensor": "FS01",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "14.889",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS02",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "13.986",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS03",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "15.649",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS04",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "7.326",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS05",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "14.860",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS06",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "16.758",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS07",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "16.325",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS08",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "8.373",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS09",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "9.306",
+      "days old": "0"
+    },
+    {
+      "sensor": "FS10",
+      "quantity": "flow_lps",
+      "latest": "2026-09-28",
+      "value": "16.915",
+      "days old": "0"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Northline Water Utility pump telemetry",
+  "provenance": "SYNTHETIC teaching fixture; no real utility, customer or personal data",
+  "seed": 8086,
+  "start_date": "2026-07-01",
+  "end_date": "2026-09-28",
+  "days": 90,
+  "tables": {
+    "sites": 4,
+    "assets": 10,
+    "sensors": 22,
+    "deployments": 26,
+    "readings": 1932,
+    "events": 48,
+    "sensor_limits": 3
+  },
+  "accounting": {
+    "potential_sensor_days": 1980,
+    "present_unique_keys": 1926,
+    "absent_sensor_days": 54,
+    "raw_rows": 1932,
+    "duplicate_copies": 6,
+    "invalid_rows": 8,
+    "suspect_rows": 14,
+    "clean_rows": 1904,
+    "portable_raw_rows": 168,
+    "asset_only_join_rows": 2268,
+    "join_explosion_rows": 336
+  },
+  "duplicate_keys": [
+    {
+      "sensor_id": "FS03",
+      "observed_on": "2026-08-11"
+    },
+    {
+      "sensor_id": "FS09",
+      "observed_on": "2026-09-18"
+    },
+    {
+      "sensor_id": "PS01",
+      "observed_on": "2026-07-20"
+    },
+    {
+      "sensor_id": "PS07",
+      "observed_on": "2026-09-02"
+    },
+    {
+      "sensor_id": "VS01",
+      "observed_on": "2026-07-23"
+    },
+    {
+      "sensor_id": "VS02",
+      "observed_on": "2026-09-09"
+    }
+  ],
+  "invalid_specs": [
+    {
+      "sensor_id": "PS03",
+      "value": -12.4
+    },
+    {
+      "sensor_id": "PS07",
+      "value": -3.2
+    },
+    {
+      "sensor_id": "FS02",
+      "value": 999.0
+    },
+    {
+      "sensor_id": "FS09",
+      "value": 999.0
+    },
+    {
+      "sensor_id": "VS01",
+      "value": 150.0
+    },
+    {
+      "sensor_id": "VS02",
+      "value": 150.0
+    },
+    {
+      "sensor_id": "PS10",
+      "value": -1.5
+    },
+    {
+      "sensor_id": "FS06",
+      "value": 999.0
+    }
+  ],
+  "notes": {
+    "duplicates": "Source QA note confirms these are accidental copies; remove the extra row only.",
+    "invalid": "Values violate engineering limits and are labelled invalid; retain for audit, exclude from clean cohort.",
+    "suspect": "Values are within limits but flagged suspect; exclude from the validated cohort and report them.",
+    "deployments": "removed_on is exclusive: a deployment covers installed_on <= observed_on < removed_on.",
+    "events": "event windows are inclusive: started_on <= observed_on <= ended_on."
+  },
+  "files": {
+    "assets.csv": "6dfcc6990414aba0b4a376a90032c0c53d64115e37238e3d651f3dc8bc8ce1f0",
+    "deployments.csv": "6d74722e4c87257e9778c342cfe46f97b91a4d6fc0490aabd48f4873a382d3bc",
+    "events.csv": "edb2baa0db9bd704a363a717770a31586b98f5f9c30fc41faac466227433a77e",
+    "readings.csv": "5739eb1a45947586361d01440a1976bd2859821aeb001c0a3aeda244c3465c73",
+    "sensor_limits.csv": "f74d3741edc4d4f3927d0b30668b291dcbad430fccc3ec71b07466e9dcca5b7d",
+    "sensors.csv": "d38868a86f61d55e68e670ccfc3bd28c185870d93e3c84ccfb55032ffc0514a5",
+    "sites.csv": "25e71318b2d3d35446aa7ca3be2537a735e492aba0d1f3f91d0e2261746c4c7f",
+    "northline.duckdb": "332ee40c551d351e070916445fb7d9c4518e2e3552ed3d4d9dc08ec02f8849a8"
+  }
+}

@@ -1,0 +1,5 @@
+quantity,unit,min_valid,max_valid
+pressure_kpa,kPa,0.0,800.0
+flow_lps,L/s,0.0,40.0
+vibration_mm_s,mm/s,0.0,12.0
+motor_temp_c,C,-20.0,110.0

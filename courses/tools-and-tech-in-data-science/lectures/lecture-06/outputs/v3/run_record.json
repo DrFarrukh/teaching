@@ -1,0 +1,31 @@
+{
+  "duckdb": "2.0.0",
+  "pandas": "3.1.0",
+  "database": "Lecture 6/data/northline.duckdb",
+  "db_sha256": "332ee40c551d351e070916445fb7d9c4518e2e3552ed3d4d9dc08ec02f8849a8",
+  "manifest": {
+    "assets.csv": "6dfcc6990414aba0b4a376a90032c0c53d64115e37238e3d651f3dc8bc8ce1f0",
+    "deployments.csv": "6d74722e4c87257e9778c342cfe46f97b91a4d6fc0490aabd48f4873a382d3bc",
+    "events.csv": "edb2baa0db9bd704a363a717770a31586b98f5f9c30fc41faac466227433a77e",
+    "readings.csv": "5739eb1a45947586361d01440a1976bd2859821aeb001c0a3aeda244c3465c73",
+    "sensor_limits.csv": "f74d3741edc4d4f3927d0b30668b291dcbad430fccc3ec71b07466e9dcca5b7d",
+    "sensors.csv": "d38868a86f61d55e68e670ccfc3bd28c185870d93e3c84ccfb55032ffc0514a5",
+    "sites.csv": "25e71318b2d3d35446aa7ca3be2537a735e492aba0d1f3f91d0e2261746c4c7f",
+    "northline.duckdb": "332ee40c551d351e070916445fb7d9c4518e2e3552ed3d4d9dc08ec02f8849a8"
+  },
+  "accounting": {
+    "potential_sensor_days": 1980,
+    "present_unique_keys": 1926,
+    "absent_sensor_days": 54,
+    "raw_rows": 1932,
+    "duplicate_copies": 6,
+    "invalid_rows": 8,
+    "suspect_rows": 14,
+    "clean_rows": 1904,
+    "portable_raw_rows": 168,
+    "asset_only_join_rows": 2268,
+    "join_explosion_rows": 336
+  },
+  "queries": 22,
+  "clean_rows": 1904
+}

@@ -1,0 +1,10 @@
+theme,evidence,decision,residual risk
+Denominator,"17,526 raw rows = 17,520 asset-days + 6 copies; 602 label-positive rows.",Use asset-day denominators; report the six copies separately.,Low
+Distribution,"Repair cost median $6,581, mean $7,429, skew 2.06.",Report median and quantiles; use a log scale for shape.,Low
+Missingness,614 offline asset-days fail at 4.89% versus 3.38% online.,Retain an offline flag; never zero-fill or silently drop.,Medium
+Nonlinearity,Failure rises from about 2% to 4.8–5.0% across the 3.5 mm/s boundary.,Test a threshold rule out of sample; do not assume linearity.,Medium
+Confounding,Asset-level pressure correlation +0.60; within-asset -0.04.,Do not treat pressure as causal; adjust for age or omit it.,High
+Subgroup uncertainty,"S05 6.30% [5.48, 7.24] versus S06 1.44% [1.07, 1.94].","Prioritise S05, but report intervals and denominators.",Medium
+Temporal drift,Group B vibration steps about +0.9 mm/s on 2026-04-01; group A does not.,Flag the calibration change; do not attribute it to pump health.,High
+Leakage,"Post-outcome code perfect on 602/602 positives and 0/16,918 negatives.",Drop next_failure_code and repair_hours_next_7d.,High
+Confirmation,Threshold direction replicates in held-out sites; magnitude differs.,"Treat 3.5 mm/s as a hypothesis, not a population constant.",Medium

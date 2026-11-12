@@ -1,0 +1,22 @@
+{
+  "model_1_mpg": {
+    "intercept": 46.2166,
+    "slope_weight_kg": -0.01686,
+    "r_squared": 0.6926,
+    "se_slope": 0.000569,
+    "p_value_slope": 6.02231496142746e-102,
+    "sigma_error": 4.3327,
+    "sum_residuals": -1.4438228390645236e-11,
+    "orthogonality_x_e": -1.949956640601158e-08
+  },
+  "model_2_gpm": {
+    "intercept": -0.3803,
+    "slope_weight_kg": 0.003822,
+    "r_squared": 0.7833,
+    "se_slope": 0.000102,
+    "p_value_slope": 1.3918176680331303e-131,
+    "sigma_error": 0.7755,
+    "sum_residuals": 2.3021584638627246e-12,
+    "orthogonality_x_e": 3.2014213502407074e-09
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Northline Water Utility asset-day reliability extract",
+  "provenance": "SYNTHETIC teaching fixture; no real utility, customer or personal data",
+  "seed": 8087,
+  "start_date": "2025-10-01",
+  "end_date": "2026-09-30",
+  "days": 365,
+  "tables": {
+    "sites": 6,
+    "assets": 48,
+    "sensor_limits": 4,
+    "asset_days": 17526
+  },
+  "accounting": {
+    "raw_rows": 17526,
+    "unique_asset_days": 17520,
+    "duplicate_copies": 6,
+    "assets": 48,
+    "sites": 6,
+    "days": 365,
+    "potential_asset_days": 17520,
+    "sensor_offline_rows": 614,
+    "sentinel_vibration_rows": 14,
+    "sentinel_temperature_rows": 8,
+    "failures": 88,
+    "label_positive_rows": 602,
+    "label_positive_raw_rows": 603,
+    "assets_with_any_failure": 37,
+    "failure_rate_pct": 3.44,
+    "calibration_group_b": 8762,
+    "calibration_shift_day": "2026-04-01"
+  },
+  "duplicate_keys": [
+    {
+      "asset_id": "P0101",
+      "observed_on": "2025-10-12"
+    },
+    {
+      "asset_id": "P0204",
+      "observed_on": "2025-11-17"
+    },
+    {
+      "asset_id": "P0302",
+      "observed_on": "2025-12-23"
+    },
+    {
+      "asset_id": "P0406",
+      "observed_on": "2026-01-29"
+    },
+    {
+      "asset_id": "P0503",
+      "observed_on": "2026-04-20"
+    },
+    {
+      "asset_id": "P0608",
+      "observed_on": "2026-07-17"
+    }
+  ],
+  "notes": {
+    "grain": "one row per asset per calendar day; raw export includes six duplicate copies",
+    "label": "failure_next_7d = any failure today or in the next seven calendar days",
+    "leakage": "next_failure_code and repair_hours_next_7d are recorded after the outcome and must never be model inputs",
+    "calibration": "calibration_group B sensors have a +0.90 mm/s vibration and +16 kPa pressure step from 2026-04-01; the true failure hazard is unchanged",
+    "sentinels": "vibration 99.9 and motor temperature -999 are instrument sentinels, not genuine extremes"
+  },
+  "files": {
+    "sites.csv": "61c409f0ac9a5735ce6e8c881f69a2a7c389483cafb834e9a957a1ae28699bd6",
+    "assets.csv": "045d1e7f02330d593bc05c74058e9d371d0c9466007facd66f2858bf6408cfb1",
+    "sensor_limits.csv": "7e4532bbe6d8445037d0bc4f2da7a861d93d4d3677ce859c0ad5bac7039d9ccf",
+    "asset_days.csv": "8cb9617fe26c78edc941ee56d6858dba575cb51550825fe2fdf47c0ee53b95b5"
+  }
+}

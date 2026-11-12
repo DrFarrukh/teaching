@@ -1,0 +1,55 @@
+{
+  "notebook": {
+    "cells": 34,
+    "code_cells": 23,
+    "errors": 0,
+    "sha256": "fe4550c94a80d9ea6048543ccf8616d3db292953d59459c06bf97a99f36016b4"
+  },
+  "data": {
+    "files": 4,
+    "tables": {
+      "sites": 6,
+      "assets": 48,
+      "sensor_limits": 4,
+      "asset_days": 17526
+    },
+    "accounting": {
+      "raw_rows": 17526,
+      "unique_asset_days": 17520,
+      "duplicate_copies": 6,
+      "assets": 48,
+      "sites": 6,
+      "days": 365,
+      "potential_asset_days": 17520,
+      "sensor_offline_rows": 614,
+      "sentinel_vibration_rows": 14,
+      "sentinel_temperature_rows": 8,
+      "failures": 88,
+      "label_positive_rows": 602,
+      "label_positive_raw_rows": 603,
+      "assets_with_any_failure": 37,
+      "failure_rate_pct": 3.44,
+      "calibration_group_b": 8762,
+      "calibration_shift_day": "2026-04-01"
+    }
+  },
+  "outputs": {
+    "asset_days": 17520,
+    "findings": 9,
+    "plot_questions": 10,
+    "sites": 6,
+    "assets": 48,
+    "memo_bytes": 1932
+  },
+  "assets": {
+    "assets": 20,
+    "notebook": "Lecture 7/lecture_7_v3.ipynb"
+  },
+  "slides": {
+    "file": "outputs/CS808_Lecture_07_EDA_Quality_Decision_V3.pptx",
+    "slides": 30,
+    "speaker_notes": 30,
+    "notebook_images": 20,
+    "sha256": "67b74fddd829c89b3e50d1a898c1a2335028bd73fb3bcc7b5ba1c9569c7a7905"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pandas": "3.1.1",
+  "numpy": "2.5.4",
+  "matplotlib": "3.11.2",
+  "raw_rows": 17526,
+  "asset_days": 17520,
+  "label_positive": 602,
+  "failures": 88,
+  "offline_rows": 614,
+  "plots": 10,
+  "findings": 9,
+  "manifest": {
+    "sites.csv": "61c409f0ac9a5735ce6e8c881f69a2a7c389483cafb834e9a957a1ae28699bd6",
+    "assets.csv": "045d1e7f02330d593bc05c74058e9d371d0c9466007facd66f2858bf6408cfb1",
+    "sensor_limits.csv": "7e4532bbe6d8445037d0bc4f2da7a861d93d4d3677ce859c0ad5bac7039d9ccf",
+    "asset_days.csv": "8cb9617fe26c78edc941ee56d6858dba575cb51550825fe2fdf47c0ee53b95b5"
+  },
+  "memo": "outputs/v3/eda_memo.md"
+}

@@ -46,3 +46,7 @@ temp/
 
 # Student Lecture 5 study copies and worksheets
 !courses/*/lectures/lecture-05/*.pdf
+
+# Published Data Analysis lecture 6-7 PDF backups
+!courses/data-analysis-and-visualization/lectures/lecture-06/deliverables/*.pdf
+!courses/data-analysis-and-visualization/lectures/lecture-07/deliverables/*.pdf
