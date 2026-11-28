@@ -6,6 +6,6 @@ Public teaching materials: lecture slides, Jupyter notebooks, and selected datas
 
 - [Artificial Neural Networks](courses/artificial-neural-networks/README.md) — Lectures 1–11 with PowerPoint slides, Google Colab notebooks, concept checks, and study materials; Assignment 1; Semester Project (6-page IEEE conference paper).
 - [Data Analysis and Visualization](courses/data-analysis-and-visualization/README.md) — Lectures 1–8 with PowerPoint slides, Google Colab notebooks and data; Assignment 1; Semester Project (6-page IEEE conference paper).
-- [Tools and Tech in Data Science](courses/tools-and-tech-in-data-science/README.md) — Lectures 1–8 with PowerPoint slides, Google Colab notebooks and data; Assignment 1; Semester Project (End-to-End Pipeline & Streamlit Dashboard).
+- [Tools and Tech in Data Science](courses/tools-and-tech-in-data-science/README.md) — Lectures 1–8 with PowerPoint slides, Google Colab notebooks and data; Assignment 1; Semester Project (End-to-End Pipeline & Interactive Dashboard).
 
 Browse the [course site](https://drfarrukh.github.io/teaching/).

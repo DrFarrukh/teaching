@@ -4,7 +4,7 @@
 
 | Item | Details |
 |---|---|
-| **Deliverable** | **6-page IEEE 2-column conference paper** (strictly 6 pages *including* references) + reproducible PyTorch code repository + Point-by-Point Rebuttal |
+| **Deliverable** | **6-page IEEE 2-column conference paper** (strictly 6 pages *including* references) + reproducible code repository + Point-by-Point Rebuttal |
 | **Team Size** | **2–3 students** per team (explicit member contribution table required) |
 | **Template** | IEEE Conference 2-column (`IEEEtran` LaTeX/Overleaf strongly recommended; official IEEE Word template accepted) |
 | **Round-1 Draft Due** | **Sunday, 6 December 2026, 23:59 PKT** (complete 6-page paper PDF + code repository) |
@@ -17,10 +17,10 @@
 
 ## 1. Objective & Research Philosophy
 
-The goal of this project is to take a real, non-trivial modeling problem from raw data to a **rigorous, reproducible 6-page conference-style paper** built around a neural network architecture studied in SE-801 (MLP, CNN / ResNet / 1D-CNN, RNN / LSTM / GRU, or Attention / Transformer).
+The goal of this project is to take a real, non-trivial modeling problem from raw data to a **rigorous, reproducible 6-page conference-style paper** built around a neural network model well matched to your problem.
 
 This project mirrors a real peer-reviewed conference cycle:
-1. Your team submits a **complete Round-1 manuscript** and working PyTorch repository.
+1. Your team submits a **complete Round-1 manuscript** and working code repository.
 2. The instructor reviews every submission and issues structured, numbered reviewer comments.
 3. Your team **addresses every comment**, revises the manuscript and experiments as needed, and resubmits the final paper with a **Point-by-Point Response Letter (Rebuttal Table)**.
 4. Final project grades are assigned after Round-2 resubmission and individual viva.
@@ -44,13 +44,10 @@ Your paper and repository **must** include all six pillars below. Marks reward c
 - Report parameter count, validation metric, and held-out test metric side-by-side with your neural models.
 
 ### 2.3 Neural Architecture & Mathematical Formulation
-- Design or adapt a neural architecture aligned with SE-801:
-  - **Tabular / general:** Regularized MLP / Residual MLP
-  - **Images / 2D grids:** CNN / BatchNorm + ResNet blocks
-  - **Time-series / sensor / audio signals:** 1D-CNN (standard or dilated), Vanilla RNN vs. LSTM / GRU, or Transformer Encoder
-  - **Text / sequences:** Embedding + 1D-CNN / GRU / Multi-Head Self-Attention Encoder
-- Write out the core equations (forward mapping, activation/gating/attention mechanism, loss function, regularization) and provide a **clean tensor-shape trace** for one minibatch.
-- Follow reproducible PyTorch practice: fixed random seeds, `AdamW` (or justified optimizer) + LR schedule, `model.train()` / `model.eval()` discipline, and best-validation `state_dict()` checkpointing. Keep the held-out test set untouched until final evaluation.
+- You are **free to choose any neural network architecture** (custom-built or adapted/fine-tuned), **any optimizer and training schedule**, and **any standard deep-learning framework** (e.g., PyTorch, TensorFlow/Keras, or JAX) suited to your task and data modality (for example: MLPs, CNNs/ResNets, RNNs/LSTMs/GRUs, Transformers/ViTs, GNNs, autoencoders/VAEs, or hybrid models).
+- **Justify** why your chosen architecture, loss function, optimizer, and regularization fit the problem.
+- Write out the core mathematical formulation (forward mapping, key architectural components, loss function, and regularization) and provide a **clean tensor-shape trace** for one minibatch.
+- Follow reproducible training practice: fixed random seeds, proper train/eval mode separation, validation-based checkpointing/model selection, and keeping the held-out test set untouched until final evaluation.
 
 ### 2.4 Controlled Ablation Study (Minimum 2 Ablations)
 Run at least **two controlled ablations** where you isolate one design choice at a time under the **exact same split, seed(s), and training budget** — for example:
@@ -66,7 +63,7 @@ Report multi-seed mean ± std where compute permits (at least 3 seeds for lightw
 - Include a compact **Compute & Efficiency Table** reporting:
   - Trainable parameter count
   - Saved checkpoint size (MB)
-  - Inference latency (ms per sample or batch, measured with warm-up runs and `torch.no_grad()` + `torch.cuda.synchronize()` if on GPU) and hardware specification (CPU/GPU model).
+  - Inference latency (ms per sample or batch, measured with warm-up runs and inference-only evaluation, with GPU synchronization if on GPU) and hardware specification (CPU/GPU model).
 
 ### 2.6 Reproducible Code Repository
 Submit a clean GitHub repository URL (or self-contained ZIP) containing:
@@ -99,7 +96,7 @@ Submit a clean GitHub repository URL (or self-contained ZIP) containing:
 
 | Stage | Deadline | Required Deliverables |
 |---|---|---|
-| **Round 1: Full Draft** | **Sun 6 Dec 2026, 23:59 PKT** | `SE801_Project_TeamXX_Draft.pdf` (6-page IEEE PDF) + link/ZIP of working PyTorch code repo. Must be a **complete** paper (not an outline or half-finished draft). |
+| **Round 1: Full Draft** | **Sun 6 Dec 2026, 23:59 PKT** | `SE801_Project_TeamXX_Draft.pdf` (6-page IEEE PDF) + link/ZIP of working code repo. Must be a **complete** paper (not an outline or half-finished draft). |
 | **Instructor Review** | **Tue 8 Dec 2026** | Instructor returns a structured review form with numbered Major (`M1, M2, ...`) and Minor (`m1, m2, ...`) comments. |
 | **Round 2: Final Package** | **Fri 11 Dec 2026, 23:59 PKT** | 1. `SE801_Project_TeamXX_Final.pdf` (clean 6-page IEEE PDF)<br>2. `SE801_Project_TeamXX_Highlighted.pdf` (same paper with revisions highlighted in **blue** or `latexdiff`)<br>3. `SE801_Project_TeamXX_Rebuttal.pdf` (Point-by-Point Response Table addressing **every** `M` and `m` comment)<br>4. Final updated code repository link / ZIP |
 | **Defense & Viva** | **Week 15 Class** | 5–6 minute team presentation (max 6 slides) + 2–3 minutes of individual technical questioning per member. |

@@ -62,21 +62,21 @@ Specify the data source, license, total samples, input tensor shape $(C, H, W)$ 
 Define the grouping key (subject ID, session ID, or chronological cutoff) separating \texttt{train}, \texttt{val}, and \texttt{test}. Confirm that an automated disjointness assertion in your code verifies zero overlap across splits and that all scalers/statistics are fitted strictly on training data.
 
 \subsection{Training Protocol and Evaluation Metrics}
-Fix random seeds, optimizer (e.g., AdamW), learning rate schedule, batch size, early-stopping / best-validation \texttt{state\_dict()} checkpointing criterion, and primary evaluation metrics suited to class balance or task cost. Keep the test set untouched until the recipe is frozen.
+State and justify your framework, fixed random seeds, optimizer, learning-rate schedule, batch size, validation checkpointing/selection rule, and primary evaluation metrics suited to class balance or task cost. Keep the test set untouched until the recipe is frozen.
 
 \section{Methodology}
 \label{sec:method}
 
 \subsection{Baseline Model}
-Describe your honest non-neural or shallow MLP baseline evaluated on the exact same split.
+Describe your honest non-neural or simple baseline evaluated on the exact same split.
 
 \subsection{Neural Architecture and Mathematical Formulation}
-Present the exact formulation of your chosen neural architecture (MLP, CNN/ResNet, 1D-CNN, RNN/LSTM/GRU, or Transformer). For example, a residual block computes:
+Present and justify your chosen neural network architecture (any family suited to your modality and task, built from scratch or adapted/fine-tuned). Include the core mathematical formulation (e.g., forward blocks, objective function, regularization), for instance:
 \begin{equation}
-\mathbf{y} = \mathcal{F}(\mathbf{x}; \theta) + \mathbf{x},
-\label{eq:residual}
+\mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \ell\!\left(f_\theta(\mathbf{x}_i),\, y_i\right) + \Omega(\theta),
+\label{eq:objective}
 \end{equation}
-providing an identity gradient path $\frac{\partial \mathbf{y}}{\partial \mathbf{x}} = \frac{\partial \mathcal{F}}{\partial \mathbf{x}} + \mathbf{I}$. Include a concise tensor-shape trace from input batch to output logits and state the exact loss function and regularization.
+along with a concise tensor-shape trace from input minibatch to output predictions.
 
 \section{Results and Ablation Study}
 \label{sec:results}

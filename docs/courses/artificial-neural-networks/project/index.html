@@ -40,7 +40,7 @@
 
   <table>
     <tbody>
-      <tr><th>Deliverable</th><td><strong>Strictly 6-page IEEE 2-column conference paper</strong> (including references) + reproducible PyTorch code repository + Point-by-Point Rebuttal</td></tr>
+      <tr><th>Deliverable</th><td><strong>Strictly 6-page IEEE 2-column conference paper</strong> (including references) + reproducible code repository + Point-by-Point Rebuttal</td></tr>
       <tr><th>Team Size</th><td><strong>2–3 students</strong> per team (explicit Author Contributions table required)</td></tr>
       <tr><th>Template</th><td>IEEE Conference 2-column (<code>IEEEtran</code> LaTeX/Overleaf strongly recommended; official IEEE Word template allowed)</td></tr>
       <tr><th>Round-1 Full Draft Due</th><td><strong>Sunday, 6 December 2026, 23:59 PKT</strong> (complete 6-page paper PDF + working code repo)</td></tr>
@@ -58,7 +58,7 @@
   <ol>
     <li><strong>Problem Framing &amp; Leakage-Free Split:</strong> Define input tensor shapes, target, and why a neural architecture is justified. Use a domain-valid split (subject-grouped, session-grouped, or chronological) verified by an automated disjointness <code>assert</code> in code. Fit all normalization strictly on training data.</li>
     <li><strong>Honest Simple Baseline:</strong> Evaluate a non-neural or shallow MLP baseline on the exact same split and protocol.</li>
-    <li><strong>Neural Architecture &amp; Math Formulation:</strong> Design/adapt an SE-801 architecture (MLP, CNN/ResNet, 1D-CNN, RNN/LSTM/GRU, or Attention/Transformer) with explicit equations, a minibatch tensor-shape trace, fixed seeds, <code>AdamW</code> + LR schedule, <code>train()</code>/<code>eval()</code> discipline, and best-validation <code>state_dict()</code> checkpointing.</li>
+    <li><strong>Neural Architecture &amp; Math Formulation:</strong> Choose <strong>any</strong> neural architecture (custom or adapted/fine-tuned), optimizer, training schedule, and DL framework (PyTorch, TensorFlow/Keras, JAX) well matched to your problem. Justify your choices, provide clear equations and a minibatch tensor-shape trace, use fixed seeds, and select checkpoints strictly on validation data.</li>
     <li><strong>Controlled Ablations (Minimum 2):</strong> Isolate one design choice at a time under identical splits, seeds, and budgets (e.g., plain vs. residual, normalization choice, or 1D-CNN vs. GRU vs. Transformer).</li>
     <li><strong>Error Analysis &amp; Compute Card:</strong> Inspect concrete failure modes, state an explicit <em>evidence boundary / refused claim</em>, and report trainable parameters, checkpoint size (MB), hardware, and warm-up-excluded inference latency.</li>
     <li><strong>Reproducible Code Repository:</strong> Clean repo with relative paths, <code>requirements.txt</code>, fixed seeds, and runnable scripts/notebooks matching reported tables and figures.</li>

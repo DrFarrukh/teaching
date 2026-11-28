@@ -50,11 +50,12 @@ Directly integrate your **Lecture 8 Dataset Collection Sheet** into the paper's 
 - Every figure must have a **self-contained caption** stating the takeaway, sample size `N`, and key caveat.
 
 ### 2.3 ML / DL / DGM Modeling as an Analytical Instrument
-- You are free to use any model family appropriate to your question: classical ML (regression, tree ensembles, clustering/PCA), Deep Learning (MLP, CNN, RNN, Transformer), or Deep Generative Models (e.g., VAE/GAN/diffusion-based augmentation, anomaly detection, or representation learning).
+- You are **free to choose any model family, optimizer, and software stack** appropriate to your question and data modality: classical ML (regression, tree ensembles, clustering/PCA), Deep Learning (MLP, CNN, RNN, Transformer, GNN), or Deep Generative Models (e.g., VAE/GAN/diffusion-based augmentation, anomaly detection, or representation learning), using any standard reproducible libraries (e.g., Python/R, scikit-learn, XGBoost/LightGBM, PyTorch, TensorFlow/Keras, Matplotlib/Seaborn/Plotly).
 - **Mandatory rigor rules:**
+  - Justify why your chosen model and visualization/analysis workflow fit the question.
   - Compare against an **honest simple baseline** (e.g., naive rule, linear/logistic model, or unaugmented model) on the **exact same leakage-free split** (grouped by subject/site or chronological where time-ordered).
   - Fit all scalers, imputers, encoders, and generative augmenters **on training data only**.
-  - Verify your modeling assumptions (e.g., residual diagnostics for regression, stability across seeds/scaling for clustering, or FID/downstream utility & leakage checks if using DGM synthetic data).
+  - Verify your modeling assumptions (e.g., residual diagnostics for regression, stability across seeds/scaling for clustering, or downstream utility & leakage checks if using DGM synthetic data).
 
 ### 2.4 Decision-Aware Evaluation & Subgroup Error Analysis
 - Never rely on headline accuracy alone. Match metrics to prevalence and decision costs:

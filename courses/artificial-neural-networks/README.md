@@ -22,4 +22,4 @@ Taught on the board. The slides follow the board lecture step by step, and each 
 
 ## Semester Project
 
-- [Semester Project: 6-Page IEEE Conference Paper & Reproducible PyTorch Code](project/README.md) ([Web page](https://drfarrukh.github.io/teaching/courses/artificial-neural-networks/project/)) — teams of 2–3; Round-1 Draft due **Sunday 6 December 2026, 23:59 PKT** → Reviews returned **Tuesday 8 December** → Final Resubmission + Rebuttal due **Friday 11 December 2026, 23:59 PKT**. [Starter kit](project/SE801_Project_Starter/) · [Download ZIP](project/SE801_Project_Starter.zip).
+- [Semester Project: 6-Page IEEE Conference Paper & Reproducible Code](project/README.md) ([Web page](https://drfarrukh.github.io/teaching/courses/artificial-neural-networks/project/)) — teams of 2–3; Round-1 Draft due **Sunday 6 December 2026, 23:59 PKT** → Reviews returned **Tuesday 8 December** → Final Resubmission + Rebuttal due **Friday 11 December 2026, 23:59 PKT**. [Starter kit](project/SE801_Project_Starter/) · [Download ZIP](project/SE801_Project_Starter.zip).
