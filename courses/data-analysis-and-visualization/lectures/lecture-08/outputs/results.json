@@ -1,0 +1,127 @@
+{
+  "asl": {
+    "n_raw": 2601,
+    "n_clean": 2496,
+    "n_dropped_qc": 105,
+    "n_letters_samples": 1260,
+    "n_nongesture_samples": 1236,
+    "nongesture_pct": 49.5,
+    "n_subjects": 10,
+    "n_sessions": 5,
+    "sampling_rate_hz": 50,
+    "timesteps": 90,
+    "window_sec": 1.8,
+    "samples_with_clipping": 1567,
+    "samples_with_clipping_pct": 62.78,
+    "total_clipped_elements": 12784,
+    "clip_by_channel": {
+      "Accel X": 103,
+      "Accel Y": 190,
+      "Accel Z": 207,
+      "Gyro X": 5676,
+      "Gyro Y": 4264,
+      "Gyro Z": 2344
+    },
+    "clip_by_sensor": {
+      "Thumb (S0)": 1749,
+      "Index (S1)": 2746,
+      "Middle (S2)": 2609,
+      "Ring (S3)": 2247,
+      "Little (S4)": 3433
+    },
+    "top_5_clipped_letters": [
+      {
+        "letter": "L",
+        "pct": 81.2
+      },
+      {
+        "letter": "V",
+        "pct": 79.6
+      },
+      {
+        "letter": "J",
+        "pct": 75.0
+      },
+      {
+        "letter": "E",
+        "pct": 73.5
+      },
+      {
+        "letter": "K",
+        "pct": 72.9
+      }
+    ],
+    "missing_subject_session": {
+      "subject": 2,
+      "session": 3,
+      "samples_present": 25
+    },
+    "example_clipped_sample": {
+      "index": 470,
+      "letter": "L",
+      "subject": 4,
+      "session": 5,
+      "sensor": "Little (S4)",
+      "channel": "Gyro X",
+      "clipped_steps": 19
+    }
+  },
+  "heart_4hospitals": {
+    "n_total": 920,
+    "columns": [
+      "Hospital",
+      "Age",
+      "Sex",
+      "Blood_Pressure",
+      "Cholesterol",
+      "Heart_Disease"
+    ],
+    "by_hospital": {
+      "Cleveland": {
+        "n": 303,
+        "male_pct": 68.0,
+        "disease_pct": 45.9,
+        "mean_age": 54.4,
+        "chol_zero": 0,
+        "bp_na": 0
+      },
+      "Hungary": {
+        "n": 294,
+        "male_pct": 72.4,
+        "disease_pct": 36.1,
+        "mean_age": 47.8,
+        "chol_zero": 0,
+        "bp_na": 1
+      },
+      "Switzerland": {
+        "n": 123,
+        "male_pct": 91.9,
+        "disease_pct": 93.5,
+        "mean_age": 55.3,
+        "chol_zero": 123,
+        "bp_na": 2
+      },
+      "VA Long Beach": {
+        "n": 200,
+        "male_pct": 97.0,
+        "disease_pct": 74.5,
+        "mean_age": 59.4,
+        "chol_zero": 49,
+        "bp_na": 56
+      }
+    },
+    "chol_zero_total": 172,
+    "bp_zero_total": 1,
+    "bp_ends_in_0_pct": 65.2,
+    "bp_ends_in_5_pct": 12.6,
+    "bp_ends_in_0_or_5_pct": 77.8,
+    "naive_dropna_kept": 834,
+    "fixed_dropna_kept": 675,
+    "fixed_dropna_by_hospital": {
+      "Cleveland": 303,
+      "Hungary": 270,
+      "Switzerland": 0,
+      "VA Long Beach": 102
+    }
+  }
+}

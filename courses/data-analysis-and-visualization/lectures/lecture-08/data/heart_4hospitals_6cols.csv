@@ -1,0 +1,921 @@
+Hospital,Age,Sex,Blood_Pressure,Cholesterol,Heart_Disease
+Cleveland,63.0,Male,145.0,233.0,No
+Cleveland,67.0,Male,160.0,286.0,Yes
+Cleveland,67.0,Male,120.0,229.0,Yes
+Cleveland,37.0,Male,130.0,250.0,No
+Cleveland,41.0,Female,130.0,204.0,No
+Cleveland,56.0,Male,120.0,236.0,No
+Cleveland,62.0,Female,140.0,268.0,Yes
+Cleveland,57.0,Female,120.0,354.0,No
+Cleveland,63.0,Male,130.0,254.0,Yes
+Cleveland,53.0,Male,140.0,203.0,Yes
+Cleveland,57.0,Male,140.0,192.0,No
+Cleveland,56.0,Female,140.0,294.0,No
+Cleveland,56.0,Male,130.0,256.0,Yes
+Cleveland,44.0,Male,120.0,263.0,No
+Cleveland,52.0,Male,172.0,199.0,No
+Cleveland,57.0,Male,150.0,168.0,No
+Cleveland,48.0,Male,110.0,229.0,Yes
+Cleveland,54.0,Male,140.0,239.0,No
+Cleveland,48.0,Female,130.0,275.0,No
+Cleveland,49.0,Male,130.0,266.0,No
+Cleveland,64.0,Male,110.0,211.0,No
+Cleveland,58.0,Female,150.0,283.0,No
+Cleveland,58.0,Male,120.0,284.0,Yes
+Cleveland,58.0,Male,132.0,224.0,Yes
+Cleveland,60.0,Male,130.0,206.0,Yes
+Cleveland,50.0,Female,120.0,219.0,No
+Cleveland,58.0,Female,120.0,340.0,No
+Cleveland,66.0,Female,150.0,226.0,No
+Cleveland,43.0,Male,150.0,247.0,No
+Cleveland,40.0,Male,110.0,167.0,Yes
+Cleveland,69.0,Female,140.0,239.0,No
+Cleveland,60.0,Male,117.0,230.0,Yes
+Cleveland,64.0,Male,140.0,335.0,Yes
+Cleveland,59.0,Male,135.0,234.0,No
+Cleveland,44.0,Male,130.0,233.0,No
+Cleveland,42.0,Male,140.0,226.0,No
+Cleveland,43.0,Male,120.0,177.0,Yes
+Cleveland,57.0,Male,150.0,276.0,Yes
+Cleveland,55.0,Male,132.0,353.0,Yes
+Cleveland,61.0,Male,150.0,243.0,No
+Cleveland,65.0,Female,150.0,225.0,Yes
+Cleveland,40.0,Male,140.0,199.0,No
+Cleveland,71.0,Female,160.0,302.0,No
+Cleveland,59.0,Male,150.0,212.0,No
+Cleveland,61.0,Female,130.0,330.0,Yes
+Cleveland,58.0,Male,112.0,230.0,Yes
+Cleveland,51.0,Male,110.0,175.0,No
+Cleveland,50.0,Male,150.0,243.0,Yes
+Cleveland,65.0,Female,140.0,417.0,No
+Cleveland,53.0,Male,130.0,197.0,No
+Cleveland,41.0,Female,105.0,198.0,No
+Cleveland,65.0,Male,120.0,177.0,No
+Cleveland,44.0,Male,112.0,290.0,Yes
+Cleveland,44.0,Male,130.0,219.0,No
+Cleveland,60.0,Male,130.0,253.0,Yes
+Cleveland,54.0,Male,124.0,266.0,Yes
+Cleveland,50.0,Male,140.0,233.0,Yes
+Cleveland,41.0,Male,110.0,172.0,Yes
+Cleveland,54.0,Male,125.0,273.0,No
+Cleveland,51.0,Male,125.0,213.0,No
+Cleveland,51.0,Female,130.0,305.0,Yes
+Cleveland,46.0,Female,142.0,177.0,No
+Cleveland,58.0,Male,128.0,216.0,Yes
+Cleveland,54.0,Female,135.0,304.0,No
+Cleveland,54.0,Male,120.0,188.0,Yes
+Cleveland,60.0,Male,145.0,282.0,Yes
+Cleveland,60.0,Male,140.0,185.0,Yes
+Cleveland,54.0,Male,150.0,232.0,No
+Cleveland,59.0,Male,170.0,326.0,Yes
+Cleveland,46.0,Male,150.0,231.0,Yes
+Cleveland,65.0,Female,155.0,269.0,No
+Cleveland,67.0,Male,125.0,254.0,Yes
+Cleveland,62.0,Male,120.0,267.0,Yes
+Cleveland,65.0,Male,110.0,248.0,Yes
+Cleveland,44.0,Male,110.0,197.0,Yes
+Cleveland,65.0,Female,160.0,360.0,No
+Cleveland,60.0,Male,125.0,258.0,Yes
+Cleveland,51.0,Female,140.0,308.0,No
+Cleveland,48.0,Male,130.0,245.0,No
+Cleveland,58.0,Male,150.0,270.0,Yes
+Cleveland,45.0,Male,104.0,208.0,No
+Cleveland,53.0,Female,130.0,264.0,No
+Cleveland,39.0,Male,140.0,321.0,No
+Cleveland,68.0,Male,180.0,274.0,Yes
+Cleveland,52.0,Male,120.0,325.0,No
+Cleveland,44.0,Male,140.0,235.0,No
+Cleveland,47.0,Male,138.0,257.0,No
+Cleveland,53.0,Female,128.0,216.0,No
+Cleveland,53.0,Female,138.0,234.0,No
+Cleveland,51.0,Female,130.0,256.0,No
+Cleveland,66.0,Male,120.0,302.0,No
+Cleveland,62.0,Female,160.0,164.0,Yes
+Cleveland,62.0,Male,130.0,231.0,No
+Cleveland,44.0,Female,108.0,141.0,No
+Cleveland,63.0,Female,135.0,252.0,No
+Cleveland,52.0,Male,128.0,255.0,Yes
+Cleveland,59.0,Male,110.0,239.0,Yes
+Cleveland,60.0,Female,150.0,258.0,Yes
+Cleveland,52.0,Male,134.0,201.0,No
+Cleveland,48.0,Male,122.0,222.0,No
+Cleveland,45.0,Male,115.0,260.0,No
+Cleveland,34.0,Male,118.0,182.0,No
+Cleveland,57.0,Female,128.0,303.0,No
+Cleveland,71.0,Female,110.0,265.0,No
+Cleveland,49.0,Male,120.0,188.0,Yes
+Cleveland,54.0,Male,108.0,309.0,No
+Cleveland,59.0,Male,140.0,177.0,Yes
+Cleveland,57.0,Male,128.0,229.0,Yes
+Cleveland,61.0,Male,120.0,260.0,Yes
+Cleveland,39.0,Male,118.0,219.0,Yes
+Cleveland,61.0,Female,145.0,307.0,Yes
+Cleveland,56.0,Male,125.0,249.0,Yes
+Cleveland,52.0,Male,118.0,186.0,No
+Cleveland,43.0,Female,132.0,341.0,Yes
+Cleveland,62.0,Female,130.0,263.0,Yes
+Cleveland,41.0,Male,135.0,203.0,No
+Cleveland,58.0,Male,140.0,211.0,No
+Cleveland,35.0,Female,138.0,183.0,No
+Cleveland,63.0,Male,130.0,330.0,Yes
+Cleveland,65.0,Male,135.0,254.0,Yes
+Cleveland,48.0,Male,130.0,256.0,Yes
+Cleveland,63.0,Female,150.0,407.0,Yes
+Cleveland,51.0,Male,100.0,222.0,No
+Cleveland,55.0,Male,140.0,217.0,Yes
+Cleveland,65.0,Male,138.0,282.0,Yes
+Cleveland,45.0,Female,130.0,234.0,No
+Cleveland,56.0,Female,200.0,288.0,Yes
+Cleveland,54.0,Male,110.0,239.0,Yes
+Cleveland,44.0,Male,120.0,220.0,No
+Cleveland,62.0,Female,124.0,209.0,No
+Cleveland,54.0,Male,120.0,258.0,No
+Cleveland,51.0,Male,94.0,227.0,No
+Cleveland,29.0,Male,130.0,204.0,No
+Cleveland,51.0,Male,140.0,261.0,No
+Cleveland,43.0,Female,122.0,213.0,No
+Cleveland,55.0,Female,135.0,250.0,No
+Cleveland,70.0,Male,145.0,174.0,Yes
+Cleveland,62.0,Male,120.0,281.0,Yes
+Cleveland,35.0,Male,120.0,198.0,Yes
+Cleveland,51.0,Male,125.0,245.0,No
+Cleveland,59.0,Male,140.0,221.0,No
+Cleveland,59.0,Male,170.0,288.0,Yes
+Cleveland,52.0,Male,128.0,205.0,No
+Cleveland,64.0,Male,125.0,309.0,Yes
+Cleveland,58.0,Male,105.0,240.0,No
+Cleveland,47.0,Male,108.0,243.0,Yes
+Cleveland,57.0,Male,165.0,289.0,Yes
+Cleveland,41.0,Male,112.0,250.0,No
+Cleveland,45.0,Male,128.0,308.0,No
+Cleveland,60.0,Female,102.0,318.0,No
+Cleveland,52.0,Male,152.0,298.0,No
+Cleveland,42.0,Female,102.0,265.0,No
+Cleveland,67.0,Female,115.0,564.0,No
+Cleveland,55.0,Male,160.0,289.0,Yes
+Cleveland,64.0,Male,120.0,246.0,Yes
+Cleveland,70.0,Male,130.0,322.0,Yes
+Cleveland,51.0,Male,140.0,299.0,Yes
+Cleveland,58.0,Male,125.0,300.0,Yes
+Cleveland,60.0,Male,140.0,293.0,Yes
+Cleveland,68.0,Male,118.0,277.0,No
+Cleveland,46.0,Male,101.0,197.0,No
+Cleveland,77.0,Male,125.0,304.0,Yes
+Cleveland,54.0,Female,110.0,214.0,No
+Cleveland,58.0,Female,100.0,248.0,No
+Cleveland,48.0,Male,124.0,255.0,No
+Cleveland,57.0,Male,132.0,207.0,No
+Cleveland,52.0,Male,138.0,223.0,No
+Cleveland,54.0,Female,132.0,288.0,No
+Cleveland,35.0,Male,126.0,282.0,Yes
+Cleveland,45.0,Female,112.0,160.0,No
+Cleveland,70.0,Male,160.0,269.0,Yes
+Cleveland,53.0,Male,142.0,226.0,No
+Cleveland,59.0,Female,174.0,249.0,Yes
+Cleveland,62.0,Female,140.0,394.0,No
+Cleveland,64.0,Male,145.0,212.0,Yes
+Cleveland,57.0,Male,152.0,274.0,Yes
+Cleveland,52.0,Male,108.0,233.0,No
+Cleveland,56.0,Male,132.0,184.0,Yes
+Cleveland,43.0,Male,130.0,315.0,No
+Cleveland,53.0,Male,130.0,246.0,No
+Cleveland,48.0,Male,124.0,274.0,Yes
+Cleveland,56.0,Female,134.0,409.0,Yes
+Cleveland,42.0,Male,148.0,244.0,No
+Cleveland,59.0,Male,178.0,270.0,No
+Cleveland,60.0,Female,158.0,305.0,Yes
+Cleveland,63.0,Female,140.0,195.0,No
+Cleveland,42.0,Male,120.0,240.0,No
+Cleveland,66.0,Male,160.0,246.0,Yes
+Cleveland,54.0,Male,192.0,283.0,Yes
+Cleveland,69.0,Male,140.0,254.0,Yes
+Cleveland,50.0,Male,129.0,196.0,No
+Cleveland,51.0,Male,140.0,298.0,Yes
+Cleveland,43.0,Male,132.0,247.0,Yes
+Cleveland,62.0,Female,138.0,294.0,Yes
+Cleveland,68.0,Female,120.0,211.0,No
+Cleveland,67.0,Male,100.0,299.0,Yes
+Cleveland,69.0,Male,160.0,234.0,No
+Cleveland,45.0,Female,138.0,236.0,No
+Cleveland,50.0,Female,120.0,244.0,No
+Cleveland,59.0,Male,160.0,273.0,Yes
+Cleveland,50.0,Female,110.0,254.0,No
+Cleveland,64.0,Female,180.0,325.0,No
+Cleveland,57.0,Male,150.0,126.0,No
+Cleveland,64.0,Female,140.0,313.0,No
+Cleveland,43.0,Male,110.0,211.0,No
+Cleveland,45.0,Male,142.0,309.0,Yes
+Cleveland,58.0,Male,128.0,259.0,Yes
+Cleveland,50.0,Male,144.0,200.0,Yes
+Cleveland,55.0,Male,130.0,262.0,No
+Cleveland,62.0,Female,150.0,244.0,Yes
+Cleveland,37.0,Female,120.0,215.0,No
+Cleveland,38.0,Male,120.0,231.0,Yes
+Cleveland,41.0,Male,130.0,214.0,No
+Cleveland,66.0,Female,178.0,228.0,Yes
+Cleveland,52.0,Male,112.0,230.0,Yes
+Cleveland,56.0,Male,120.0,193.0,No
+Cleveland,46.0,Female,105.0,204.0,No
+Cleveland,46.0,Female,138.0,243.0,No
+Cleveland,64.0,Female,130.0,303.0,No
+Cleveland,59.0,Male,138.0,271.0,No
+Cleveland,41.0,Female,112.0,268.0,No
+Cleveland,54.0,Female,108.0,267.0,No
+Cleveland,39.0,Female,94.0,199.0,No
+Cleveland,53.0,Male,123.0,282.0,Yes
+Cleveland,63.0,Female,108.0,269.0,Yes
+Cleveland,34.0,Female,118.0,210.0,No
+Cleveland,47.0,Male,112.0,204.0,No
+Cleveland,67.0,Female,152.0,277.0,No
+Cleveland,54.0,Male,110.0,206.0,Yes
+Cleveland,66.0,Male,112.0,212.0,Yes
+Cleveland,52.0,Female,136.0,196.0,No
+Cleveland,55.0,Female,180.0,327.0,Yes
+Cleveland,49.0,Male,118.0,149.0,Yes
+Cleveland,74.0,Female,120.0,269.0,No
+Cleveland,54.0,Female,160.0,201.0,No
+Cleveland,54.0,Male,122.0,286.0,Yes
+Cleveland,56.0,Male,130.0,283.0,Yes
+Cleveland,46.0,Male,120.0,249.0,Yes
+Cleveland,49.0,Female,134.0,271.0,No
+Cleveland,42.0,Male,120.0,295.0,No
+Cleveland,41.0,Male,110.0,235.0,No
+Cleveland,41.0,Female,126.0,306.0,No
+Cleveland,49.0,Female,130.0,269.0,No
+Cleveland,61.0,Male,134.0,234.0,Yes
+Cleveland,60.0,Female,120.0,178.0,No
+Cleveland,67.0,Male,120.0,237.0,Yes
+Cleveland,58.0,Male,100.0,234.0,Yes
+Cleveland,47.0,Male,110.0,275.0,Yes
+Cleveland,52.0,Male,125.0,212.0,Yes
+Cleveland,62.0,Male,128.0,208.0,No
+Cleveland,57.0,Male,110.0,201.0,No
+Cleveland,58.0,Male,146.0,218.0,Yes
+Cleveland,64.0,Male,128.0,263.0,No
+Cleveland,51.0,Female,120.0,295.0,No
+Cleveland,43.0,Male,115.0,303.0,No
+Cleveland,42.0,Female,120.0,209.0,No
+Cleveland,67.0,Female,106.0,223.0,No
+Cleveland,76.0,Female,140.0,197.0,No
+Cleveland,70.0,Male,156.0,245.0,No
+Cleveland,57.0,Male,124.0,261.0,Yes
+Cleveland,44.0,Female,118.0,242.0,No
+Cleveland,58.0,Female,136.0,319.0,Yes
+Cleveland,60.0,Female,150.0,240.0,No
+Cleveland,44.0,Male,120.0,226.0,No
+Cleveland,61.0,Male,138.0,166.0,Yes
+Cleveland,42.0,Male,136.0,315.0,Yes
+Cleveland,52.0,Male,128.0,204.0,Yes
+Cleveland,59.0,Male,126.0,218.0,Yes
+Cleveland,40.0,Male,152.0,223.0,Yes
+Cleveland,42.0,Male,130.0,180.0,No
+Cleveland,61.0,Male,140.0,207.0,Yes
+Cleveland,66.0,Male,160.0,228.0,No
+Cleveland,46.0,Male,140.0,311.0,Yes
+Cleveland,71.0,Female,112.0,149.0,No
+Cleveland,59.0,Male,134.0,204.0,Yes
+Cleveland,64.0,Male,170.0,227.0,No
+Cleveland,66.0,Female,146.0,278.0,No
+Cleveland,39.0,Female,138.0,220.0,No
+Cleveland,57.0,Male,154.0,232.0,Yes
+Cleveland,58.0,Female,130.0,197.0,No
+Cleveland,57.0,Male,110.0,335.0,Yes
+Cleveland,47.0,Male,130.0,253.0,No
+Cleveland,55.0,Female,128.0,205.0,Yes
+Cleveland,35.0,Male,122.0,192.0,No
+Cleveland,61.0,Male,148.0,203.0,Yes
+Cleveland,58.0,Male,114.0,318.0,Yes
+Cleveland,58.0,Female,170.0,225.0,Yes
+Cleveland,58.0,Male,125.0,220.0,No
+Cleveland,56.0,Male,130.0,221.0,No
+Cleveland,56.0,Male,120.0,240.0,No
+Cleveland,67.0,Male,152.0,212.0,Yes
+Cleveland,55.0,Female,132.0,342.0,No
+Cleveland,44.0,Male,120.0,169.0,Yes
+Cleveland,63.0,Male,140.0,187.0,Yes
+Cleveland,63.0,Female,124.0,197.0,Yes
+Cleveland,41.0,Male,120.0,157.0,No
+Cleveland,59.0,Male,164.0,176.0,Yes
+Cleveland,57.0,Female,140.0,241.0,Yes
+Cleveland,45.0,Male,110.0,264.0,Yes
+Cleveland,68.0,Male,144.0,193.0,Yes
+Cleveland,57.0,Male,130.0,131.0,Yes
+Cleveland,57.0,Female,130.0,236.0,Yes
+Cleveland,38.0,Male,138.0,175.0,No
+Hungary,28.0,Male,130.0,132.0,No
+Hungary,29.0,Male,120.0,243.0,No
+Hungary,29.0,Male,140.0,,No
+Hungary,30.0,Female,170.0,237.0,No
+Hungary,31.0,Female,100.0,219.0,No
+Hungary,32.0,Female,105.0,198.0,No
+Hungary,32.0,Male,110.0,225.0,No
+Hungary,32.0,Male,125.0,254.0,No
+Hungary,33.0,Male,120.0,298.0,No
+Hungary,34.0,Female,130.0,161.0,No
+Hungary,34.0,Male,150.0,214.0,No
+Hungary,34.0,Male,98.0,220.0,No
+Hungary,35.0,Female,120.0,160.0,No
+Hungary,35.0,Female,140.0,167.0,No
+Hungary,35.0,Male,120.0,308.0,No
+Hungary,35.0,Male,150.0,264.0,No
+Hungary,36.0,Male,120.0,166.0,No
+Hungary,36.0,Male,112.0,340.0,No
+Hungary,36.0,Male,130.0,209.0,No
+Hungary,36.0,Male,150.0,160.0,No
+Hungary,37.0,Female,120.0,260.0,No
+Hungary,37.0,Female,130.0,211.0,No
+Hungary,37.0,Female,130.0,173.0,No
+Hungary,37.0,Male,130.0,283.0,No
+Hungary,37.0,Male,130.0,194.0,No
+Hungary,37.0,Male,120.0,223.0,No
+Hungary,37.0,Male,130.0,315.0,No
+Hungary,38.0,Female,120.0,275.0,No
+Hungary,38.0,Male,140.0,297.0,No
+Hungary,38.0,Male,145.0,292.0,No
+Hungary,39.0,Female,110.0,182.0,No
+Hungary,39.0,Male,120.0,,No
+Hungary,39.0,Male,120.0,200.0,No
+Hungary,39.0,Male,120.0,204.0,No
+Hungary,39.0,Male,130.0,,No
+Hungary,39.0,Male,190.0,241.0,No
+Hungary,39.0,Male,120.0,339.0,No
+Hungary,39.0,Male,160.0,147.0,No
+Hungary,39.0,Male,110.0,273.0,No
+Hungary,39.0,Male,130.0,307.0,No
+Hungary,40.0,Male,130.0,275.0,No
+Hungary,40.0,Male,140.0,289.0,No
+Hungary,40.0,Male,130.0,215.0,No
+Hungary,40.0,Male,130.0,281.0,No
+Hungary,40.0,Male,140.0,,No
+Hungary,41.0,Female,110.0,250.0,No
+Hungary,41.0,Female,125.0,184.0,No
+Hungary,41.0,Female,130.0,245.0,No
+Hungary,41.0,Male,120.0,291.0,No
+Hungary,41.0,Male,120.0,295.0,No
+Hungary,41.0,Male,125.0,269.0,No
+Hungary,41.0,Male,112.0,250.0,No
+Hungary,42.0,Female,115.0,211.0,No
+Hungary,42.0,Male,120.0,196.0,No
+Hungary,42.0,Male,120.0,198.0,No
+Hungary,42.0,Male,150.0,268.0,No
+Hungary,42.0,Male,120.0,228.0,No
+Hungary,42.0,Male,160.0,147.0,No
+Hungary,42.0,Male,140.0,358.0,No
+Hungary,43.0,Female,100.0,223.0,No
+Hungary,43.0,Female,120.0,201.0,No
+Hungary,43.0,Female,120.0,215.0,No
+Hungary,43.0,Female,120.0,249.0,No
+Hungary,43.0,Female,120.0,266.0,No
+Hungary,43.0,Female,150.0,186.0,No
+Hungary,43.0,Female,150.0,,No
+Hungary,43.0,Male,142.0,207.0,No
+Hungary,44.0,Female,120.0,218.0,No
+Hungary,44.0,Male,120.0,184.0,No
+Hungary,44.0,Male,130.0,215.0,No
+Hungary,44.0,Male,150.0,412.0,No
+Hungary,45.0,Female,130.0,237.0,No
+Hungary,45.0,Female,180.0,,No
+Hungary,45.0,Female,132.0,297.0,No
+Hungary,45.0,Male,140.0,224.0,No
+Hungary,45.0,Male,135.0,,No
+Hungary,45.0,Male,120.0,225.0,No
+Hungary,45.0,Male,140.0,224.0,No
+Hungary,46.0,Female,130.0,238.0,No
+Hungary,46.0,Male,140.0,275.0,No
+Hungary,46.0,Male,120.0,230.0,No
+Hungary,46.0,Male,150.0,163.0,No
+Hungary,46.0,Male,110.0,238.0,No
+Hungary,46.0,Male,110.0,240.0,No
+Hungary,46.0,Male,180.0,280.0,No
+Hungary,47.0,Female,140.0,257.0,No
+Hungary,47.0,Female,130.0,,No
+Hungary,47.0,Male,110.0,249.0,No
+Hungary,47.0,Male,160.0,263.0,No
+Hungary,47.0,Male,140.0,276.0,No
+Hungary,48.0,Female,,308.0,No
+Hungary,48.0,Female,120.0,,No
+Hungary,48.0,Female,120.0,284.0,No
+Hungary,48.0,Female,120.0,195.0,No
+Hungary,48.0,Female,108.0,163.0,No
+Hungary,48.0,Female,120.0,254.0,No
+Hungary,48.0,Female,150.0,227.0,No
+Hungary,48.0,Male,100.0,,No
+Hungary,48.0,Male,130.0,245.0,No
+Hungary,48.0,Male,140.0,238.0,No
+Hungary,48.0,Male,110.0,211.0,No
+Hungary,49.0,Female,110.0,,No
+Hungary,49.0,Female,110.0,,No
+Hungary,49.0,Female,124.0,201.0,No
+Hungary,49.0,Female,130.0,207.0,No
+Hungary,49.0,Male,100.0,253.0,No
+Hungary,49.0,Male,140.0,187.0,No
+Hungary,49.0,Male,120.0,297.0,No
+Hungary,49.0,Male,140.0,,No
+Hungary,50.0,Female,110.0,202.0,No
+Hungary,50.0,Female,120.0,328.0,No
+Hungary,50.0,Male,120.0,168.0,No
+Hungary,50.0,Male,140.0,216.0,No
+Hungary,50.0,Male,170.0,209.0,No
+Hungary,50.0,Male,140.0,129.0,No
+Hungary,50.0,Male,150.0,215.0,No
+Hungary,51.0,Female,160.0,194.0,No
+Hungary,51.0,Female,110.0,190.0,No
+Hungary,51.0,Female,130.0,220.0,No
+Hungary,51.0,Female,150.0,200.0,No
+Hungary,51.0,Male,125.0,188.0,No
+Hungary,51.0,Male,130.0,224.0,No
+Hungary,51.0,Male,130.0,179.0,No
+Hungary,52.0,Female,120.0,210.0,No
+Hungary,52.0,Female,140.0,,No
+Hungary,52.0,Female,125.0,272.0,No
+Hungary,52.0,Female,130.0,180.0,No
+Hungary,52.0,Male,120.0,284.0,No
+Hungary,52.0,Male,140.0,100.0,No
+Hungary,52.0,Male,160.0,196.0,No
+Hungary,52.0,Male,140.0,259.0,No
+Hungary,53.0,Female,113.0,468.0,No
+Hungary,53.0,Female,140.0,216.0,No
+Hungary,53.0,Female,120.0,274.0,No
+Hungary,53.0,Male,120.0,,No
+Hungary,53.0,Male,140.0,320.0,No
+Hungary,53.0,Male,120.0,195.0,No
+Hungary,53.0,Male,124.0,260.0,No
+Hungary,53.0,Male,130.0,182.0,No
+Hungary,53.0,Male,140.0,243.0,No
+Hungary,54.0,Female,120.0,221.0,No
+Hungary,54.0,Female,120.0,230.0,No
+Hungary,54.0,Female,120.0,273.0,No
+Hungary,54.0,Female,130.0,253.0,No
+Hungary,54.0,Female,140.0,309.0,No
+Hungary,54.0,Female,150.0,230.0,No
+Hungary,54.0,Female,160.0,312.0,No
+Hungary,54.0,Male,120.0,171.0,No
+Hungary,54.0,Male,110.0,208.0,No
+Hungary,54.0,Male,120.0,238.0,No
+Hungary,54.0,Male,120.0,246.0,No
+Hungary,54.0,Male,160.0,195.0,No
+Hungary,54.0,Male,160.0,305.0,No
+Hungary,54.0,Male,120.0,217.0,No
+Hungary,54.0,Male,150.0,,No
+Hungary,54.0,Male,150.0,365.0,No
+Hungary,55.0,Female,110.0,344.0,No
+Hungary,55.0,Female,122.0,320.0,No
+Hungary,55.0,Female,130.0,394.0,No
+Hungary,55.0,Male,120.0,256.0,No
+Hungary,55.0,Male,140.0,196.0,No
+Hungary,55.0,Male,145.0,326.0,No
+Hungary,55.0,Male,110.0,277.0,No
+Hungary,55.0,Male,120.0,220.0,No
+Hungary,55.0,Male,120.0,270.0,No
+Hungary,55.0,Male,140.0,229.0,No
+Hungary,56.0,Female,130.0,219.0,No
+Hungary,56.0,Male,130.0,184.0,No
+Hungary,56.0,Male,130.0,,No
+Hungary,56.0,Male,130.0,276.0,No
+Hungary,56.0,Male,120.0,85.0,No
+Hungary,57.0,Female,130.0,308.0,No
+Hungary,57.0,Female,180.0,347.0,No
+Hungary,57.0,Male,140.0,260.0,No
+Hungary,58.0,Male,130.0,230.0,No
+Hungary,58.0,Male,130.0,251.0,No
+Hungary,58.0,Male,140.0,179.0,No
+Hungary,58.0,Male,135.0,222.0,No
+Hungary,59.0,Female,130.0,188.0,No
+Hungary,59.0,Male,140.0,287.0,No
+Hungary,59.0,Male,130.0,318.0,No
+Hungary,59.0,Male,180.0,213.0,No
+Hungary,59.0,Male,140.0,,No
+Hungary,60.0,Male,120.0,246.0,No
+Hungary,61.0,Female,130.0,294.0,No
+Hungary,61.0,Male,125.0,292.0,No
+Hungary,62.0,Female,160.0,193.0,No
+Hungary,62.0,Male,140.0,271.0,No
+Hungary,31.0,Male,120.0,270.0,Yes
+Hungary,33.0,Female,100.0,246.0,Yes
+Hungary,34.0,Male,140.0,156.0,Yes
+Hungary,35.0,Male,110.0,257.0,Yes
+Hungary,36.0,Male,120.0,267.0,Yes
+Hungary,37.0,Male,140.0,207.0,Yes
+Hungary,38.0,Male,110.0,196.0,Yes
+Hungary,38.0,Male,120.0,282.0,Yes
+Hungary,38.0,Male,92.0,117.0,Yes
+Hungary,40.0,Male,120.0,466.0,Yes
+Hungary,41.0,Male,110.0,289.0,Yes
+Hungary,41.0,Male,120.0,237.0,Yes
+Hungary,43.0,Male,150.0,247.0,Yes
+Hungary,46.0,Male,110.0,202.0,Yes
+Hungary,46.0,Male,118.0,186.0,Yes
+Hungary,46.0,Male,120.0,277.0,Yes
+Hungary,47.0,Male,140.0,193.0,Yes
+Hungary,47.0,Male,150.0,226.0,Yes
+Hungary,48.0,Male,106.0,263.0,Yes
+Hungary,48.0,Male,120.0,260.0,Yes
+Hungary,48.0,Male,160.0,268.0,Yes
+Hungary,49.0,Female,160.0,180.0,Yes
+Hungary,49.0,Male,115.0,265.0,Yes
+Hungary,49.0,Male,130.0,206.0,Yes
+Hungary,50.0,Female,140.0,288.0,Yes
+Hungary,50.0,Male,145.0,264.0,Yes
+Hungary,51.0,Female,160.0,303.0,Yes
+Hungary,52.0,Male,130.0,225.0,Yes
+Hungary,54.0,Male,125.0,216.0,Yes
+Hungary,54.0,Male,125.0,224.0,Yes
+Hungary,55.0,Male,140.0,201.0,Yes
+Hungary,57.0,Male,140.0,265.0,Yes
+Hungary,58.0,Male,130.0,213.0,Yes
+Hungary,59.0,Female,130.0,338.0,Yes
+Hungary,60.0,Male,100.0,248.0,Yes
+Hungary,63.0,Male,150.0,223.0,Yes
+Hungary,65.0,Male,140.0,306.0,Yes
+Hungary,32.0,Male,118.0,529.0,Yes
+Hungary,38.0,Male,110.0,,Yes
+Hungary,39.0,Male,110.0,280.0,Yes
+Hungary,40.0,Female,150.0,392.0,Yes
+Hungary,43.0,Male,120.0,291.0,Yes
+Hungary,45.0,Male,130.0,219.0,Yes
+Hungary,46.0,Male,120.0,231.0,Yes
+Hungary,46.0,Male,130.0,222.0,Yes
+Hungary,48.0,Male,122.0,275.0,Yes
+Hungary,48.0,Male,160.0,193.0,Yes
+Hungary,48.0,Male,160.0,329.0,Yes
+Hungary,48.0,Male,160.0,355.0,Yes
+Hungary,50.0,Male,130.0,233.0,Yes
+Hungary,52.0,Male,120.0,182.0,Yes
+Hungary,52.0,Male,170.0,,Yes
+Hungary,53.0,Male,120.0,246.0,Yes
+Hungary,54.0,Male,120.0,237.0,Yes
+Hungary,54.0,Male,130.0,242.0,Yes
+Hungary,54.0,Male,130.0,603.0,Yes
+Hungary,54.0,Male,140.0,,Yes
+Hungary,54.0,Male,200.0,198.0,Yes
+Hungary,55.0,Male,140.0,268.0,Yes
+Hungary,56.0,Male,150.0,213.0,Yes
+Hungary,57.0,Male,150.0,255.0,Yes
+Hungary,58.0,Male,160.0,211.0,Yes
+Hungary,58.0,Male,130.0,263.0,Yes
+Hungary,41.0,Male,130.0,172.0,Yes
+Hungary,43.0,Male,120.0,175.0,Yes
+Hungary,44.0,Male,150.0,288.0,Yes
+Hungary,44.0,Male,130.0,290.0,Yes
+Hungary,46.0,Male,140.0,272.0,Yes
+Hungary,47.0,Female,135.0,248.0,Yes
+Hungary,48.0,Female,138.0,214.0,Yes
+Hungary,49.0,Male,130.0,341.0,Yes
+Hungary,49.0,Male,140.0,234.0,Yes
+Hungary,51.0,Male,135.0,160.0,Yes
+Hungary,52.0,Male,112.0,342.0,Yes
+Hungary,52.0,Male,130.0,298.0,Yes
+Hungary,52.0,Male,140.0,404.0,Yes
+Hungary,52.0,Male,160.0,246.0,Yes
+Hungary,53.0,Male,145.0,518.0,Yes
+Hungary,53.0,Male,180.0,285.0,Yes
+Hungary,54.0,Male,140.0,216.0,Yes
+Hungary,55.0,Male,140.0,295.0,Yes
+Hungary,55.0,Male,160.0,292.0,Yes
+Hungary,55.0,Male,145.0,248.0,Yes
+Hungary,56.0,Female,120.0,279.0,Yes
+Hungary,56.0,Male,150.0,230.0,Yes
+Hungary,56.0,Male,170.0,388.0,Yes
+Hungary,58.0,Male,136.0,164.0,Yes
+Hungary,59.0,Male,130.0,,Yes
+Hungary,59.0,Male,140.0,264.0,Yes
+Hungary,65.0,Male,170.0,263.0,Yes
+Hungary,66.0,Male,140.0,,Yes
+Hungary,41.0,Male,120.0,336.0,Yes
+Hungary,43.0,Male,140.0,288.0,Yes
+Hungary,44.0,Male,135.0,491.0,Yes
+Hungary,47.0,Female,120.0,205.0,Yes
+Hungary,47.0,Male,160.0,291.0,Yes
+Hungary,49.0,Male,128.0,212.0,Yes
+Hungary,49.0,Male,150.0,222.0,Yes
+Hungary,50.0,Male,140.0,231.0,Yes
+Hungary,50.0,Male,140.0,341.0,Yes
+Hungary,52.0,Male,140.0,266.0,Yes
+Hungary,52.0,Male,160.0,331.0,Yes
+Hungary,54.0,Female,130.0,294.0,Yes
+Hungary,56.0,Male,155.0,342.0,Yes
+Hungary,58.0,Female,180.0,393.0,Yes
+Hungary,65.0,Male,130.0,275.0,Yes
+Switzerland,32.0,Male,95.0,0.0,Yes
+Switzerland,34.0,Male,115.0,0.0,Yes
+Switzerland,35.0,Male,,0.0,Yes
+Switzerland,36.0,Male,110.0,0.0,Yes
+Switzerland,38.0,Female,105.0,0.0,Yes
+Switzerland,38.0,Female,110.0,0.0,Yes
+Switzerland,38.0,Male,100.0,0.0,No
+Switzerland,38.0,Male,115.0,0.0,Yes
+Switzerland,38.0,Male,135.0,0.0,Yes
+Switzerland,38.0,Male,150.0,0.0,Yes
+Switzerland,40.0,Male,95.0,0.0,Yes
+Switzerland,41.0,Male,125.0,0.0,Yes
+Switzerland,42.0,Male,105.0,0.0,Yes
+Switzerland,42.0,Male,145.0,0.0,Yes
+Switzerland,43.0,Male,100.0,0.0,Yes
+Switzerland,43.0,Male,115.0,0.0,Yes
+Switzerland,43.0,Male,140.0,0.0,Yes
+Switzerland,45.0,Male,110.0,0.0,No
+Switzerland,46.0,Male,100.0,0.0,Yes
+Switzerland,46.0,Male,115.0,0.0,Yes
+Switzerland,47.0,Male,110.0,0.0,Yes
+Switzerland,47.0,Male,155.0,0.0,Yes
+Switzerland,47.0,Male,110.0,0.0,Yes
+Switzerland,47.0,Male,160.0,0.0,Yes
+Switzerland,48.0,Male,115.0,0.0,Yes
+Switzerland,50.0,Female,160.0,0.0,Yes
+Switzerland,50.0,Male,115.0,0.0,Yes
+Switzerland,50.0,Male,120.0,0.0,Yes
+Switzerland,50.0,Male,145.0,0.0,Yes
+Switzerland,51.0,Female,120.0,0.0,Yes
+Switzerland,51.0,Male,110.0,0.0,Yes
+Switzerland,51.0,Male,120.0,0.0,Yes
+Switzerland,51.0,Male,130.0,0.0,Yes
+Switzerland,51.0,Male,130.0,0.0,Yes
+Switzerland,51.0,Male,140.0,0.0,Yes
+Switzerland,51.0,Male,95.0,0.0,Yes
+Switzerland,52.0,Male,130.0,0.0,Yes
+Switzerland,52.0,Male,135.0,0.0,Yes
+Switzerland,52.0,Male,165.0,0.0,Yes
+Switzerland,52.0,Male,95.0,0.0,Yes
+Switzerland,53.0,Male,120.0,0.0,Yes
+Switzerland,53.0,Male,130.0,0.0,No
+Switzerland,53.0,Male,105.0,0.0,Yes
+Switzerland,53.0,Male,160.0,0.0,Yes
+Switzerland,53.0,Male,120.0,0.0,Yes
+Switzerland,53.0,Male,125.0,0.0,Yes
+Switzerland,53.0,Male,130.0,0.0,Yes
+Switzerland,53.0,Male,80.0,0.0,No
+Switzerland,54.0,Male,120.0,0.0,Yes
+Switzerland,54.0,Male,130.0,0.0,Yes
+Switzerland,54.0,Male,180.0,0.0,Yes
+Switzerland,55.0,Male,140.0,0.0,No
+Switzerland,55.0,Male,115.0,0.0,Yes
+Switzerland,55.0,Male,120.0,0.0,Yes
+Switzerland,55.0,Male,140.0,0.0,Yes
+Switzerland,56.0,Male,120.0,0.0,No
+Switzerland,56.0,Male,125.0,0.0,Yes
+Switzerland,56.0,Male,155.0,0.0,Yes
+Switzerland,56.0,Male,115.0,0.0,Yes
+Switzerland,56.0,Male,120.0,0.0,Yes
+Switzerland,56.0,Male,120.0,0.0,Yes
+Switzerland,56.0,Male,125.0,0.0,Yes
+Switzerland,56.0,Male,140.0,0.0,Yes
+Switzerland,57.0,Male,105.0,0.0,Yes
+Switzerland,57.0,Male,110.0,0.0,Yes
+Switzerland,57.0,Male,140.0,0.0,Yes
+Switzerland,57.0,Male,140.0,0.0,Yes
+Switzerland,57.0,Male,160.0,0.0,Yes
+Switzerland,57.0,Male,95.0,0.0,Yes
+Switzerland,58.0,Male,115.0,0.0,Yes
+Switzerland,58.0,Male,130.0,0.0,Yes
+Switzerland,58.0,Male,170.0,0.0,Yes
+Switzerland,59.0,Male,125.0,0.0,Yes
+Switzerland,59.0,Male,110.0,0.0,Yes
+Switzerland,59.0,Male,120.0,0.0,Yes
+Switzerland,59.0,Male,125.0,0.0,Yes
+Switzerland,59.0,Male,135.0,0.0,Yes
+Switzerland,60.0,Male,115.0,0.0,Yes
+Switzerland,60.0,Male,125.0,0.0,Yes
+Switzerland,60.0,Male,130.0,0.0,Yes
+Switzerland,60.0,Male,135.0,0.0,Yes
+Switzerland,60.0,Male,160.0,0.0,Yes
+Switzerland,60.0,Male,160.0,0.0,Yes
+Switzerland,61.0,Male,200.0,0.0,Yes
+Switzerland,61.0,Male,105.0,0.0,Yes
+Switzerland,61.0,Male,110.0,0.0,Yes
+Switzerland,61.0,Male,125.0,0.0,Yes
+Switzerland,61.0,Male,130.0,0.0,Yes
+Switzerland,61.0,Male,130.0,0.0,Yes
+Switzerland,61.0,Male,150.0,0.0,Yes
+Switzerland,61.0,Male,150.0,0.0,Yes
+Switzerland,61.0,Male,160.0,0.0,Yes
+Switzerland,62.0,Female,140.0,0.0,Yes
+Switzerland,62.0,Female,120.0,0.0,Yes
+Switzerland,62.0,Male,120.0,0.0,Yes
+Switzerland,62.0,Male,160.0,0.0,Yes
+Switzerland,62.0,Male,115.0,0.0,Yes
+Switzerland,62.0,Male,115.0,0.0,Yes
+Switzerland,62.0,Male,150.0,0.0,Yes
+Switzerland,63.0,Male,100.0,0.0,Yes
+Switzerland,63.0,Male,140.0,0.0,Yes
+Switzerland,63.0,Male,150.0,0.0,Yes
+Switzerland,63.0,Male,150.0,0.0,Yes
+Switzerland,63.0,Male,185.0,0.0,Yes
+Switzerland,64.0,Female,200.0,0.0,Yes
+Switzerland,64.0,Female,95.0,0.0,Yes
+Switzerland,64.0,Male,110.0,0.0,Yes
+Switzerland,65.0,Male,115.0,0.0,Yes
+Switzerland,65.0,Male,145.0,0.0,Yes
+Switzerland,65.0,Male,155.0,0.0,No
+Switzerland,65.0,Male,160.0,0.0,Yes
+Switzerland,66.0,Female,155.0,0.0,Yes
+Switzerland,66.0,Male,150.0,0.0,Yes
+Switzerland,67.0,Male,145.0,0.0,Yes
+Switzerland,68.0,Male,135.0,0.0,Yes
+Switzerland,68.0,Male,145.0,0.0,Yes
+Switzerland,69.0,Male,135.0,0.0,Yes
+Switzerland,69.0,Male,,0.0,Yes
+Switzerland,70.0,Male,115.0,0.0,Yes
+Switzerland,70.0,Male,140.0,0.0,Yes
+Switzerland,72.0,Male,160.0,0.0,No
+Switzerland,73.0,Female,160.0,0.0,Yes
+Switzerland,74.0,Male,145.0,0.0,Yes
+VA Long Beach,63.0,Male,140.0,260.0,Yes
+VA Long Beach,44.0,Male,130.0,209.0,No
+VA Long Beach,60.0,Male,132.0,218.0,Yes
+VA Long Beach,55.0,Male,142.0,228.0,Yes
+VA Long Beach,66.0,Male,110.0,213.0,No
+VA Long Beach,66.0,Male,120.0,0.0,No
+VA Long Beach,65.0,Male,150.0,236.0,Yes
+VA Long Beach,60.0,Male,180.0,0.0,No
+VA Long Beach,60.0,Male,120.0,0.0,Yes
+VA Long Beach,60.0,Male,160.0,267.0,Yes
+VA Long Beach,56.0,Male,126.0,166.0,No
+VA Long Beach,59.0,Male,140.0,0.0,Yes
+VA Long Beach,62.0,Male,110.0,0.0,Yes
+VA Long Beach,63.0,Male,,0.0,Yes
+VA Long Beach,57.0,Male,128.0,0.0,Yes
+VA Long Beach,62.0,Male,120.0,220.0,No
+VA Long Beach,63.0,Male,170.0,177.0,Yes
+VA Long Beach,46.0,Male,110.0,236.0,Yes
+VA Long Beach,63.0,Male,126.0,0.0,No
+VA Long Beach,60.0,Male,152.0,0.0,No
+VA Long Beach,58.0,Male,116.0,0.0,Yes
+VA Long Beach,64.0,Male,120.0,0.0,Yes
+VA Long Beach,63.0,Male,130.0,0.0,Yes
+VA Long Beach,74.0,Male,,0.0,No
+VA Long Beach,52.0,Male,128.0,0.0,Yes
+VA Long Beach,69.0,Male,130.0,0.0,Yes
+VA Long Beach,51.0,Male,,0.0,Yes
+VA Long Beach,60.0,Male,130.0,186.0,Yes
+VA Long Beach,56.0,Male,120.0,100.0,Yes
+VA Long Beach,55.0,Male,,228.0,Yes
+VA Long Beach,54.0,Male,,0.0,Yes
+VA Long Beach,77.0,Male,124.0,171.0,Yes
+VA Long Beach,63.0,Male,160.0,230.0,Yes
+VA Long Beach,55.0,Male,0.0,0.0,Yes
+VA Long Beach,52.0,Male,122.0,0.0,Yes
+VA Long Beach,64.0,Male,144.0,0.0,Yes
+VA Long Beach,60.0,Male,,281.0,Yes
+VA Long Beach,60.0,Male,120.0,0.0,No
+VA Long Beach,58.0,Male,,203.0,Yes
+VA Long Beach,59.0,Male,154.0,0.0,No
+VA Long Beach,61.0,Male,120.0,0.0,Yes
+VA Long Beach,40.0,Male,125.0,0.0,Yes
+VA Long Beach,61.0,Male,,0.0,Yes
+VA Long Beach,41.0,Male,104.0,0.0,No
+VA Long Beach,57.0,Male,,277.0,Yes
+VA Long Beach,63.0,Male,136.0,0.0,Yes
+VA Long Beach,59.0,Male,122.0,233.0,Yes
+VA Long Beach,51.0,Male,128.0,0.0,No
+VA Long Beach,59.0,Male,,0.0,Yes
+VA Long Beach,42.0,Male,134.0,240.0,No
+VA Long Beach,55.0,Male,120.0,0.0,Yes
+VA Long Beach,63.0,Female,,0.0,No
+VA Long Beach,62.0,Male,152.0,153.0,Yes
+VA Long Beach,56.0,Male,124.0,224.0,No
+VA Long Beach,53.0,Male,126.0,0.0,Yes
+VA Long Beach,68.0,Male,138.0,0.0,Yes
+VA Long Beach,53.0,Male,154.0,0.0,Yes
+VA Long Beach,60.0,Male,,316.0,Yes
+VA Long Beach,62.0,Male,,0.0,No
+VA Long Beach,59.0,Male,178.0,0.0,Yes
+VA Long Beach,51.0,Male,,218.0,No
+VA Long Beach,61.0,Male,110.0,0.0,Yes
+VA Long Beach,57.0,Male,130.0,311.0,Yes
+VA Long Beach,56.0,Male,170.0,0.0,Yes
+VA Long Beach,58.0,Male,126.0,0.0,Yes
+VA Long Beach,69.0,Male,140.0,0.0,Yes
+VA Long Beach,67.0,Male,142.0,270.0,Yes
+VA Long Beach,58.0,Male,120.0,0.0,Yes
+VA Long Beach,65.0,Male,,0.0,Yes
+VA Long Beach,63.0,Male,,217.0,Yes
+VA Long Beach,55.0,Male,110.0,214.0,No
+VA Long Beach,57.0,Male,140.0,214.0,Yes
+VA Long Beach,65.0,Male,,252.0,No
+VA Long Beach,54.0,Male,136.0,220.0,Yes
+VA Long Beach,72.0,Male,120.0,214.0,Yes
+VA Long Beach,75.0,Male,170.0,203.0,Yes
+VA Long Beach,49.0,Male,130.0,0.0,Yes
+VA Long Beach,51.0,Male,,339.0,Yes
+VA Long Beach,60.0,Male,142.0,216.0,Yes
+VA Long Beach,64.0,Female,142.0,276.0,Yes
+VA Long Beach,58.0,Male,132.0,458.0,No
+VA Long Beach,61.0,Male,146.0,241.0,Yes
+VA Long Beach,67.0,Male,160.0,384.0,Yes
+VA Long Beach,62.0,Male,135.0,297.0,Yes
+VA Long Beach,65.0,Male,136.0,248.0,Yes
+VA Long Beach,63.0,Male,130.0,308.0,Yes
+VA Long Beach,69.0,Male,140.0,208.0,Yes
+VA Long Beach,51.0,Male,,227.0,No
+VA Long Beach,62.0,Male,158.0,210.0,Yes
+VA Long Beach,55.0,Male,,245.0,Yes
+VA Long Beach,75.0,Male,136.0,225.0,Yes
+VA Long Beach,40.0,Male,106.0,240.0,No
+VA Long Beach,67.0,Male,120.0,0.0,Yes
+VA Long Beach,58.0,Male,110.0,198.0,Yes
+VA Long Beach,60.0,Male,,195.0,No
+VA Long Beach,63.0,Male,160.0,267.0,Yes
+VA Long Beach,35.0,Male,,161.0,No
+VA Long Beach,62.0,Male,112.0,258.0,Yes
+VA Long Beach,43.0,Male,122.0,0.0,Yes
+VA Long Beach,63.0,Male,130.0,0.0,No
+VA Long Beach,68.0,Male,150.0,195.0,Yes
+VA Long Beach,65.0,Male,150.0,235.0,Yes
+VA Long Beach,48.0,Male,102.0,0.0,Yes
+VA Long Beach,63.0,Male,96.0,305.0,Yes
+VA Long Beach,64.0,Male,130.0,223.0,No
+VA Long Beach,61.0,Male,120.0,282.0,Yes
+VA Long Beach,50.0,Male,144.0,349.0,Yes
+VA Long Beach,59.0,Male,124.0,,Yes
+VA Long Beach,55.0,Male,150.0,160.0,No
+VA Long Beach,45.0,Male,,236.0,No
+VA Long Beach,65.0,Male,,312.0,Yes
+VA Long Beach,61.0,Male,,283.0,No
+VA Long Beach,49.0,Male,,142.0,Yes
+VA Long Beach,72.0,Male,,211.0,Yes
+VA Long Beach,50.0,Male,,218.0,Yes
+VA Long Beach,64.0,Male,,306.0,Yes
+VA Long Beach,55.0,Male,116.0,186.0,Yes
+VA Long Beach,63.0,Male,110.0,252.0,Yes
+VA Long Beach,59.0,Male,125.0,222.0,Yes
+VA Long Beach,56.0,Male,,0.0,Yes
+VA Long Beach,62.0,Male,,0.0,Yes
+VA Long Beach,74.0,Male,150.0,258.0,Yes
+VA Long Beach,54.0,Male,130.0,202.0,Yes
+VA Long Beach,57.0,Male,110.0,197.0,No
+VA Long Beach,62.0,Male,,204.0,Yes
+VA Long Beach,76.0,Male,104.0,,Yes
+VA Long Beach,54.0,Female,138.0,274.0,Yes
+VA Long Beach,70.0,Male,170.0,192.0,Yes
+VA Long Beach,61.0,Female,140.0,298.0,No
+VA Long Beach,48.0,Male,,272.0,No
+VA Long Beach,48.0,Male,132.0,220.0,Yes
+VA Long Beach,61.0,Male,142.0,200.0,Yes
+VA Long Beach,66.0,Male,112.0,261.0,Yes
+VA Long Beach,68.0,Male,,181.0,No
+VA Long Beach,55.0,Male,172.0,260.0,Yes
+VA Long Beach,62.0,Male,120.0,220.0,No
+VA Long Beach,71.0,Male,,221.0,Yes
+VA Long Beach,74.0,Male,,216.0,Yes
+VA Long Beach,53.0,Male,155.0,175.0,No
+VA Long Beach,58.0,Male,150.0,219.0,Yes
+VA Long Beach,75.0,Male,160.0,310.0,No
+VA Long Beach,56.0,Male,,208.0,Yes
+VA Long Beach,58.0,Male,,232.0,Yes
+VA Long Beach,64.0,Male,134.0,273.0,Yes
+VA Long Beach,54.0,Male,,203.0,No
+VA Long Beach,54.0,Male,,182.0,No
+VA Long Beach,59.0,Male,140.0,274.0,No
+VA Long Beach,55.0,Male,,204.0,Yes
+VA Long Beach,57.0,Male,144.0,270.0,Yes
+VA Long Beach,61.0,Male,,292.0,Yes
+VA Long Beach,41.0,Male,150.0,171.0,No
+VA Long Beach,71.0,Male,130.0,221.0,Yes
+VA Long Beach,38.0,Male,110.0,289.0,Yes
+VA Long Beach,55.0,Male,158.0,217.0,Yes
+VA Long Beach,56.0,Male,128.0,223.0,Yes
+VA Long Beach,69.0,Male,,,Yes
+VA Long Beach,64.0,Male,150.0,193.0,Yes
+VA Long Beach,72.0,Male,160.0,,Yes
+VA Long Beach,69.0,Male,,210.0,Yes
+VA Long Beach,56.0,Male,,282.0,Yes
+VA Long Beach,62.0,Male,,170.0,Yes
+VA Long Beach,67.0,Male,,369.0,Yes
+VA Long Beach,57.0,Male,156.0,173.0,Yes
+VA Long Beach,69.0,Male,,289.0,Yes
+VA Long Beach,51.0,Male,,,Yes
+VA Long Beach,48.0,Male,140.0,,Yes
+VA Long Beach,69.0,Male,122.0,216.0,Yes
+VA Long Beach,69.0,Male,,271.0,No
+VA Long Beach,64.0,Male,,244.0,Yes
+VA Long Beach,57.0,Male,180.0,285.0,Yes
+VA Long Beach,53.0,Male,124.0,243.0,Yes
+VA Long Beach,37.0,Male,118.0,240.0,No
+VA Long Beach,67.0,Male,140.0,219.0,Yes
+VA Long Beach,74.0,Male,140.0,237.0,Yes
+VA Long Beach,63.0,Male,,165.0,No
+VA Long Beach,58.0,Male,100.0,213.0,No
+VA Long Beach,61.0,Male,190.0,287.0,Yes
+VA Long Beach,64.0,Male,130.0,258.0,Yes
+VA Long Beach,58.0,Male,160.0,256.0,Yes
+VA Long Beach,60.0,Male,130.0,186.0,Yes
+VA Long Beach,57.0,Male,122.0,264.0,Yes
+VA Long Beach,55.0,Male,,,No
+VA Long Beach,55.0,Male,120.0,226.0,Yes
+VA Long Beach,56.0,Male,130.0,203.0,Yes
+VA Long Beach,57.0,Male,130.0,207.0,No
+VA Long Beach,61.0,Male,,284.0,Yes
+VA Long Beach,61.0,Male,120.0,337.0,Yes
+VA Long Beach,58.0,Male,150.0,219.0,Yes
+VA Long Beach,74.0,Male,155.0,310.0,Yes
+VA Long Beach,68.0,Male,134.0,254.0,No
+VA Long Beach,51.0,Female,114.0,258.0,No
+VA Long Beach,62.0,Male,160.0,254.0,Yes
+VA Long Beach,53.0,Male,144.0,300.0,Yes
+VA Long Beach,62.0,Male,158.0,170.0,Yes
+VA Long Beach,46.0,Male,134.0,310.0,Yes
+VA Long Beach,54.0,Female,127.0,333.0,Yes
+VA Long Beach,62.0,Male,,139.0,No
+VA Long Beach,55.0,Male,122.0,223.0,Yes
+VA Long Beach,58.0,Male,,385.0,No
+VA Long Beach,62.0,Male,120.0,254.0,Yes

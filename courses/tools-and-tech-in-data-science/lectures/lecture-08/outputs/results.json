@@ -1,0 +1,388 @@
+{
+  "dataset": {
+    "calendar_days": 3029,
+    "labelled_days": 2539,
+    "missing_pm25_days": 489,
+    "positives": 970,
+    "prevalence": 0.382
+  },
+  "equivalence": {
+    "max_abs_diff_features": 5.684341886080802e-14,
+    "max_abs_diff_probs": 7.88408130383833e-06
+  },
+  "prep_timing_1x_ms": {
+    "pandas": 11.84,
+    "duckdb_sql": 26.13
+  },
+  "scale_benchmark": [
+    {
+      "Scale": "1x",
+      "Rows": 2555,
+      "pandas_ms": 2.6,
+      "DuckDB_ms": 5.1,
+      "Speedup": 0.52
+    },
+    {
+      "Scale": "10x",
+      "Rows": 25550,
+      "pandas_ms": 5.6,
+      "DuckDB_ms": 10.9,
+      "Speedup": 0.51
+    },
+    {
+      "Scale": "50x",
+      "Rows": 127750,
+      "pandas_ms": 27.1,
+      "DuckDB_ms": 37.9,
+      "Speedup": 0.72
+    },
+    {
+      "Scale": "100x",
+      "Rows": 255500,
+      "pandas_ms": 48.9,
+      "DuckDB_ms": 63.8,
+      "Speedup": 0.77
+    }
+  ],
+  "leaky_autopsy": [
+    {
+      "Scenario": "Reference Chronological Pipeline (RF)",
+      "ROC_AUC": 0.9188355529667187,
+      "F1_at_0.50": 0.824607329842932,
+      "Failure Mode": "Reference baseline"
+    },
+    {
+      "Scenario": "Bug 1: Target leakage (tomorrow_band)",
+      "ROC_AUC": 1.0,
+      "F1_at_0.50": 1.0,
+      "Failure Mode": "Future label in X"
+    },
+    {
+      "Scenario": "Bug 2: Random 70/30 split on time series",
+      "ROC_AUC": 0.9570118414428612,
+      "F1_at_0.50": 0.8402154398563735,
+      "Failure Mode": "Adjacent-day leakage"
+    },
+    {
+      "Scenario": "Bug 3: Pre-split imputer+scaler (LogReg)",
+      "ROC_AUC": 0.9109719611321454,
+      "F1_at_0.50": 0.8136054421768707,
+      "Failure Mode": "Future stats leaked"
+    }
+  ],
+  "zero_fill_mean": {
+    "observed": 39.51,
+    "zero_filled": 33.13
+  },
+  "splits": [
+    {
+      "Split": "Train (2018-2022)",
+      "Rows": 1394,
+      "Start": "2018-05-17",
+      "End": "2022-12-31",
+      "Positives": 450,
+      "Prevalence": "32.3%"
+    },
+    {
+      "Split": "Val   (2023 full)",
+      "Rows": 365,
+      "Start": "2023-01-01",
+      "End": "2023-12-31",
+      "Positives": 98,
+      "Prevalence": "26.8%"
+    },
+    {
+      "Split": "Test  (2024-2026)",
+      "Rows": 780,
+      "Start": "2024-01-01",
+      "End": "2026-08-30",
+      "Positives": 422,
+      "Prevalence": "54.1%"
+    }
+  ],
+  "model_scores_pandas": [
+    {
+      "Source": "pandas",
+      "Model": "Dummy (Majority)",
+      "Fit_ms": 9.5,
+      "Val_AUC": 0.5,
+      "Test_AUC": 0.5,
+      "Test_PR": 0.541025641025641,
+      "Test_F1": 0.0,
+      "Test_Rec": 0.0,
+      "Test_Prec": 0.0,
+      "Brier": 0.541025641025641
+    },
+    {
+      "Source": "pandas",
+      "Model": "L7 Rule (>=35)",
+      "Fit_ms": 0.4,
+      "Val_AUC": 0.9738209890697851,
+      "Test_AUC": 0.9130669331991844,
+      "Test_PR": 0.9382495353191985,
+      "Test_F1": 0.8432304038004751,
+      "Test_Rec": 0.8412322274881516,
+      "Test_Prec": 0.8452380952380952,
+      "Brier": 0.12201553119007526
+    },
+    {
+      "Source": "pandas",
+      "Model": "LogisticReg",
+      "Fit_ms": 32.7,
+      "Val_AUC": 0.9847129863181228,
+      "Test_AUC": 0.8816092562683682,
+      "Test_PR": 0.9200837926315245,
+      "Test_F1": 0.7687943262411348,
+      "Test_Rec": 0.6421800947867299,
+      "Test_Prec": 0.9575971731448764,
+      "Brier": 0.17248937523896946
+    },
+    {
+      "Source": "pandas",
+      "Model": "RandomForest",
+      "Fit_ms": 447.2,
+      "Val_AUC": 0.9877703890544982,
+      "Test_AUC": 0.9188355529667187,
+      "Test_PR": 0.9419666861577254,
+      "Test_F1": 0.824607329842932,
+      "Test_Rec": 0.7464454976303317,
+      "Test_Prec": 0.9210526315789473,
+      "Brier": 0.1172728602380642
+    },
+    {
+      "Source": "pandas",
+      "Model": "HistGradBoost",
+      "Fit_ms": 183.4,
+      "Val_AUC": 0.9867002980967667,
+      "Test_AUC": 0.9172204718155101,
+      "Test_PR": 0.9391670287906027,
+      "Test_F1": 0.8292046936114733,
+      "Test_Rec": 0.7535545023696683,
+      "Test_Prec": 0.9217391304347826,
+      "Brier": 0.1265090997354212
+    }
+  ],
+  "model_scores_sql": [
+    {
+      "Source": "DuckDB SQL",
+      "Model": "Dummy (Majority)",
+      "Fit_ms": 7.3,
+      "Val_AUC": 0.5,
+      "Test_AUC": 0.5,
+      "Test_PR": 0.541025641025641,
+      "Test_F1": 0.0,
+      "Test_Rec": 0.0,
+      "Test_Prec": 0.0,
+      "Brier": 0.541025641025641
+    },
+    {
+      "Source": "DuckDB SQL",
+      "Model": "L7 Rule (>=35)",
+      "Fit_ms": 0.4,
+      "Val_AUC": 0.9738209890697851,
+      "Test_AUC": 0.9130669331991844,
+      "Test_PR": 0.9382495353191985,
+      "Test_F1": 0.8432304038004751,
+      "Test_Rec": 0.8412322274881516,
+      "Test_Prec": 0.8452380952380952,
+      "Brier": 0.12201553119007526
+    },
+    {
+      "Source": "DuckDB SQL",
+      "Model": "LogisticReg",
+      "Fit_ms": 12.0,
+      "Val_AUC": 0.9847129863181228,
+      "Test_AUC": 0.8816092562683682,
+      "Test_PR": 0.9200837926315245,
+      "Test_F1": 0.7687943262411348,
+      "Test_Rec": 0.6421800947867299,
+      "Test_Prec": 0.9575971731448764,
+      "Brier": 0.1724893752389699
+    },
+    {
+      "Source": "DuckDB SQL",
+      "Model": "RandomForest",
+      "Fit_ms": 431.7,
+      "Val_AUC": 0.9877703890544982,
+      "Test_AUC": 0.9188355529667187,
+      "Test_PR": 0.9419666861577254,
+      "Test_F1": 0.824607329842932,
+      "Test_Rec": 0.7464454976303317,
+      "Test_Prec": 0.9210526315789473,
+      "Brier": 0.1172728602380642
+    },
+    {
+      "Source": "DuckDB SQL",
+      "Model": "HistGradBoost",
+      "Fit_ms": 201.0,
+      "Val_AUC": 0.9867002980967667,
+      "Test_AUC": 0.9172204718155101,
+      "Test_PR": 0.9391670287906027,
+      "Test_F1": 0.8292046936114733,
+      "Test_Rec": 0.7535545023696683,
+      "Test_Prec": 0.9217391304347826,
+      "Brier": 0.12650908952053078
+    }
+  ],
+  "cv_stability": [
+    {
+      "Model": "LogisticReg",
+      "CV_AUC_Mean": 0.9608054288201696,
+      "CV_AUC_Std": 0.01732874270045701,
+      "CV_PR_Mean": 0.9205411385988338,
+      "CV_PR_Std": 0.05057491065724753
+    },
+    {
+      "Model": "RandomForest",
+      "CV_AUC_Mean": 0.9647145424861705,
+      "CV_AUC_Std": 0.015450775119072889,
+      "CV_PR_Mean": 0.9285606212160321,
+      "CV_PR_Std": 0.044790313032697766
+    },
+    {
+      "Model": "HistGradBoost",
+      "CV_AUC_Mean": 0.9620760082161187,
+      "CV_AUC_Std": 0.017007295692333557,
+      "CV_PR_Mean": 0.9194683821481211,
+      "CV_PR_Std": 0.05610235517651464
+    }
+  ],
+  "threshold_summary": [
+    {
+      "Model": "LogisticReg",
+      "t_star_Val": 0.14,
+      "Test_F1_050": 0.7687943262411348,
+      "Test_Cost_050": 465,
+      "Test_F1_Opt": 0.8087855297157622,
+      "Test_Rec_Opt": 0.7417061611374408,
+      "Test_Prec_Opt": 0.8892045454545454,
+      "Test_Cost_Opt": 366,
+      "FN_Opt": 109,
+      "FP_Opt": 39
+    },
+    {
+      "Model": "RandomForest",
+      "t_star_Val": 0.22,
+      "Test_F1_050": 0.824607329842932,
+      "Test_Cost_050": 348,
+      "Test_F1_Opt": 0.8395604395604396,
+      "Test_Rec_Opt": 0.9052132701421801,
+      "Test_Prec_Opt": 0.7827868852459017,
+      "Test_Cost_Opt": 226,
+      "FN_Opt": 40,
+      "FP_Opt": 106
+    },
+    {
+      "Model": "HistGradBoost",
+      "t_star_Val": 0.12,
+      "Test_F1_050": 0.8292046936114733,
+      "Test_Cost_050": 339,
+      "Test_F1_Opt": 0.8384279475982532,
+      "Test_Rec_Opt": 0.909952606635071,
+      "Test_Prec_Opt": 0.7773279352226721,
+      "Test_Cost_Opt": 224,
+      "FN_Opt": 38,
+      "FP_Opt": 110
+    }
+  ],
+  "rule_test_cost": {
+    "cost": 266,
+    "fn": 67,
+    "fp": 65,
+    "f1": 0.8432
+  },
+  "subgroup_season_audit": [
+    {
+      "Season": "winter",
+      "N_Test": 239,
+      "Train_Prev": 0.8774834437086093,
+      "Test_Prev": 0.8744769874476988,
+      "FN_at_050": 3,
+      "FN_at_Opt": 0,
+      "FP_at_Opt": 25,
+      "F1_at_050": 0.958139534883721,
+      "F1_at_Opt": 0.9435665914221218
+    },
+    {
+      "Season": "autumn",
+      "N_Test": 88,
+      "Train_Prev": 0.4691358024691358,
+      "Test_Prev": 0.9204545454545454,
+      "FN_at_050": 4,
+      "FN_at_Opt": 4,
+      "FP_at_Opt": 3,
+      "F1_at_050": 0.9625,
+      "F1_at_Opt": 0.9565217391304348
+    },
+    {
+      "Season": "spring",
+      "N_Test": 240,
+      "Train_Prev": 0.06976744186046512,
+      "Test_Prev": 0.2708333333333333,
+      "FN_at_050": 44,
+      "FN_at_Opt": 17,
+      "FP_at_Opt": 42,
+      "F1_at_050": 0.46153846153846156,
+      "F1_at_Opt": 0.6193548387096774
+    },
+    {
+      "Season": "monsoon",
+      "N_Test": 213,
+      "Train_Prev": 0.09124087591240876,
+      "Test_Prev": 0.3145539906103286,
+      "FN_at_050": 56,
+      "FN_at_Opt": 19,
+      "FP_at_Opt": 36,
+      "F1_at_050": 0.26506024096385544,
+      "F1_at_Opt": 0.6357615894039735
+    }
+  ],
+  "permutation_importance": [
+    {
+      "Feature": "pm25_ug_m3",
+      "AUC_Drop_Mean": 0.005335167774975143,
+      "AUC_Drop_Std": 0.00282729863741465
+    },
+    {
+      "Feature": "pm25_roll7_mean",
+      "AUC_Drop_Mean": 0.0030191852021707933,
+      "AUC_Drop_Std": 0.002851687134032396
+    },
+    {
+      "Feature": "pm25_lag1",
+      "AUC_Drop_Mean": 0.002998802517261597,
+      "AUC_Drop_Std": 0.0019629515044687525
+    },
+    {
+      "Feature": "pm25_roll3_mean",
+      "AUC_Drop_Mean": 0.0017554587378022439,
+      "AUC_Drop_Std": 0.002027017407279788
+    },
+    {
+      "Feature": "season",
+      "AUC_Drop_Mean": 0.001653545313256403,
+      "AUC_Drop_Std": 0.0015891919126998948
+    },
+    {
+      "Feature": "pressure_hpa",
+      "AUC_Drop_Mean": 0.001500675176437638,
+      "AUC_Drop_Std": 0.00126764487821842
+    },
+    {
+      "Feature": "cloud_cover_pct",
+      "AUC_Drop_Mean": 0.0011057606563224854,
+      "AUC_Drop_Std": 0.0009010985364769382
+    },
+    {
+      "Feature": "temp_mean",
+      "AUC_Drop_Mean": 0.0008178552319804651,
+      "AUC_Drop_Std": 0.0006260836221420525
+    }
+  ],
+  "live_test": {
+    "prob": 0.7837,
+    "threshold": 0.22,
+    "decision": "UNHEALTHY ALERT",
+    "artifact_kb": 2625.8
+  }
+}

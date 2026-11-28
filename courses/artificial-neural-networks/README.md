@@ -14,6 +14,7 @@ Taught on the board. The slides follow the board lecture step by step, and each 
 | 8 · Feedback and learning-system consolidation | [PowerPoint](lectures/lecture-08/slides.pptx) · [Study materials](lectures/lecture-08/README.md) | [Jupyter notebook](lectures/lecture-08/notebook.ipynb) | [Google Colab](https://colab.research.google.com/github/DrFarrukh/teaching/blob/main/courses/artificial-neural-networks/lectures/lecture-08/notebook.ipynb) |
 | 9 · PyTorch engineering and reproducible experiments | [PowerPoint](lectures/lecture-09/slides.pptx) · [Study materials](lectures/lecture-09/README.md) | [Jupyter notebook](lectures/lecture-09/notebook.ipynb) | [Google Colab](https://colab.research.google.com/github/DrFarrukh/teaching/blob/main/courses/artificial-neural-networks/lectures/lecture-09/notebook.ipynb) |
 | 10 · Convolutional neural-network fundamentals | [PowerPoint](lectures/lecture-10/slides.pptx) · [Study materials](lectures/lecture-10/README.md) | [Jupyter notebook](lectures/lecture-10/notebook.ipynb) | [Google Colab](https://colab.research.google.com/github/DrFarrukh/teaching/blob/main/courses/artificial-neural-networks/lectures/lecture-10/notebook.ipynb) |
+| 11 · Modern CNNs and practical training bridge | [PowerPoint](lectures/lecture-11/slides.pptx) · [Study materials](lectures/lecture-11/README.md) | [Jupyter notebook](lectures/lecture-11/notebook.ipynb) | [Google Colab](https://colab.research.google.com/github/DrFarrukh/teaching/blob/main/courses/artificial-neural-networks/lectures/lecture-11/notebook.ipynb) |
 
 ## Assignments
 
