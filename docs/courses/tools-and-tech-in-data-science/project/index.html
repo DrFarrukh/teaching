@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Semester Project · Tools and Tech in Data Science · Teaching</title>
+  <style>
+    body{font:17px/1.65 system-ui,-apple-system,sans-serif;max-width:880px;margin:2.5rem auto;padding:0 1.25rem;color:#17212b}
+    a{color:#075985;text-decoration:none}
+    a:hover{text-decoration:underline}
+    h1{margin-bottom:.25rem;line-height:1.2}
+    h2{margin-top:2rem;border-bottom:1px solid #e2e8f0;padding-bottom:.35rem;color:#0f172a}
+    .subtitle{color:#475569;margin-top:0}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0 1.5rem}
+    .btn{display:inline-block;padding:.55rem 1rem;border-radius:6px;font-weight:600;font-size:.95rem;border:1px solid #075985}
+    .btn-primary{background:#075985;color:#fff}
+    .btn-primary:hover{background:#0369a1;text-decoration:none}
+    .btn-secondary{background:#f8fafc;color:#075985}
+    .btn-secondary:hover{background:#e0f2fe;text-decoration:none}
+    table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+    th,td{border:1px solid #cbd5e1;padding:.55rem .75rem;text-align:left;vertical-align:top}
+    th{background:#f1f5f9;font-weight:600}
+    .callout{background:#f0f9ff;border-left:4px solid #075985;padding:.9rem 1.1rem;border-radius:4px;margin:1.2rem 0}
+    .warn{background:#fffbeb;border-left:4px solid #b45309;padding:.9rem 1.1rem;border-radius:4px;margin:1.2rem 0}
+    code{background:#f1f5f9;padding:.12rem .35rem;border-radius:4px;font-size:.9em}
+    pre{background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.9rem}
+    li{margin:.4rem 0}
+  </style>
+</head>
+<body>
+  <p><a href="../../../">Teaching</a> / <a href="../">Tools and Tech in Data Science</a> / Semester Project</p>
+  <h1>CS-808 Semester Project: End-to-End Pipeline &amp; Interactive Dashboard</h1>
+  <p class="subtitle">Tools and Techniques for Data Science · Fall 2026 · Locally Reproducible Data Product (No Paper) · Teams of 2–3</p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/DrFarrukh/teaching/raw/main/courses/tools-and-tech-in-data-science/project/CS808_Project_Starter.zip">Download Starter Repo (ZIP)</a>
+    <a class="btn btn-secondary" href="https://github.com/DrFarrukh/teaching/blob/main/courses/tools-and-tech-in-data-science/project/README.md">Full Specification (Markdown)</a>
+    <a class="btn btn-secondary" href="https://github.com/DrFarrukh/teaching/tree/main/courses/tools-and-tech-in-data-science/project/CS808_Project_Starter">Browse Starter Scaffold</a>
+  </div>
+
+  <table>
+    <tbody>
+      <tr><th>Deliverable</th><td><strong>Locally reproducible GitHub repository</strong> with end-to-end data &amp; ML pipeline, automated <code>pytest</code> suite, <strong>4-tab Streamlit Dashboard</strong>, and <strong>1-page System / Model Card</strong> (<strong>no conference paper</strong>)</td></tr>
+      <tr><th>Team Size</th><td><strong>2–3 students</strong> per team (explicit Team Contributions table in <code>README.md</code>)</td></tr>
+      <tr><th>Final Submission Due</th><td><strong>Friday, 11 December 2026, 23:59 PKT</strong> (GitHub repository URL + frozen ZIP snapshot <code>CS808_Project_TeamXX.zip</code>)</td></tr>
+      <tr><th>Evaluation Session</th><td><strong>Week 15 class session</strong> — 30-min Peer Artifact Reproduction Audit + 5-min Live Demo &amp; Individual Viva</td></tr>
+      <tr><th>Deployment</th><td><strong>Locally reproducible</strong> via <code>streamlit run app.py</code> on a clean environment (cloud hosting optional)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>The Golden Test:</strong> During Week 15, another team will clone/unzip your repository on their machine and execute your 3-command quickstart — <code>prepare → train → pytest → streamlit run app.py</code> — without editing hardcoded paths or asking you for help.
+  </div>
+
+  <h2>3-Command Local Quickstart Expected in Every Repo</h2>
+  <pre>pip install -r requirements.txt
+python src/prepare.py &amp;&amp; python src/train.py &amp;&amp; pytest
+streamlit run app.py</pre>
+
+  <h2>Pipeline &amp; Dashboard Architecture (Lectures 1–10)</h2>
+  <ol>
+    <li><strong>Data Contract (<code>DATA_CONTRACT.md</code>):</strong> Multi-table relational, time-indexed, or mixed tabular+text data with explicit grain, keys, dtypes, physical bounds, and missing-value policy (no silent zero-filling).</li>
+    <li><strong>Reproducible Preparation (<code>src/prepare.py</code>):</strong> Clean <code>pandas</code> and/or <strong>DuckDB SQL</strong> transforms writing Parquet output (<code>outputs/features.parquet</code>) plus a row-reconciliation log.</li>
+    <li><strong>Leakage-Safe ML Pipeline (<code>src/train.py</code>):</strong> Valid chronological or grouped split, single <code>scikit-learn</code> <code>ColumnTransformer</code> + <code>Pipeline</code> (including train-only <code>TfidfVectorizer</code> if using text), naive baseline comparison, validation-only threshold tuning, serialized <code>outputs/model_bundle.joblib</code> + JSON/CSV experiment log.</li>
+    <li><strong>Automated Tests (<code>tests/test_pipeline.py</code>):</strong> At least <strong>5 real <code>pytest</code> checks</strong> covering schema/contract invariants, primary keys, zero train/val/test leakage, and serialized pipeline smoke scoring (including missing values / unseen categories).</li>
+    <li><strong>4-Tab Interactive Streamlit Dashboard (<code>app.py</code>):</strong>
+      <ul>
+        <li><em>Tab 1 — Data Health &amp; Provenance:</em> Row counts, missingness audit, Data Contract status.</li>
+        <li><em>Tab 2 — Interactive EDA:</em> Dynamic filters, honest denominators, 2–4 diagnostic visuals.</li>
+        <li><em>Tab 3 — Model &amp; Decision Lab:</em> Baseline vs. pipeline metrics, interactive threshold slider, confusion matrix / residuals, subgroup error audit.</li>
+        <li><em>Tab 4 — Live Scoring (What-If):</em> Loads <code>model_bundle.joblib</code> directly, validates inputs gracefully, shows live prediction + System Card caveats.</li>
+      </ul>
+    </li>
+    <li><strong>1-Page System / Model Card (<code>SYSTEM_CARD.md</code>):</strong> Intended use, coverage gaps, subgroup failure modes, drift monitoring triggers, ethics, and one explicit out-of-scope refusal.</li>
+  </ol>
+
+  <h2>Grading Breakdown (100%)</h2>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Weight</th><th>Expectation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>End-to-End Pipeline &amp; Leakage-Free Engineering</td><td><strong>30%</strong></td><td><code>pandas</code>/DuckDB SQL prep, Parquet, <code>ColumnTransformer</code>+<code>Pipeline</code>, baseline, valid split, <code>joblib</code> + experiment log.</td></tr>
+      <tr><td>Automated Testing (<code>pytest</code>) &amp; Local Reproducibility</td><td><strong>20%</strong></td><td>≥5 meaningful passing tests; clean rerun from fresh environment using relative paths.</td></tr>
+      <tr><td>Interactive Streamlit Dashboard Craft</td><td><strong>25%</strong></td><td>All 4 tabs functional, fast, honest visuals, threshold lab, graceful live <code>.joblib</code> scoring.</td></tr>
+      <tr><td>System / Model Card &amp; Data Contract</td><td><strong>10%</strong></td><td>Clear grain/keys contract, subgroup failures, drift monitoring plan, explicit out-of-scope refusal.</td></tr>
+      <tr><td>Peer Audit, Live 5-Min Demo &amp; Individual Viva</td><td><strong>15%</strong></td><td>Clean peer reproduction pass + every member independently defends code, SQL, tests, and limits.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <strong>Authorship, AI &amp; Dual-Enrolled Policies:</strong> Document any AI assistance in <code>README.md</code>; fake metrics, dummy tests (e.g., <code>assert True</code>), or unexplainable code in viva incur heavy penalties. Students also enrolled in AI-854 should choose separate datasets (reusing a raw dataset requires prior written approval and completely separate codebases/deliverables).
+  </div>
+</body>
+</html>

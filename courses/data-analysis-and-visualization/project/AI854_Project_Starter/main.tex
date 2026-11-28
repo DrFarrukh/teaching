@@ -1,0 +1,131 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Round-2 revision helper:
+% - For AI854_Project_TeamXX_Highlighted.pdf: keep blue color active.
+% - For AI854_Project_TeamXX_Final.pdf: swap to the black definition below.
+\newcommand{\rev}[1]{\textcolor{blue}{#1}}
+% \newcommand{\rev}[1]{#1}
+
+\begin{document}
+
+\title{Your Concise, Evidence-Focused Paper Title Here\\
+{\footnotesize AI-854 Data Analysis and Visualization — Fall 2026 Semester Project}}
+
+\author{
+\IEEEauthorblockN{Member One Name}
+\IEEEauthorblockA{\textit{Department / Program}\\
+University Name\\
+email1@example.edu}
+\and
+\IEEEauthorblockN{Member Two Name}
+\IEEEauthorblockA{\textit{Department / Program}\\
+University Name\\
+email2@example.edu}
+\and
+\IEEEauthorblockN{Member Three Name}
+\IEEEauthorblockA{\textit{Department / Program}\\
+University Name\\
+email3@example.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Write 150--200 words covering: (1) your real-world analytical question, (2) the key finding from your data provenance and collection forensics audit, (3) your ML/DL/DGM modeling and decision-evaluation finding with concrete numbers, and (4) the core limitation / refused claim. Remember: strictly 6 pages maximum including references.
+\end{abstract}
+
+\begin{IEEEkeywords}
+data analysis, visual analytics, data forensics, decision evaluation, machine learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+Frame the real-world question in plain language, explain why a superficial summary or raw accuracy score can mislead decision makers, and list 2--3 concrete contributions combining data forensics, visual evidence, and ML/DL/DGM evaluation.
+
+\section{Related Work}
+Cite 8--15 real, verified papers positioning your domain, data documentation practice~\cite{gebru2021datasheets}, visual reasoning~\cite{anscombe1973graphs}, and relevant ML/DL/DGM methods. Zero fabricated citations.
+
+\section{Data Provenance and Collection Forensics}
+\label{sec:data}
+
+\subsection{Source, Target Population, and Sampling Frame}
+Integrate your Lecture 8 Dataset Collection Sheet: document data source, license, primary vs.\ secondary collection protocol, unit of observation, exact denominators, and who/what is covered or missing from the sampling frame.
+
+\subsection{Quality Audit and Cleaning Row Log}
+Report missingness mechanisms (MCAR/MAR/MNAR), sentinel values, clipping, rounding, or site/demographic skew. Summarize every filtering or cleaning step in Table~\ref{tab:cleaning} so no subgroup disappears silently. Include at least one diagnostic audit figure.
+
+\begin{table}[t]
+\centering
+\caption{Data Cleaning and Exclusion Row Reconciliation Log.}
+\label{tab:cleaning}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Pipeline Stage} & \textbf{Rows Kept} & \textbf{Rows Dropped} \\
+\midrule
+Raw source records & 0 & -- \\
+Duplicate / invalid key removal & 0 & 0 \\
+Missingness / range audit handling & 0 & 0 \\
+Final analysis-ready table & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exploratory Visual Analysis and Methodology}
+\label{sec:method}
+
+\subsection{Diagnostic Exploratory Findings}
+Present your key distributional, confounding, or temporal visual arguments (3--5 principal figures across the paper; honest axes, explicit denominators, uncertainty shown, self-contained captions).
+
+\subsection{ML / DL / DGM Modeling and Decision Protocol}
+Describe your leakage-free split (subject/site-grouped or chronological), train-only preprocessing/augmentation, honest simple baseline, chosen ML/DL/DGM model family, and the decision-cost or evaluation framework matching the domain problem.
+
+\section{Results, Decision Analysis, and Subgroup Audit}
+\label{sec:results}
+
+\subsection{Baseline vs.\ Model Performance}
+Compare your baseline and model(s) on validation and held-out test data in Table~\ref{tab:results}. Avoid relying on raw accuracy alone: report imbalance-aware metrics (PR-AUC, ROC-AUC, precision/recall/F1, calibration, or residual diagnostics).
+
+\begin{table}[t]
+\centering
+\caption{Held-Out Test Comparison and Cost-Aware Decision Performance.}
+\label{tab:results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model / Policy} & \textbf{PR-AUC / RMSE} & \textbf{Recall / $F_1$} & \textbf{Decision Cost} \\
+\midrule
+Simple Baseline & 0.000 & 0.000 & -- \\
+ML / DL / DGM Model & 0.000 & 0.000 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threshold Choice and Subgroup Error Audit}
+Show how operating threshold or model behavior shifts across unequal error costs and inspect performance across meaningful subgroups (site, demographic, class, or time period).
+
+\section{Limitations, Ethics, and Refused Claim}
+\label{sec:limits}
+Discuss coverage bias, confounding (association vs.\ causation), privacy/ethical risks, and state one explicit \textbf{Refused Claim}:
+\begin{quote}
+\emph{Even with our audited dataset and best model, this evidence does not support claiming that \dots}
+\end{quote}
+Specify what additional data collection or experimental design would be needed to support that claim.
+
+\section{Conclusion}
+State the strongest defensible conclusion supported by your figures and models in 4--6 concise sentences.
+
+\section*{Author Contributions and AI Disclosure}
+\noindent\textbf{Contributions:} Member 1 (data forensics, cleaning log); Member 2 (EDA visualizations, subgroup audit); Member 3 (ML/DL/DGM modeling, decision analysis, writing).\\
+\textbf{Reproducibility:} Code available at \texttt{https://github.com/your-org/your-repo}.\\
+\textbf{AI Assistance:} State any AI tools used for debugging or editing and confirm all figures, statistics, and citations were independently verified by the authors.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

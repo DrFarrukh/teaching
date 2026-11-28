@@ -1,0 +1,136 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Round-2 revision helper:
+% - For SE801_Project_TeamXX_Highlighted.pdf: keep blue color active.
+% - For SE801_Project_TeamXX_Final.pdf: swap to the black definition below.
+\newcommand{\rev}[1]{\textcolor{blue}{#1}}
+% \newcommand{\rev}[1]{#1}
+
+\begin{document}
+
+\title{Your Concise, Specific Paper Title Here\\
+{\footnotesize SE-801 Artificial Neural Networks — Fall 2026 Semester Project}}
+
+\author{
+\IEEEauthorblockN{Member One Name}
+\IEEEauthorblockA{\textit{Department / Program}\\
+University Name\\
+email1@example.edu}
+\and
+\IEEEauthorblockN{Member Two Name}
+\IEEEauthorblockA{\textit{Department / Program}\\
+University Name\\
+email2@example.edu}
+\and
+\IEEEauthorblockN{Member Three Name}
+\IEEEauthorblockA{\textit{Department / Program}\\
+University Name\\
+email3@example.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Write 150--200 words covering: (1) the problem and why a neural network is justified, (2) your dataset and leakage-free split, (3) your architecture and key baseline/ablation results with exact numbers, and (4) the primary limitation of your findings. Remember: strictly 6 pages maximum including references.
+\end{abstract}
+
+\begin{IEEEkeywords}
+neural networks, deep learning, ablation study, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+State the concrete problem, why simple linear rules or naive heuristics fall short, and your exact research question. End this section with 2--3 crisp, numbered contributions backed by measured evidence in Section~\ref{sec:results}.
+
+\section{Related Work}
+Position your work concisely against 8--15 real, verified peer-reviewed papers (e.g., residual learning~\cite{he2016deep}, self-attention~\cite{vaswani2017attention}). Group prior work by methodology and clearly identify what remains unexamined or untested in your setting. Do not cite any paper you have not verified.
+
+\section{Dataset and Experimental Protocol}
+\label{sec:data}
+
+\subsection{Dataset Description and Preprocessing}
+Specify the data source, license, total samples, input tensor shape $(C, H, W)$ or $(C, T)$ or $(T, d)$, class/target distribution, and train-only normalization/preprocessing invariants.
+
+\subsection{Leakage-Free Split Strategy}
+Define the grouping key (subject ID, session ID, or chronological cutoff) separating \texttt{train}, \texttt{val}, and \texttt{test}. Confirm that an automated disjointness assertion in your code verifies zero overlap across splits and that all scalers/statistics are fitted strictly on training data.
+
+\subsection{Training Protocol and Evaluation Metrics}
+Fix random seeds, optimizer (e.g., AdamW), learning rate schedule, batch size, early-stopping / best-validation \texttt{state\_dict()} checkpointing criterion, and primary evaluation metrics suited to class balance or task cost. Keep the test set untouched until the recipe is frozen.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Baseline Model}
+Describe your honest non-neural or shallow MLP baseline evaluated on the exact same split.
+
+\subsection{Neural Architecture and Mathematical Formulation}
+Present the exact formulation of your chosen neural architecture (MLP, CNN/ResNet, 1D-CNN, RNN/LSTM/GRU, or Transformer). For example, a residual block computes:
+\begin{equation}
+\mathbf{y} = \mathcal{F}(\mathbf{x}; \theta) + \mathbf{x},
+\label{eq:residual}
+\end{equation}
+providing an identity gradient path $\frac{\partial \mathbf{y}}{\partial \mathbf{x}} = \frac{\partial \mathcal{F}}{\partial \mathbf{x}} + \mathbf{I}$. Include a concise tensor-shape trace from input batch to output logits and state the exact loss function and regularization.
+
+\section{Results and Ablation Study}
+\label{sec:results}
+
+\subsection{Main Comparison Against Baseline}
+Compare your baseline and candidate neural architectures in Table~\ref{tab:main} under identical splits and random seeds (report mean $\pm$ std across seeds where feasible).
+
+\begin{table}[t]
+\centering
+\caption{Held-Out Test Performance Under Identical Split and Protocol.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{Val Metric} & \textbf{Test Metric} \\
+\midrule
+Simple Baseline & -- & 0.000 & 0.000 \\
+Proposed NN (Main) & -- & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controlled Ablations}
+Report at least \textbf{two controlled ablations} isolating one component at a time (e.g., skip connections, normalization, architecture family, loss weighting, or receptive field) in a clean table or figure.
+
+\subsection{Compute and Inference Efficiency}
+Report trainable parameters, saved checkpoint size (MB), hardware specification, and warm-up-excluded inference latency in Table~\ref{tab:compute}.
+
+\begin{table}[t]
+\centering
+\caption{Model Size and Inference Latency (Hardware: Specify CPU/GPU).}
+\label{tab:compute}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{Size (MB)} & \textbf{Latency (ms)} \\
+\midrule
+Simple Baseline & -- & -- & -- \\
+Proposed NN (Main) & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Error Analysis and Limitations}
+\label{sec:errors}
+Analyze where your model fails (confusion matrix, hard subgroups, failure regimes, or overconfident errors). State an explicit \textbf{evidence boundary / refused claim}: what real-world deployment or causal claim your experiments do \emph{not} prove, and what additional evidence would be required.
+
+\section{Conclusion}
+Summarize the main empirical takeaway in 4--6 sentences without overclaiming beyond your held-out test results.
+
+\section*{Author Contributions and AI Disclosure}
+\noindent\textbf{Contributions:} Member 1 (data splits, baseline); Member 2 (architecture, ablations); Member 3 (error analysis, compute profiling, writing).\\
+\textbf{Reproducibility:} Code available at \texttt{https://github.com/your-org/your-repo}.\\
+\textbf{AI Assistance:} State any AI tools used for debugging or editing and confirm all results, equations, and citations were independently verified by the authors.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

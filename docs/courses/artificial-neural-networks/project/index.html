@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Semester Project · Artificial Neural Networks · Teaching</title>
+  <style>
+    body{font:17px/1.65 system-ui,-apple-system,sans-serif;max-width:880px;margin:2.5rem auto;padding:0 1.25rem;color:#17212b}
+    a{color:#075985;text-decoration:none}
+    a:hover{text-decoration:underline}
+    h1{margin-bottom:.25rem;line-height:1.2}
+    h2{margin-top:2rem;border-bottom:1px solid #e2e8f0;padding-bottom:.35rem;color:#0f172a}
+    h3{margin-top:1.35rem;color:#1e293b}
+    .subtitle{color:#475569;margin-top:0}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0 1.5rem}
+    .btn{display:inline-block;padding:.55rem 1rem;border-radius:6px;font-weight:600;font-size:.95rem;border:1px solid #075985}
+    .btn-primary{background:#075985;color:#fff}
+    .btn-primary:hover{background:#0369a1;text-decoration:none}
+    .btn-secondary{background:#f8fafc;color:#075985}
+    .btn-secondary:hover{background:#e0f2fe;text-decoration:none}
+    table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+    th,td{border:1px solid #cbd5e1;padding:.55rem .75rem;text-align:left;vertical-align:top}
+    th{background:#f1f5f9;font-weight:600}
+    .callout{background:#f0f9ff;border-left:4px solid #075985;padding:.9rem 1.1rem;border-radius:4px;margin:1.2rem 0}
+    .warn{background:#fffbeb;border-left:4px solid #b45309;padding:.9rem 1.1rem;border-radius:4px;margin:1.2rem 0}
+    code{background:#f1f5f9;padding:.12rem .35rem;border-radius:4px;font-size:.9em}
+    li{margin:.4rem 0}
+  </style>
+</head>
+<body>
+  <p><a href="../../../">Teaching</a> / <a href="../">Artificial Neural Networks</a> / Semester Project</p>
+  <h1>SE-801 Semester Project: 6-Page IEEE Conference Paper</h1>
+  <p class="subtitle">Artificial Neural Networks · Fall 2026 · Teams of 2–3 students</p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/DrFarrukh/teaching/raw/main/courses/artificial-neural-networks/project/SE801_Project_Starter.zip">Download Starter Kit (ZIP)</a>
+    <a class="btn btn-secondary" href="https://github.com/DrFarrukh/teaching/blob/main/courses/artificial-neural-networks/project/README.md">Full Specification (Markdown)</a>
+    <a class="btn btn-secondary" href="https://github.com/DrFarrukh/teaching/tree/main/courses/artificial-neural-networks/project/SE801_Project_Starter">Browse LaTeX &amp; Rebuttal Templates</a>
+  </div>
+
+  <table>
+    <tbody>
+      <tr><th>Deliverable</th><td><strong>Strictly 6-page IEEE 2-column conference paper</strong> (including references) + reproducible PyTorch code repository + Point-by-Point Rebuttal</td></tr>
+      <tr><th>Team Size</th><td><strong>2–3 students</strong> per team (explicit Author Contributions table required)</td></tr>
+      <tr><th>Template</th><td>IEEE Conference 2-column (<code>IEEEtran</code> LaTeX/Overleaf strongly recommended; official IEEE Word template allowed)</td></tr>
+      <tr><th>Round-1 Full Draft Due</th><td><strong>Sunday, 6 December 2026, 23:59 PKT</strong> (complete 6-page paper PDF + working code repo)</td></tr>
+      <tr><th>Instructor Reviews Returned</th><td><strong>Tuesday, 8 December 2026</strong> (numbered Major <code>M1..Mn</code> and Minor <code>m1..mn</code> comments)</td></tr>
+      <tr><th>Round-2 Final Resubmission</th><td><strong>Friday, 11 December 2026, 23:59 PKT</strong> (Clean Final PDF + Highlighted PDF + Rebuttal Table PDF + final code)</td></tr>
+      <tr><th>Presentation &amp; Viva</th><td><strong>Week 15 class session</strong> (5–6 min team talk + individual technical viva)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Conference Review-and-Resubmit Workflow:</strong> Every team submits a complete Round-1 manuscript on <strong>6 Dec</strong>. The instructor reviews all papers and returns numbered comments on <strong>8 Dec</strong>. Teams address every comment and submit the revised paper, highlighted diff, and Point-by-Point Rebuttal Table on <strong>11 Dec</strong>. After final course grades are locked, teams whose revised manuscripts meet publication quality may be invited on a <strong>strictly voluntary basis</strong> to polish and submit to a peer-reviewed conference venue (decoupled from course grading).
+  </div>
+
+  <h2>Core Technical Requirements</h2>
+  <ol>
+    <li><strong>Problem Framing &amp; Leakage-Free Split:</strong> Define input tensor shapes, target, and why a neural architecture is justified. Use a domain-valid split (subject-grouped, session-grouped, or chronological) verified by an automated disjointness <code>assert</code> in code. Fit all normalization strictly on training data.</li>
+    <li><strong>Honest Simple Baseline:</strong> Evaluate a non-neural or shallow MLP baseline on the exact same split and protocol.</li>
+    <li><strong>Neural Architecture &amp; Math Formulation:</strong> Design/adapt an SE-801 architecture (MLP, CNN/ResNet, 1D-CNN, RNN/LSTM/GRU, or Attention/Transformer) with explicit equations, a minibatch tensor-shape trace, fixed seeds, <code>AdamW</code> + LR schedule, <code>train()</code>/<code>eval()</code> discipline, and best-validation <code>state_dict()</code> checkpointing.</li>
+    <li><strong>Controlled Ablations (Minimum 2):</strong> Isolate one design choice at a time under identical splits, seeds, and budgets (e.g., plain vs. residual, normalization choice, or 1D-CNN vs. GRU vs. Transformer).</li>
+    <li><strong>Error Analysis &amp; Compute Card:</strong> Inspect concrete failure modes, state an explicit <em>evidence boundary / refused claim</em>, and report trainable parameters, checkpoint size (MB), hardware, and warm-up-excluded inference latency.</li>
+    <li><strong>Reproducible Code Repository:</strong> Clean repo with relative paths, <code>requirements.txt</code>, fixed seeds, and runnable scripts/notebooks matching reported tables and figures.</li>
+  </ol>
+
+  <h2>Grading Breakdown (100%)</h2>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Weight</th><th>Expectation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Round-1 Draft Completeness &amp; Quality</td><td><strong>25%</strong></td><td>On-time, strictly ≤6 IEEE pages, real baseline + neural model + ablations already executed.</td></tr>
+      <tr><td>Final Revised Paper &amp; Rebuttal Quality</td><td><strong>50%</strong></td><td>Technical rigor, math, ablations, compute table, visual polish, and faithful resolution of every <code>M</code>/<code>m</code> reviewer comment mapped in the Rebuttal Table &amp; highlighted PDF.</td></tr>
+      <tr><td>Reproducible Code Repository</td><td><strong>15%</strong></td><td>Clean relative-path repo, split assertion, reproducible tables/figures.</td></tr>
+      <tr><td>Presentation &amp; Individual Viva</td><td><strong>10%</strong></td><td>Clear 5–6 min defense; every member independently defends equations, splits, ablations, and code.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Required Round-2 Submission Files (Due Fri 11 Dec, 23:59 PKT)</h2>
+  <ul>
+    <li><code>SE801_Project_TeamXX_Final.pdf</code> — Clean revised IEEE paper (strictly ≤ 6 pages including references)</li>
+    <li><code>SE801_Project_TeamXX_Highlighted.pdf</code> — Same paper with all revisions highlighted in <strong>blue</strong> (or <code>latexdiff</code>)</li>
+    <li><code>SE801_Project_TeamXX_Rebuttal.pdf</code> — Point-by-Point Response Table addressing every <code>M</code> and <code>m</code> comment</li>
+    <li>Updated code repository link / ZIP</li>
+  </ul>
+
+  <div class="warn">
+    <strong>Authorship, AI &amp; Dual-Enrolled Policies:</strong> AI tools may be used for debugging or prose polish with an explicit <em>AI Assistance Disclosure</em> before References. Fabricated data, results, or references incur an automatic zero on the paper component, and inability to explain equations or code in the viva counts as lack of authorship. Students enrolled in both SE-801 and AI-854 should choose separate datasets (reusing a raw domain requires prior written approval and zero overlap in question, code, figures, or text).
+  </div>
+</body>
+</html>

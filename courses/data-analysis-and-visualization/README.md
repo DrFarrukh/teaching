@@ -16,3 +16,7 @@ Lecture slides, notebooks and data. Each notebook is saved with its outputs; the
 ## Assignments
 
 - [Assignment 1: Does a higher average mean more reliable powerplay scoring?](assignments/assignment-01/README.md) — individual, 20 marks; due **8 October 2026, 23:59 Pakistan time**. [Starter kit](assignments/assignment-01/AI854_A1_Starter/) · [Download ZIP](assignments/assignment-01/AI854_A1_Starter.zip).
+
+## Semester Project
+
+- [Semester Project: 6-Page IEEE Conference Paper — Data Forensics, Visual Argument & ML/DL/DGM](project/README.md) ([Web page](https://drfarrukh.github.io/teaching/courses/data-analysis-and-visualization/project/)) — teams of 2–3; Round-1 Draft due **Sunday 6 December 2026, 23:59 PKT** → Reviews returned **Tuesday 8 December** → Final Resubmission + Rebuttal due **Friday 11 December 2026, 23:59 PKT**. [Starter kit](project/AI854_Project_Starter/) · [Download ZIP](project/AI854_Project_Starter.zip).

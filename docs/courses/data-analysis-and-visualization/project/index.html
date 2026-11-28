@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Semester Project · Data Analysis and Visualization · Teaching</title>
+  <style>
+    body{font:17px/1.65 system-ui,-apple-system,sans-serif;max-width:880px;margin:2.5rem auto;padding:0 1.25rem;color:#17212b}
+    a{color:#075985;text-decoration:none}
+    a:hover{text-decoration:underline}
+    h1{margin-bottom:.25rem;line-height:1.2}
+    h2{margin-top:2rem;border-bottom:1px solid #e2e8f0;padding-bottom:.35rem;color:#0f172a}
+    .subtitle{color:#475569;margin-top:0}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0 1.5rem}
+    .btn{display:inline-block;padding:.55rem 1rem;border-radius:6px;font-weight:600;font-size:.95rem;border:1px solid #075985}
+    .btn-primary{background:#075985;color:#fff}
+    .btn-primary:hover{background:#0369a1;text-decoration:none}
+    .btn-secondary{background:#f8fafc;color:#075985}
+    .btn-secondary:hover{background:#e0f2fe;text-decoration:none}
+    table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+    th,td{border:1px solid #cbd5e1;padding:.55rem .75rem;text-align:left;vertical-align:top}
+    th{background:#f1f5f9;font-weight:600}
+    .callout{background:#f0f9ff;border-left:4px solid #075985;padding:.9rem 1.1rem;border-radius:4px;margin:1.2rem 0}
+    .warn{background:#fffbeb;border-left:4px solid #b45309;padding:.9rem 1.1rem;border-radius:4px;margin:1.2rem 0}
+    code{background:#f1f5f9;padding:.12rem .35rem;border-radius:4px;font-size:.9em}
+    li{margin:.4rem 0}
+  </style>
+</head>
+<body>
+  <p><a href="../../../">Teaching</a> / <a href="../">Data Analysis and Visualization</a> / Semester Project</p>
+  <h1>AI-854 Semester Project: 6-Page IEEE Conference Paper</h1>
+  <p class="subtitle">Data Analysis and Visualization · Fall 2026 · Data Forensics + Visual Argument + ML/DL/DGM · Teams of 2–3</p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/DrFarrukh/teaching/raw/main/courses/data-analysis-and-visualization/project/AI854_Project_Starter.zip">Download Starter Kit (ZIP)</a>
+    <a class="btn btn-secondary" href="https://github.com/DrFarrukh/teaching/blob/main/courses/data-analysis-and-visualization/project/README.md">Full Specification (Markdown)</a>
+    <a class="btn btn-secondary" href="https://github.com/DrFarrukh/teaching/tree/main/courses/data-analysis-and-visualization/project/AI854_Project_Starter">Browse LaTeX &amp; Rebuttal Templates</a>
+  </div>
+
+  <table>
+    <tbody>
+      <tr><th>Deliverable</th><td><strong>Strictly 6-page IEEE 2-column conference paper</strong> (including references) + reproducible code repository + Point-by-Point Rebuttal</td></tr>
+      <tr><th>Team Size</th><td><strong>2–3 students</strong> per team (explicit Author Contributions table required)</td></tr>
+      <tr><th>Template</th><td>IEEE Conference 2-column (<code>IEEEtran</code> LaTeX/Overleaf strongly recommended; official IEEE Word template allowed)</td></tr>
+      <tr><th>Round-1 Full Draft Due</th><td><strong>Sunday, 6 December 2026, 23:59 PKT</strong> (complete 6-page paper PDF + reproducible code repo)</td></tr>
+      <tr><th>Instructor Reviews Returned</th><td><strong>Tuesday, 8 December 2026</strong> (numbered Major <code>M1..Mn</code> and Minor <code>m1..mn</code> comments)</td></tr>
+      <tr><th>Round-2 Final Resubmission</th><td><strong>Friday, 11 December 2026, 23:59 PKT</strong> (Clean Final PDF + Highlighted PDF + Rebuttal Table PDF + final code)</td></tr>
+      <tr><th>Evidence Pitch &amp; Viva</th><td><strong>Week 15 class session</strong> (5–6 min evidence pitch + individual technical viva)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Data-First Identity &amp; Conference Review Loop:</strong> Unlike a generic accuracy benchmark, in AI-854 <strong>the data audit and visual evidence chain are the stars</strong>, paired with an ML/DL/DGM model evaluated under realistic decision costs. Teams submit a complete Round-1 manuscript on <strong>6 Dec</strong>, receive numbered instructor review comments on <strong>8 Dec</strong>, and submit the revised paper, blue-highlighted diff, and Point-by-Point Rebuttal Table on <strong>11 Dec</strong>. Top revised papers may later be invited on a <strong>strictly voluntary basis</strong> to polish for conference submission (decoupled from grading).
+  </div>
+
+  <h2>Core Technical Requirements</h2>
+  <ol>
+    <li><strong>Data Provenance &amp; Collection Forensics:</strong> Integrate your Lecture 8 Dataset Collection Sheet — exact source, license, target population vs. sampling frame, missingness mechanisms (MCAR/MAR/MNAR), sentinel/clipping/bias audit, and a transparent cleaning row-reconciliation table.</li>
+    <li><strong>Diagnostic EDA &amp; Publication-Grade Visuals:</strong> Include <strong>3–5 principal figures</strong> (≥300 DPI or vector PDF) with honest axes, explicit denominators and units, uncertainty/distributions, confounding/subgroup checks, and self-contained captions.</li>
+    <li><strong>ML / DL / DGM Modeling as an Analytical Instrument:</strong> Use classical ML, Deep Learning, or Deep Generative Models (VAE/GAN/diffusion augmentation, anomaly detection, clustering/PCA, etc.) compared against an <strong>honest simple baseline</strong> on a <strong>leakage-free split</strong> with train-only preprocessing/augmentation.</li>
+    <li><strong>Decision-Aware Evaluation &amp; Subgroup Audit:</strong> Never rely on raw accuracy alone — report imbalance-aware metrics (PR vs. ROC, cost-weighted thresholds, calibration, or residual diagnostics) plus a subgroup error audit showing where performance degrades.</li>
+    <li><strong>Limitations, Ethics &amp; Explicit Refused Claim:</strong> Dedicate a clear subsection stating coverage/confounding limits, ethical considerations, and one explicit <em>Refused Claim</em> that your dataset and model cannot support.</li>
+  </ol>
+
+  <h2>Grading Breakdown (100%)</h2>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Weight</th><th>Expectation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Round-1 Draft Completeness &amp; Quality</td><td><strong>25%</strong></td><td>On-time, strictly ≤6 IEEE pages, full data audit, figures, baseline, and ML/DL/DGM results completed.</td></tr>
+      <tr><td>Final Revised Paper &amp; Rebuttal Quality</td><td><strong>50%</strong></td><td>Data forensics, visual storytelling, decision-aware modeling, refused claim, and faithful resolution of every <code>M</code>/<code>m</code> reviewer comment mapped in the Rebuttal Table &amp; highlighted PDF.</td></tr>
+      <tr><td>Reproducible Code Repository</td><td><strong>15%</strong></td><td>Clean relative-path notebook/scripts reproducing every table and figure with fixed seeds.</td></tr>
+      <tr><td>Evidence Pitch &amp; Individual Viva</td><td><strong>10%</strong></td><td>Clear defense of claim, evidence, uncertainty, and refused claim; individual authorship verified.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Required Round-2 Submission Files (Due Fri 11 Dec, 23:59 PKT)</h2>
+  <ul>
+    <li><code>AI854_Project_TeamXX_Final.pdf</code> — Clean revised IEEE paper (strictly ≤ 6 pages including references)</li>
+    <li><code>AI854_Project_TeamXX_Highlighted.pdf</code> — Same paper with all revisions highlighted in <strong>blue</strong> (or <code>latexdiff</code>)</li>
+    <li><code>AI854_Project_TeamXX_Rebuttal.pdf</code> — Point-by-Point Response Table addressing every <code>M</code> and <code>m</code> comment</li>
+    <li>Updated code repository link / ZIP</li>
+  </ul>
+
+  <div class="warn">
+    <strong>Authorship, AI &amp; Dual-Enrolled Policies:</strong> AI tools may assist with debugging, chart styling, or editing with an explicit <em>AI Assistance Disclosure</em> before References. Fabricated data, statistics, or citations incur an automatic zero on the paper component. Students also enrolled in SE-801 or CS-808 should choose separate datasets (reusing a raw domain requires prior written approval and zero overlap in question, code, figures, or text).
+  </div>
+</body>
+</html>

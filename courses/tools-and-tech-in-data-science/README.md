@@ -16,3 +16,7 @@ Lecture slides, notebooks and data. Each notebook is saved with its outputs; the
 ## Assignments
 
 - [Assignment 1: Acquire a dataset and audit whether it can be trusted](assignments/assignment-01/README.md)
+
+## Semester Project
+
+- [Semester Project: End-to-End Reproducible Pipeline & Interactive Streamlit Dashboard](project/README.md) ([Web page](https://drfarrukh.github.io/teaching/courses/tools-and-tech-in-data-science/project/)) — teams of 2–3; locally reproducible data product (no paper); due **Friday 11 December 2026, 23:59 PKT** (Week 15 Peer Audit, Live Demo & Viva). [Starter repo](project/CS808_Project_Starter/) · [Download ZIP](project/CS808_Project_Starter.zip).
