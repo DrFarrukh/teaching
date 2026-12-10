@@ -1,0 +1,205 @@
+{
+  "concept_ranking_vs_cal": {
+    "auroc_A": 0.792,
+    "auroc_B": 0.792,
+    "ece_A": 0.013,
+    "ece_B": 0.161,
+    "brier_A": 0.178,
+    "brier_B": 0.209,
+    "cost_increase_pct": 39.4,
+    "ppv_at_2pct_prev": 26.9,
+    "ppv_at_50pct_prev": 94.7
+  },
+  "heart_4hospitals": {
+    "n": 920,
+    "prevalence": 0.553,
+    "cost_fp": 1000.0,
+    "cost_fn": 5000.0,
+    "bayes_t_star": 0.167,
+    "treat_all_cost": 447.0,
+    "treat_none_cost": 2766.0,
+    "logreg": {
+      "auroc": 0.771,
+      "brier": 0.193,
+      "ece": 0.052,
+      "acc_05": 71.0,
+      "cost_05": 764.0,
+      "cost_tstar": 415.0
+    },
+    "gbdt_raw": {
+      "auroc": 0.694,
+      "brier": 0.239,
+      "ece": 0.137,
+      "acc_05": 65.2,
+      "cost_05": 961.0,
+      "cost_tstar": 538.0
+    },
+    "gbdt_platt": {
+      "auroc": 0.733,
+      "brier": 0.218,
+      "ece": 0.098,
+      "acc_05": 68.8,
+      "cost_05": 655.0,
+      "cost_tstar": 447.0
+    },
+    "pooled_bio_auroc": 0.739,
+    "mean_within_site_auroc": 0.661,
+    "by_hospital": {
+      "Cleveland": {
+        "n": 303,
+        "prev": 0.459,
+        "auroc_shortcut": 0.715,
+        "auroc_bio": 0.716,
+        "acc_05": 64.4,
+        "chol_missing_pct": 0.0
+      },
+      "Hungary": {
+        "n": 294,
+        "prev": 0.361,
+        "auroc_shortcut": 0.689,
+        "auroc_bio": 0.716,
+        "acc_05": 66.3,
+        "chol_missing_pct": 7.8
+      },
+      "VA Long Beach": {
+        "n": 200,
+        "prev": 0.745,
+        "auroc_shortcut": 0.633,
+        "auroc_bio": 0.643,
+        "acc_05": 76.0,
+        "chol_missing_pct": 28.0
+      },
+      "Switzerland": {
+        "n": 123,
+        "prev": 0.935,
+        "auroc_shortcut": 0.505,
+        "auroc_bio": 0.509,
+        "acc_05": 90.2,
+        "chol_missing_pct": 100.0
+      }
+    },
+    "external_shift": {
+      "source_prev": 0.41,
+      "sites": {
+        "Cleveland": {
+          "true_prev": 0.459,
+          "raw_mean_p": 0.435,
+          "adj_mean_p": 0.477,
+          "raw_rec_05": 0.576,
+          "adj_rec_05": 0.647,
+          "raw_brier": 0.211,
+          "adj_brier": 0.21
+        },
+        "Hungary": {
+          "true_prev": 0.361,
+          "raw_mean_p": 0.385,
+          "adj_mean_p": 0.344,
+          "raw_rec_05": 0.453,
+          "adj_rec_05": 0.377,
+          "raw_brier": 0.199,
+          "adj_brier": 0.198
+        },
+        "VA Long Beach": {
+          "true_prev": 0.745,
+          "raw_mean_p": 0.585,
+          "adj_mean_p": 0.843,
+          "raw_rec_05": 0.819,
+          "adj_rec_05": 1.0,
+          "raw_brier": 0.205,
+          "adj_brier": 0.187
+        },
+        "Switzerland": {
+          "true_prev": 0.935,
+          "raw_mean_p": 0.517,
+          "adj_mean_p": 0.944,
+          "raw_rec_05": 0.643,
+          "adj_rec_05": 1.0,
+          "raw_brier": 0.26,
+          "adj_brier": 0.064
+        }
+      }
+    }
+  },
+  "asl_imu": {
+    "n": 2496,
+    "temp_scaling": {
+      "train_subjects": "S01-S06",
+      "cal_subjects": "S07-S08",
+      "test_subjects": "S09-S10",
+      "n_test": 503,
+      "optimal_T": 3.31,
+      "acc_pct": 47.7,
+      "raw_mean_conf_pct": 85.9,
+      "cal_mean_conf_pct": 52.0,
+      "raw_ece": 0.384,
+      "cal_ece": 0.099,
+      "ece_reduction_pct": 74.2,
+      "raw_nll": 3.338,
+      "cal_nll": 1.706
+    },
+    "rare_gesture_loso": {
+      "A": {
+        "prev_pct": 1.96,
+        "clip_pct": 12.2,
+        "auroc": 1.0,
+        "pr_auc": 0.992,
+        "acc_05": 99.84,
+        "prec_05": 0.959,
+        "rec_05": 0.959
+      },
+      "J": {
+        "prev_pct": 1.92,
+        "clip_pct": 75.0,
+        "auroc": 0.838,
+        "pr_auc": 0.203,
+        "acc_05": 97.68,
+        "prec_05": 0.321,
+        "rec_05": 0.188
+      },
+      "L": {
+        "prev_pct": 1.92,
+        "clip_pct": 81.2,
+        "auroc": 0.796,
+        "pr_auc": 0.21,
+        "acc_05": 97.52,
+        "prec_05": 0.25,
+        "rec_05": 0.146
+      },
+      "R": {
+        "prev_pct": 1.92,
+        "clip_pct": 66.7,
+        "auroc": 0.786,
+        "pr_auc": 0.107,
+        "acc_05": 97.44,
+        "prec_05": 0.214,
+        "rec_05": 0.125
+      }
+    },
+    "window_leakage": {
+      "n_windows": 5040,
+      "random_window_acc_pct": 69.1,
+      "trial_grouped_acc_pct": 51.8,
+      "subject_grouped_acc_pct": 53.8,
+      "leakage_inflation_pp": 17.3
+    },
+    "loso_slices": {
+      "mlp_aggregate_acc_pct": 50.0,
+      "per_subject_mlp_pct": {
+        "S01": 48.2,
+        "S02": 44.6,
+        "S03": 47.2,
+        "S04": 50.0,
+        "S05": 48.0,
+        "S06": 55.1,
+        "S07": 52.2,
+        "S08": 51.0,
+        "S09": 49.4,
+        "S10": 53.2
+      },
+      "rf_clipped_acc_pct": 54.1,
+      "rf_unclipped_acc_pct": 59.4,
+      "mlp_clipped_acc_pct": 49.3,
+      "mlp_unclipped_acc_pct": 51.1
+    }
+  }
+}

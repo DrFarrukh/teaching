@@ -1,0 +1,114 @@
+{
+  "samples": {
+    "ANN_Quiz_2": [
+      [
+        "IMG_20261201_154635.jpg",
+        "Page 1: Handwritten header + AdamW / BatchNorm math"
+      ],
+      [
+        "IMG_20261201_154724.jpg",
+        "Continuation page (no header): Receptive-field formula"
+      ],
+      [
+        "IMG_20261201_154810.jpg",
+        "Page 1: 'Qwz-02 ANN' header + optimization notes"
+      ]
+    ],
+    "ANN_Quiz_3": [
+      [
+        "IMG_20261201_155218.jpg",
+        "Page 1: 'QUIZ #3' header + 2D-Mel spectrogram"
+      ],
+      [
+        "IMG_20261201_155205.jpg",
+        "Continuation page (no header): FC parameter math"
+      ],
+      [
+        "IMG_20261201_155254.jpg",
+        "Page 1: 'ANN' header + CNN / sEMG architecture"
+      ]
+    ],
+    "Tools_Quiz_2": [
+      [
+        "IMG_20261201_155459.jpg",
+        "Page 1: Printed CS-808 header + Q-1/Q-2 pandas"
+      ],
+      [
+        "IMG_20261201_155503.jpg",
+        "Page 2 (no header): Merge / lookup / group summary"
+      ],
+      [
+        "IMG_20261201_155532.jpg",
+        "Page 2 (no header): pd.to_numeric(..., errors='coerce')"
+      ]
+    ]
+  },
+  "headers": {
+    "ANN_Quiz_2": [
+      [
+        "IMG_20261201_154635.jpg",
+        "Handwritten: date + 'quiz 2' + name/ID"
+      ],
+      [
+        "IMG_20261201_154736.jpg",
+        "Handwritten: 'Qiz 2. ANN' + name"
+      ],
+      [
+        "IMG_20261201_154810.jpg",
+        "Handwritten: 'Qwz-02 ANN Pg=1' + ID"
+      ],
+      [
+        "IMG_20261201_154707.jpg",
+        "NO name, NO quiz title (continuation)"
+      ],
+      [
+        "IMG_20261201_154832.jpg",
+        "NO name, NO quiz title (starts at Q3)"
+      ]
+    ],
+    "ANN_Quiz_3": [
+      [
+        "IMG_20261201_155218.jpg",
+        "Handwritten: 'QUIZ #3' + name + ID"
+      ],
+      [
+        "IMG_20261201_155237.jpg",
+        "Handwritten: '30 Nov 26  Quiz 3'"
+      ],
+      [
+        "IMG_20261201_155325.jpg",
+        "Handwritten: 'SE-801  Quiz 3'"
+      ],
+      [
+        "IMG_20261201_155208.jpg",
+        "NO name, NO quiz title (starts at Q2)"
+      ],
+      [
+        "IMG_20261201_155205.jpg",
+        "NO name, NO quiz title (continuation)"
+      ]
+    ],
+    "Tools_Quiz_2": [
+      [
+        "IMG_20261201_155459.jpg",
+        "Printed: 'Quiz 2' + CS-808 + name"
+      ],
+      [
+        "IMG_20261201_155511.jpg",
+        "Printed: 'Quiz 2' + CS-808 + name"
+      ],
+      [
+        "IMG_20261201_155547.jpg",
+        "Printed: 'Quiz 2' + CS-808 + name"
+      ],
+      [
+        "IMG_20261201_155503.jpg",
+        "Page 2: NO name, NO quiz title"
+      ],
+      [
+        "IMG_20261201_155524.jpg",
+        "Page 2: NO name, NO quiz title"
+      ]
+    ]
+  }
+}

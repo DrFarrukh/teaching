@@ -1,0 +1,1559 @@
+{
+  "n_pages": 117,
+  "true_counts": {
+    "Tools_Quiz_2": 48,
+    "ANN_Quiz_2": 40,
+    "ANN_Quiz_3": 29
+  },
+  "p1_stats": [
+    {
+      "model": "lfm3-vl (1.7B)",
+      "pages": 117,
+      "avg_chars": 1173.9,
+      "median_chars": 1089,
+      "empty_text_list": 3,
+      "malformed_json": 2
+    },
+    {
+      "model": "qwen3.5:4b (4.7B)",
+      "pages": 117,
+      "avg_chars": 1625.9,
+      "median_chars": 1617,
+      "empty_text_list": 4,
+      "malformed_json": 2
+    },
+    {
+      "model": "lfm3-omni (2.2B)",
+      "pages": 117,
+      "avg_chars": 1505.0,
+      "median_chars": 1402,
+      "empty_text_list": 15,
+      "malformed_json": 6
+    }
+  ],
+  "targeted": {
+    "lfm3_vl_v1_tools_acc": 0.0,
+    "lfm3_vl_v2_tools_acc": 0.0,
+    "lfm3_omni_tools_acc": 0.0,
+    "v2_unclear_used": 1,
+    "example_mistake": {
+      "file": "IMG_20261201_155503.jpg",
+      "pred": "ANN Quiz 2",
+      "conf": 0.95,
+      "evidence": "Handwritten SQL quiz questions and answers about data merging."
+    }
+  },
+  "llm_phase2": [
+    {
+      "model": "lfm3-vl",
+      "off_groups": 5,
+      "off_assigned": 0,
+      "group_names": [
+        "Machine Learning Math Review",
+        "Deep Learning Model Design & Analysis",
+        "Data Preprocessing & Signal Processing",
+        "Exam Notes & Quizzes",
+        "SQL & Data Analysis"
+      ],
+      "on_state": "empty output"
+    },
+    {
+      "model": "qwen3.5:4b",
+      "off_groups": 2,
+      "off_assigned": 116,
+      "group_names": [
+        "Deep Learning & Neural Networks (CNN/ResNet)",
+        "Data Science & Pandas Operations"
+      ],
+      "on_state": "empty output"
+    },
+    {
+      "model": "lfm3-omni",
+      "off_groups": 5,
+      "off_assigned": 0,
+      "group_names": [
+        "Physics Notes",
+        "CNN & Deep Learning Notes",
+        "Machine Learning & ML Notes",
+        "Data Validation & SQL Notes",
+        "Exam & Quiz Answers"
+      ],
+      "on_state": "HTTP error"
+    }
+  ],
+  "model_comparison_examples": {
+    "IMG_20261201_154635.jpg": {
+      "true_quiz": "ANN_Quiz_2",
+      "models": {
+        "lfm3-vl (1.7B)": {
+          "chars": 1313,
+          "summary": "Handwritten notes on lined paper, dated 30/11/26, discussing technical questions about gradient descent, batch mean, variance, and BN (",
+          "text_preview": "30/11/26 sheet 1/quiz 2 - @quiz #2. | [STUDENT_NAME] / [STUDENT_ID] MJEE | QUESTION #1: (a) Adam+L2: Adding \u0394/(1+\u03bb)^2 to loss injects \u03bb0 into gradient g_t, whic"
+        },
+        "qwen3.5:4b (4.7B)": {
+          "chars": 398,
+          "summary": "{  \"summary\": \"Handwritten notes on a lined paper page dated 30/11/26, containing mathematical derivations and explanations related to ",
+          "text_preview": "(EMPTY - broken JSON!)"
+        },
+        "lfm3-omni (2.2B)": {
+          "chars": 1478,
+          "summary": "A handwritten physics notes page (date 30/11/26, sheet 1/cw2 2, student @cw2 #2, exam Ahmed /[STUDENT_ID] MS EE) containing Question #1",
+          "text_preview": "30/11/26 | sheet/1/cw2 2 - | @cw2 #2."
+        }
+      }
+    },
+    "IMG_20261201_155218.jpg": {
+      "true_quiz": "ANN_Quiz_3",
+      "models": {
+        "lfm3-vl (1.7B)": {
+          "chars": 1404,
+          "summary": "Handwritten note on lined paper describing technical details about 2D-Mel spectrogram images, including reasons for stacking multiple c",
+          "text_preview": "QV12#3 | [STUDENT_NAME] | [STUDENT_ID]"
+        },
+        "qwen3.5:4b (4.7B)": {
+          "chars": 1823,
+          "summary": "Handwritten notes on a lined paper page titled 'QUIZ #3' by [STUDENT_NAME] (ID: [STUDENT_ID], MS EE-III, date: 30/XI/26). The content c",
+          "text_preview": "QUIZ #3 [STUDENT_NAME] [STUDENT_ID] MS EE-III 30/XI/26. Q1(a) Two reasons for 2D-Mel spectrogram images: The expose with 2D time frequency and inter-channel pat"
+        },
+        "lfm3-omni (2.2B)": {
+          "chars": 2762,
+          "summary": "A handwritten note (on lined notebook paper, blue background) titled 'QV12#3' containing project/question code 'D', a student name '[ST",
+          "text_preview": "QV12#3 | D | [STUDENT_NAME]"
+        }
+      }
+    },
+    "IMG_20261201_155532.jpg": {
+      "true_quiz": "Tools_Quiz_2",
+      "models": {
+        "lfm3-vl (1.7B)": {
+          "chars": 2316,
+          "summary": "Handwritten notes on a white sheet of paper, filled with blue ink, covering data analysis topics including merge operations, group stat",
+          "text_preview": "keep the original raw token in a separate column and create a parsed numeric column. \u2022 Pd. to_numeric (100, error='cores') alone is insufficient between it conv"
+        },
+        "qwen3.5:4b (4.7B)": {
+          "chars": 2556,
+          "summary": "Handwritten exam paper (page 2 of a multi-page document) on R data manipulation, featuring questions about merge operations, groupby/tr",
+          "text_preview": "b) keep the original raw token in a separate column and create a parsed numeric column. \u2022 pd.to_numeric(row, error='coerce') alone is insufficient between it co"
+        },
+        "lfm3-omni (2.2B)": {
+          "chars": 2555,
+          "summary": "A handwritten exam/assignment page (numbered 2) containing multiple- choice questions (Q-3, Q-4, Q-5) with sub-questions (a)-(d), (a)-(",
+          "text_preview": "b) keep the original raw token in a separate column and create a parsed numeric column. \u2022 Pd, to_numeric (100, error='error') alone is insufficient between it c"
+        }
+      }
+    }
+  },
+  "regex_id_hits": 5,
+  "timestamp_gaps": [
+    {
+      "page_idx": 1,
+      "file": "IMG_20261201_154707.jpg",
+      "true_quiz": "ANN_Quiz_2",
+      "gap_prev_sec": 32
+    },
+    {
+      "page_idx": 40,
+      "file": "IMG_20261201_155159.jpg",
+      "true_quiz": "ANN_Quiz_3",
+      "gap_prev_sec": 21
+    },
+    {
+      "page_idx": 69,
+      "file": "IMG_20261201_155459.jpg",
+      "true_quiz": "Tools_Quiz_2",
+      "gap_prev_sec": 36
+    }
+  ],
+  "orig_runs": 3,
+  "shuffled_runs": 79,
+  "vocab_steps": {
+    "raw": 2373,
+    "no_english_stop": 2203,
+    "no_exam_stop": 2193,
+    "lemmatized": 2004,
+    "stemmed": 1917
+  },
+  "top_bigrams": [
+    [
+      "blue ink",
+      57
+    ],
+    [
+      "pakistan navy",
+      47
+    ],
+    [
+      "navy engineering",
+      47
+    ],
+    [
+      "engineering college",
+      47
+    ],
+    [
+      "row count",
+      39
+    ],
+    [
+      "november 2026",
+      37
+    ],
+    [
+      "source row",
+      32
+    ],
+    [
+      "valid value",
+      32
+    ],
+    [
+      "college nust",
+      29
+    ],
+    [
+      "primary table",
+      29
+    ]
+  ],
+  "sparse_stats": {
+    "n_docs": 117,
+    "n_feats": 2492,
+    "nnz": 16046,
+    "sparsity_pct": 94.5,
+    "csr_kb": 188.5,
+    "dense_kb": 2277.8,
+    "scale_100k_csr_mb": 91.6,
+    "scale_100k_dense_gb": 37.3,
+    "sample_page_top_tfidf": [
+      [
+        "lookup",
+        0.12
+      ],
+      [
+        "unmatched",
+        0.12
+      ],
+      [
+        "group",
+        0.119
+      ],
+      [
+        "records",
+        0.116
+      ],
+      [
+        "cell",
+        0.107
+      ],
+      [
+        "rows",
+        0.106
+      ]
+    ],
+    "sample_page_top_bow": [
+      [
+        "row",
+        7
+      ],
+      [
+        "group",
+        6
+      ],
+      [
+        "rows",
+        6
+      ],
+      [
+        "count",
+        5
+      ],
+      [
+        "records",
+        5
+      ],
+      [
+        "missing",
+        5
+      ]
+    ]
+  },
+  "ml_phase2": {
+    "lfm3-vl (1.7B)": {
+      "tools_acc": 97.9,
+      "course_acc": 99.1,
+      "three_way_acc": 50.4,
+      "ari": 0.749,
+      "top_terms": {
+        "ANN_Quiz_2": [
+          "48",
+          "pooling",
+          "channel",
+          "fc1",
+          "time",
+          "parameters",
+          "64",
+          "channels",
+          "24",
+          "feature"
+        ],
+        "ANN_Quiz_3": [
+          "gradient",
+          "subject",
+          "16",
+          "training",
+          "weight",
+          "batch",
+          "lined",
+          "split",
+          "test",
+          "notes lined"
+        ],
+        "Tools_Quiz_2": [
+          "missing",
+          "row",
+          "group",
+          "value",
+          "records",
+          "marks",
+          "transport",
+          "table",
+          "rows",
+          "lookup"
+        ]
+      }
+    },
+    "qwen3.5:4b (4.7B)": {
+      "tools_acc": 100.0,
+      "course_acc": 100.0,
+      "three_way_acc": 94.9,
+      "ari": 0.876,
+      "top_terms": {
+        "ANN_Quiz_2": [
+          "gradient",
+          "16",
+          "subject",
+          "batch",
+          "test",
+          "weight",
+          "bias",
+          "training",
+          "adam",
+          "64"
+        ],
+        "ANN_Quiz_3": [
+          "48",
+          "pooling",
+          "day",
+          "parameters",
+          "cnn",
+          "channel",
+          "time",
+          "accuracy",
+          "features",
+          "feature"
+        ],
+        "Tools_Quiz_2": [
+          "missing",
+          "rows",
+          "row",
+          "marks",
+          "value",
+          "group",
+          "records",
+          "values",
+          "lookup",
+          "table"
+        ]
+      }
+    },
+    "lfm3-omni (2.2B)": {
+      "tools_acc": 83.3,
+      "course_acc": 93.2,
+      "three_way_acc": 65.8,
+      "ari": 0.405,
+      "top_terms": {
+        "ANN_Quiz_2": [
+          "batch",
+          "gradient",
+          "bias",
+          "64",
+          "48",
+          "student",
+          "bn",
+          "decay",
+          "adam",
+          "id"
+        ],
+        "ANN_Quiz_3": [
+          "subject",
+          "split",
+          "day",
+          "note",
+          "29",
+          "vs",
+          "16",
+          "training",
+          "handwritten note",
+          "parameters"
+        ],
+        "Tools_Quiz_2": [
+          "missing",
+          "row",
+          "value",
+          "rows",
+          "marks",
+          "group",
+          "transport",
+          "records",
+          "values",
+          "lookup"
+        ]
+      }
+    }
+  },
+  "ml_phase2_bow_lfm": {
+    "tools_acc": 81.2,
+    "course_acc": 92.3,
+    "three_way_acc": 73.5,
+    "ari": 0.418
+  },
+  "svd_var_pct": 16.6,
+  "silhouette_cosine": 0.145,
+  "lfm_errors": [
+    {
+      "file": "IMG_20261201_154635.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1313,
+      "snippet": "Handwritten notes on lined paper, dated 30/11/26, discussing technical questions about gradient"
+    },
+    {
+      "file": "IMG_20261201_154707.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1389,
+      "snippet": "Handwritten notes on a lined notebook page, written in blue ink, covering machine learning conc"
+    },
+    {
+      "file": "IMG_20261201_154716.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 959,
+      "snippet": "Handwritten notes on a lined notebook page, written in blue ink, covering technical content rel"
+    },
+    {
+      "file": "IMG_20261201_154724.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1131,
+      "snippet": "Handwritten notes on lined paper describing statistical formulas and splitting rules, likely re"
+    },
+    {
+      "file": "IMG_20261201_154728.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 662,
+      "snippet": "Handwritten notes on a lined notebook page, written in blue ink, describing technical details a"
+    },
+    {
+      "file": "IMG_20261201_154736.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 941,
+      "snippet": "Handwritten notes on a torn piece of lined paper, covering machine learning optimization topics"
+    },
+    {
+      "file": "IMG_20261201_154747.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 940,
+      "snippet": "Handwritten notes on ResNet and Gradient Propagation, covering optimization degradation, overfi"
+    },
+    {
+      "file": "IMG_20261201_154751.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 400,
+      "snippet": "{\"summary\": \"Handwritten notes on a torn piece of lined paper describing neural network archite"
+    },
+    {
+      "file": "IMG_20261201_154810.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1084,
+      "snippet": "Handwritten notes on lined paper describing Adam and AdamW weight decay implementations, includ"
+    },
+    {
+      "file": "IMG_20261201_154818.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1028,
+      "snippet": "Handwritten notes on a lined notebook page, dated, containing mathematical calculations and equ"
+    },
+    {
+      "file": "IMG_20261201_154822.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1149,
+      "snippet": "Handwritten notes on a spiral-bound notebook page, dated 30 Nov 26, discussing machine learning"
+    },
+    {
+      "file": "IMG_20261201_154828.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 982,
+      "snippet": "Handwritten notes on a spiral-bound lined page, written in blue ink, detailing deep learning mo"
+    },
+    {
+      "file": "IMG_20261201_154832.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 886,
+      "snippet": "Handwritten notes on a spiral-bound lined notebook page, written in blue ink, covering technica"
+    },
+    {
+      "file": "IMG_20261201_154837.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1586,
+      "snippet": "Handwritten notes on a torn, lined notepad page with a 'Date' header and day-of-week boxes (M T"
+    },
+    {
+      "file": "IMG_20261201_154845.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 833,
+      "snippet": "Handwritten notes on lined paper describing Artificial Neural Network calculations, specificall"
+    },
+    {
+      "file": "IMG_20261201_154851.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 842,
+      "snippet": "Handwritten notes on lined paper, written in blue ink, covering mathematical derivations and ma"
+    },
+    {
+      "file": "IMG_20261201_154856.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 976,
+      "snippet": "Handwritten notes in blue ink on lined paper, discussing technical topics including gradient va"
+    },
+    {
+      "file": "IMG_20261201_154905.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 953,
+      "snippet": "Handwritten notes on a lined paper, likely from a machine learning or deep learning course, cov"
+    },
+    {
+      "file": "IMG_20261201_154915.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1162,
+      "snippet": "Handwritten notes on lined paper describing neural network training, including math equations, "
+    },
+    {
+      "file": "IMG_20261201_154929.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1199,
+      "snippet": "Handwritten notes on a lined paper with blue background, containing a quiz titled 'Quiz #02' wi"
+    },
+    {
+      "file": "IMG_20261201_154937.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1288,
+      "snippet": "Handwritten notes on a lined paper, featuring mathematical equations and technical explanations"
+    },
+    {
+      "file": "IMG_20261201_154941.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 623,
+      "snippet": "Handwritten blue-ink notes on lined paper describing machine learning concepts like R values, w"
+    },
+    {
+      "file": "IMG_20261201_154952.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 804,
+      "snippet": "Handwritten notes on lined paper, titled 'ANN QH2', covering physics concepts like LT CPD, [STU"
+    },
+    {
+      "file": "IMG_20261201_154957.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 750,
+      "snippet": "Handwritten notes on lined paper containing mathematical equations and technical explanations r"
+    },
+    {
+      "file": "IMG_20261201_155000.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 807,
+      "snippet": "Handwritten notes on lined paper describing mathematical and computational concepts, including "
+    },
+    {
+      "file": "IMG_20261201_155004.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 947,
+      "snippet": "Handwritten notes on lined paper describing a technical process involving CNN filters, mathemat"
+    },
+    {
+      "file": "IMG_20261201_155016.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 912,
+      "snippet": "Handwritten notes on lined paper describing machine learning optimization concepts, including A"
+    },
+    {
+      "file": "IMG_20261201_155021.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 918,
+      "snippet": "Handwritten notes on a lined notebook page, written in blue ink, covering machine learning conc"
+    },
+    {
+      "file": "IMG_20261201_155024.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 905,
+      "snippet": "Handwritten notes on lined paper describing machine learning concepts like ResNet, classificati"
+    },
+    {
+      "file": "IMG_20261201_155028.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 251,
+      "snippet": "A handwritten note on lined paper describing data splitting and preprocessing rules, with a dec"
+    },
+    {
+      "file": "IMG_20261201_155037.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1200,
+      "snippet": "Handwritten blue-ink notes on lined notebook paper, dated 04/02, describing machine learning co"
+    },
+    {
+      "file": "IMG_20261201_155045.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1080,
+      "snippet": "Handwritten notes on lined paper describing neural network concepts like degeneration, overfitt"
+    },
+    {
+      "file": "IMG_20261201_155051.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1372,
+      "snippet": "Handwritten notes on a spiral-bound lined paper, written in blue and brown ink, describing tech"
+    },
+    {
+      "file": "IMG_20261201_155056.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 432,
+      "snippet": "A single handwritten note on a blue-backed, horizontally-lined, perforated notepad page, writte"
+    },
+    {
+      "file": "IMG_20261201_155108.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 874,
+      "snippet": "Handwritten blue-ink notes on a torn white lined notepad, dated November 8, 2023, with printed "
+    },
+    {
+      "file": "IMG_20261201_155114.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 739,
+      "snippet": "Handwritten notes from a November 2023 notebook page, containing mathematical derivations and m"
+    },
+    {
+      "file": "IMG_20261201_155117.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 828,
+      "snippet": "Handwritten blue-ink notes on a lined notebook page, dated November 15, 2023 (Wednesday), conta"
+    },
+    {
+      "file": "IMG_20261201_155138.jpg",
+      "true": "ANN_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 1110,
+      "snippet": "Handwritten notes on lined paper, describing observations and suggestions about sensor data var"
+    },
+    {
+      "file": "IMG_20261201_155159.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1335,
+      "snippet": "Handwritten notes on lined paper describing a technical question about raw 1-D signals, CNN fea"
+    },
+    {
+      "file": "IMG_20261201_155205.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1272,
+      "snippet": "Handwritten notes on lined paper describing technical calculations for FC (feature count) param"
+    },
+    {
+      "file": "IMG_20261201_155208.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1423,
+      "snippet": "Handwritten notes on lined paper describing technical details about CNN (Convolutional Neural N"
+    },
+    {
+      "file": "IMG_20261201_155218.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1404,
+      "snippet": "Handwritten note on lined paper describing technical details about 2D-Mel spectrogram images, i"
+    },
+    {
+      "file": "IMG_20261201_155226.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1630,
+      "snippet": "Handwritten blue-ink notes on lined paper, discussing deep learning architectures (E2CNN vs Res"
+    },
+    {
+      "file": "IMG_20261201_155237.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1423,
+      "snippet": "Handwritten note on lined paper describing technical details about a CNN (Convolutional Neural "
+    },
+    {
+      "file": "IMG_20261201_155244.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1099,
+      "snippet": "Handwritten blue-ink notes on lined paper, numbered 42, discussing neural network architecture "
+    },
+    {
+      "file": "IMG_20261201_155254.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 772,
+      "snippet": "Handwritten notes on lined paper describing technical details about image processing, CNN autoe"
+    },
+    {
+      "file": "IMG_20261201_155259.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 823,
+      "snippet": "Handwritten notes on lined paper describing neural network computations, including pooling oper"
+    },
+    {
+      "file": "IMG_20261201_155302.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 709,
+      "snippet": "Handwritten notes on lined paper describing data processing steps, including channel difference"
+    },
+    {
+      "file": "IMG_20261201_155311.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1089,
+      "snippet": "Handwritten notes on lined paper, titled 'PDEE QUIZ #03', containing answers and calculations f"
+    },
+    {
+      "file": "IMG_20261201_155325.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1508,
+      "snippet": "Handwritten notes on lined paper describing technical details about CNN (Convolutional Neural N"
+    },
+    {
+      "file": "IMG_20261201_155334.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 965,
+      "snippet": "Handwritten notes on lined paper describing an Artificial Neural Networks quiz, focusing on com"
+    },
+    {
+      "file": "IMG_20261201_155339.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1189,
+      "snippet": "Handwritten notes on lined paper, written in blue ink, discussing machine learning model optimi"
+    },
+    {
+      "file": "IMG_20261201_155355.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1157,
+      "snippet": "Handwritten notes on lined paper describing a quiz about met-spectrogram images, CNN feature le"
+    },
+    {
+      "file": "IMG_20261201_155402.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1054,
+      "snippet": "Handwritten notes on a spiral-bound lined page, written in pencil or light blue ink, covering t"
+    },
+    {
+      "file": "IMG_20261201_155406.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1029,
+      "snippet": "Handwritten notes on a spiral-bound lined sheet, part of a larger set labeled 'qu2-3 pg-3 ANN',"
+    },
+    {
+      "file": "IMG_20261201_155414.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1353,
+      "snippet": "Handwritten notes on a lined paper, titled 'Quiz 3 ANN MSEE' by [STUDENT_NAME], discussing neur"
+    },
+    {
+      "file": "IMG_20261201_155418.jpg",
+      "true": "ANN_Quiz_3",
+      "pred": "ANN_Quiz_2",
+      "chars": 1298,
+      "snippet": "Handwritten notes on lined paper describing technical details about E2CNN, mean prediction time"
+    },
+    {
+      "file": "IMG_20261201_155719.jpg",
+      "true": "Tools_Quiz_2",
+      "pred": "ANN_Quiz_3",
+      "chars": 0,
+      "snippet": ""
+    }
+  ],
+  "group_word_weights": {
+    "ANN_Quiz_2": [
+      [
+        "gradient",
+        0.0663
+      ],
+      [
+        "16",
+        0.0607
+      ],
+      [
+        "weight",
+        0.0491
+      ],
+      [
+        "batch",
+        0.0489
+      ],
+      [
+        "subject",
+        0.0431
+      ],
+      [
+        "test",
+        0.0394
+      ],
+      [
+        "training",
+        0.0377
+      ],
+      [
+        "bias",
+        0.0374
+      ],
+      [
+        "64",
+        0.0371
+      ],
+      [
+        "split",
+        0.0368
+      ],
+      [
+        "decay",
+        0.0366
+      ],
+      [
+        "adam",
+        0.0357
+      ],
+      [
+        "optimization",
+        0.0336
+      ],
+      [
+        "plain",
+        0.0318
+      ],
+      [
+        "error",
+        0.0317
+      ],
+      [
+        "learning",
+        0.0316
+      ],
+      [
+        "wx",
+        0.0309
+      ],
+      [
+        "gradients",
+        0.0308
+      ],
+      [
+        "output",
+        0.0307
+      ],
+      [
+        "mathematical",
+        0.0289
+      ],
+      [
+        "degradation",
+        0.0288
+      ],
+      [
+        "29",
+        0.0283
+      ],
+      [
+        "bn",
+        0.0279
+      ],
+      [
+        "training error",
+        0.0275
+      ],
+      [
+        "dated",
+        0.0271
+      ],
+      [
+        "formulas",
+        0.0268
+      ],
+      [
+        "model",
+        0.0268
+      ],
+      [
+        "l2",
+        0.0267
+      ],
+      [
+        "normalization",
+        0.0265
+      ],
+      [
+        "describing",
+        0.0264
+      ],
+      [
+        "window",
+        0.0264
+      ],
+      [
+        "13",
+        0.0262
+      ],
+      [
+        "fit",
+        0.0258
+      ],
+      [
+        "25",
+        0.0257
+      ],
+      [
+        "network",
+        0.0253
+      ]
+    ],
+    "ANN_Quiz_3": [
+      [
+        "48",
+        0.06
+      ],
+      [
+        "day",
+        0.0544
+      ],
+      [
+        "parameters",
+        0.0524
+      ],
+      [
+        "time",
+        0.0523
+      ],
+      [
+        "channel",
+        0.0509
+      ],
+      [
+        "features",
+        0.0474
+      ],
+      [
+        "pooling",
+        0.0439
+      ],
+      [
+        "vs",
+        0.0426
+      ],
+      [
+        "fc1",
+        0.0413
+      ],
+      [
+        "24",
+        0.0396
+      ],
+      [
+        "cnn",
+        0.0394
+      ],
+      [
+        "validation",
+        0.038
+      ],
+      [
+        "days",
+        0.0359
+      ],
+      [
+        "64",
+        0.0358
+      ],
+      [
+        "channels",
+        0.0351
+      ],
+      [
+        "feature",
+        0.0351
+      ],
+      [
+        "subject",
+        0.0344
+      ],
+      [
+        "e2cnn",
+        0.0339
+      ],
+      [
+        "150",
+        0.0337
+      ],
+      [
+        "2352",
+        0.0333
+      ],
+      [
+        "accuracy",
+        0.0333
+      ],
+      [
+        "frequency",
+        0.032
+      ],
+      [
+        "electrode",
+        0.0314
+      ],
+      [
+        "describing",
+        0.0306
+      ],
+      [
+        "flatten",
+        0.0305
+      ],
+      [
+        "concatenation",
+        0.0301
+      ],
+      [
+        "24 48",
+        0.0296
+      ],
+      [
+        "parameter",
+        0.0293
+      ],
+      [
+        "spatial",
+        0.0288
+      ],
+      [
+        "training",
+        0.0287
+      ],
+      [
+        "48 48",
+        0.0283
+      ],
+      [
+        "image",
+        0.0271
+      ],
+      [
+        "592",
+        0.0269
+      ],
+      [
+        "56",
+        0.0267
+      ],
+      [
+        "addition",
+        0.0262
+      ]
+    ],
+    "Tools_Quiz_2": [
+      [
+        "missing",
+        0.0953
+      ],
+      [
+        "row",
+        0.0776
+      ],
+      [
+        "group",
+        0.0755
+      ],
+      [
+        "value",
+        0.0733
+      ],
+      [
+        "records",
+        0.0726
+      ],
+      [
+        "transport",
+        0.0673
+      ],
+      [
+        "table",
+        0.0662
+      ],
+      [
+        "rows",
+        0.0599
+      ],
+      [
+        "source",
+        0.0551
+      ],
+      [
+        "valid",
+        0.0548
+      ],
+      [
+        "lookup",
+        0.0548
+      ],
+      [
+        "primary",
+        0.0547
+      ],
+      [
+        "contains missing",
+        0.0521
+      ],
+      [
+        "group contains",
+        0.0521
+      ],
+      [
+        "values",
+        0.0514
+      ],
+      [
+        "data",
+        0.049
+      ],
+      [
+        "category",
+        0.0486
+      ],
+      [
+        "navy engineering",
+        0.0475
+      ],
+      [
+        "navy",
+        0.0475
+      ],
+      [
+        "engineering college",
+        0.0475
+      ],
+      [
+        "college",
+        0.0475
+      ],
+      [
+        "pakistan",
+        0.0475
+      ],
+      [
+        "pakistan navy",
+        0.0475
+      ],
+      [
+        "food",
+        0.0473
+      ],
+      [
+        "transport transport",
+        0.0469
+      ],
+      [
+        "engineering",
+        0.0468
+      ],
+      [
+        "contains",
+        0.0444
+      ],
+      [
+        "count",
+        0.0434
+      ],
+      [
+        "raw",
+        0.0426
+      ],
+      [
+        "record",
+        0.0423
+      ],
+      [
+        "mask",
+        0.0401
+      ],
+      [
+        "2026",
+        0.0401
+      ],
+      [
+        "november 2026",
+        0.0401
+      ],
+      [
+        "merge",
+        0.0396
+      ],
+      [
+        "bad",
+        0.0396
+      ]
+    ]
+  },
+  "supervised": {
+    "leaky_rand_svc_acc": 96.6,
+    "clean_group_svc_acc": 96.2,
+    "clean_group_lr_acc": 95.4,
+    "fold0_unseen_vocab_pct": 44.9,
+    "top_clf_features": {
+      "ANN_Quiz_2": [
+        [
+          "gradient",
+          0.674
+        ],
+        [
+          "16",
+          0.665
+        ],
+        [
+          "weight",
+          0.576
+        ],
+        [
+          "dated",
+          0.566
+        ],
+        [
+          "batch",
+          0.479
+        ],
+        [
+          "test",
+          0.422
+        ],
+        [
+          "fit",
+          0.41
+        ],
+        [
+          "set",
+          0.403
+        ]
+      ],
+      "ANN_Quiz_3": [
+        [
+          "day",
+          0.536
+        ],
+        [
+          "48",
+          0.53
+        ],
+        [
+          "channel",
+          0.456
+        ],
+        [
+          "features",
+          0.443
+        ],
+        [
+          "fc1",
+          0.418
+        ],
+        [
+          "validation",
+          0.41
+        ],
+        [
+          "parameters",
+          0.409
+        ],
+        [
+          "24",
+          0.387
+        ]
+      ],
+      "Tools_Quiz_2": [
+        [
+          "missing",
+          0.504
+        ],
+        [
+          "records",
+          0.467
+        ],
+        [
+          "group",
+          0.454
+        ],
+        [
+          "marks",
+          0.391
+        ],
+        [
+          "row",
+          0.36
+        ],
+        [
+          "group contains",
+          0.357
+        ],
+        [
+          "contains missing",
+          0.357
+        ],
+        [
+          "primary",
+          0.335
+        ]
+      ]
+    }
+  },
+  "timing_ms": {
+    "vlm_gpu_s": 351.0,
+    "load_jsonl_ms": 1.01,
+    "regex_clean_ms": 9.37,
+    "tfidf_ms": 19.46,
+    "kmeans_ms": 55.28,
+    "cpu_total_ms": 85.12
+  },
+  "storage_bench": {
+    "n_rows": 50000,
+    "sizes_mb": {
+      "JSONL": 61.49,
+      "CSV": 56.34,
+      "Parquet": 20.0
+    },
+    "full_read_ms": {
+      "JSONL": 354.0,
+      "CSV": 18.7,
+      "Parquet": 89.4
+    },
+    "two_col_ms": {
+      "CSV": 46.5,
+      "Parquet": 2.3,
+      "DuckDB_Parquet": 6.1
+    }
+  },
+  "chunking": {
+    "n_chunks": 10,
+    "chunk_size": 5000,
+    "time_ms": 40.8
+  },
+  "mapreduce_wc": {
+    "pairs_no_combiner": 18989,
+    "pairs_with_combiner": 12716,
+    "shuffle_reduction_pct": 33.0,
+    "top10": [
+      [
+        "and",
+        618
+      ],
+      [
+        "the",
+        305
+      ],
+      [
+        "for",
+        219
+      ],
+      [
+        "to",
+        204
+      ],
+      [
+        "on",
+        189
+      ],
+      [
+        "is",
+        181
+      ],
+      [
+        "missing",
+        176
+      ],
+      [
+        "row",
+        168
+      ],
+      [
+        "one",
+        162
+      ],
+      [
+        "value",
+        155
+      ]
+    ]
+  },
+  "inverted_index": {
+    "unique_terms": 2165,
+    "postings": 11121,
+    "probes": [
+      {
+        "term": "adamw",
+        "df": 8,
+        "idf": 3.573,
+        "sample_pages": [
+          0,
+          5,
+          8,
+          19,
+          22
+        ]
+      },
+      {
+        "term": "resnet",
+        "df": 14,
+        "idf": 3.063,
+        "sample_pages": [
+          6,
+          11,
+          17,
+          18,
+          20
+        ]
+      },
+      {
+        "term": "spectrogram",
+        "df": 7,
+        "idf": 3.691,
+        "sample_pages": [
+          37,
+          40,
+          44,
+          54,
+          56
+        ]
+      },
+      {
+        "term": "emg",
+        "df": 2,
+        "idf": 4.672,
+        "sample_pages": [
+          43,
+          61
+        ]
+      },
+      {
+        "term": "coerce",
+        "df": 15,
+        "idf": 2.998,
+        "sample_pages": [
+          71,
+          73,
+          75,
+          83,
+          87
+        ]
+      },
+      {
+        "term": "merge",
+        "df": 21,
+        "idf": 2.68,
+        "sample_pages": [
+          70,
+          72,
+          74,
+          76,
+          78
+        ]
+      },
+      {
+        "term": "groupby",
+        "df": 5,
+        "idf": 3.979,
+        "sample_pages": [
+          76,
+          84,
+          98,
+          104,
+          108
+        ]
+      },
+      {
+        "term": "quiz",
+        "df": 32,
+        "idf": 2.274,
+        "sample_pages": [
+          0,
+          19,
+          34,
+          47,
+          54
+        ]
+      }
+    ]
+  },
+  "skew_and_engine": {
+    "total_tokens": 18989,
+    "unique_words": 2373,
+    "top1_word": "and",
+    "top1_count": 618,
+    "median_count": 2.0,
+    "skew_ratio": 309.0,
+    "top10_share_pct": 12.5,
+    "bench_50k_ms": {
+      "python_mr": 32.7,
+      "pandas": 2.1,
+      "duckdb_parquet": 2.6
+    }
+  }
+}

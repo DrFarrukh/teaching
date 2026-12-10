@@ -1,0 +1,395 @@
+{
+  "_method": "tfidf-kmeans-hierarchical",
+  "_model": "lfm3-omni",
+  "assignment": {
+    "IMG_20261201_154635.jpg": "ANN Quiz 3",
+    "IMG_20261201_154707.jpg": "ANN Quiz 3",
+    "IMG_20261201_154716.jpg": "ANN Quiz 3",
+    "IMG_20261201_154724.jpg": "ANN Quiz 2",
+    "IMG_20261201_154728.jpg": "ANN Quiz 3",
+    "IMG_20261201_154736.jpg": "ANN Quiz 3",
+    "IMG_20261201_154747.jpg": "ANN Quiz 3",
+    "IMG_20261201_154751.jpg": "ANN Quiz 2",
+    "IMG_20261201_154810.jpg": "ANN Quiz 3",
+    "IMG_20261201_154818.jpg": "ANN Quiz 3",
+    "IMG_20261201_154822.jpg": "ANN Quiz 3",
+    "IMG_20261201_154828.jpg": "ANN Quiz 3",
+    "IMG_20261201_154832.jpg": "ANN Quiz 3",
+    "IMG_20261201_154837.jpg": "ANN Quiz 2",
+    "IMG_20261201_154845.jpg": "ANN Quiz 3",
+    "IMG_20261201_154851.jpg": "ANN Quiz 3",
+    "IMG_20261201_154856.jpg": "ANN Quiz 2",
+    "IMG_20261201_154905.jpg": "ANN Quiz 3",
+    "IMG_20261201_154915.jpg": "ANN Quiz 2",
+    "IMG_20261201_154929.jpg": "ANN Quiz 3",
+    "IMG_20261201_154937.jpg": "ANN Quiz 3",
+    "IMG_20261201_154941.jpg": "ANN Quiz 2",
+    "IMG_20261201_154952.jpg": "ANN Quiz 3",
+    "IMG_20261201_154957.jpg": "ANN Quiz 3",
+    "IMG_20261201_155000.jpg": "ANN Quiz 3",
+    "IMG_20261201_155004.jpg": "ANN Quiz 2",
+    "IMG_20261201_155016.jpg": "ANN Quiz 3",
+    "IMG_20261201_155021.jpg": "ANN Quiz 3",
+    "IMG_20261201_155024.jpg": "ANN Quiz 2",
+    "IMG_20261201_155028.jpg": "ANN Quiz 2",
+    "IMG_20261201_155037.jpg": "ANN Quiz 3",
+    "IMG_20261201_155045.jpg": "ANN Quiz 3",
+    "IMG_20261201_155051.jpg": "ANN Quiz 2",
+    "IMG_20261201_155056.jpg": "ANN Quiz 3",
+    "IMG_20261201_155108.jpg": "ANN Quiz 3",
+    "IMG_20261201_155114.jpg": "ANN Quiz 3",
+    "IMG_20261201_155117.jpg": "ANN Quiz 2",
+    "IMG_20261201_155128.jpg": "ANN Quiz 3",
+    "IMG_20261201_155135.jpg": "ANN Quiz 2",
+    "IMG_20261201_155138.jpg": "ANN Quiz 2",
+    "IMG_20261201_155159.jpg": "ANN Quiz 3",
+    "IMG_20261201_155205.jpg": "ANN Quiz 3",
+    "IMG_20261201_155208.jpg": "ANN Quiz 3",
+    "IMG_20261201_155212.jpg": "ANN Quiz 3",
+    "IMG_20261201_155218.jpg": "ANN Quiz 3",
+    "IMG_20261201_155226.jpg": "ANN Quiz 2",
+    "IMG_20261201_155230.jpg": "ANN Quiz 2",
+    "IMG_20261201_155237.jpg": "ANN Quiz 3",
+    "IMG_20261201_155244.jpg": "ANN Quiz 3",
+    "IMG_20261201_155247.jpg": "ANN Quiz 2",
+    "IMG_20261201_155254.jpg": "ANN Quiz 3",
+    "IMG_20261201_155259.jpg": "ANN Quiz 3",
+    "IMG_20261201_155302.jpg": "ANN Quiz 2",
+    "IMG_20261201_155305.jpg": "ANN Quiz 2",
+    "IMG_20261201_155311.jpg": "ANN Quiz 3",
+    "IMG_20261201_155315.jpg": "ANN Quiz 2",
+    "IMG_20261201_155325.jpg": "ANN Quiz 3",
+    "IMG_20261201_155328.jpg": "ANN Quiz 2",
+    "IMG_20261201_155334.jpg": "ANN Quiz 3",
+    "IMG_20261201_155339.jpg": "ANN Quiz 3",
+    "IMG_20261201_155342.jpg": "ANN Quiz 3",
+    "IMG_20261201_155345.jpg": "ANN Quiz 2",
+    "IMG_20261201_155355.jpg": "ANN Quiz 3",
+    "IMG_20261201_155402.jpg": "ANN Quiz 3",
+    "IMG_20261201_155406.jpg": "ANN Quiz 2",
+    "IMG_20261201_155410.jpg": "ANN Quiz 2",
+    "IMG_20261201_155414.jpg": "ANN Quiz 3",
+    "IMG_20261201_155418.jpg": "ANN Quiz 2",
+    "IMG_20261201_155423.jpg": "ANN Quiz 2",
+    "IMG_20261201_155459.jpg": "Tools Quiz 2",
+    "IMG_20261201_155503.jpg": "Tools Quiz 2",
+    "IMG_20261201_155511.jpg": "Tools Quiz 2",
+    "IMG_20261201_155516.jpg": "ANN Quiz 3",
+    "IMG_20261201_155521.jpg": "Tools Quiz 2",
+    "IMG_20261201_155524.jpg": "Tools Quiz 2",
+    "IMG_20261201_155529.jpg": "Tools Quiz 2",
+    "IMG_20261201_155532.jpg": "Tools Quiz 2",
+    "IMG_20261201_155539.jpg": "Tools Quiz 2",
+    "IMG_20261201_155542.jpg": "Tools Quiz 2",
+    "IMG_20261201_155547.jpg": "Tools Quiz 2",
+    "IMG_20261201_155550.jpg": "Tools Quiz 2",
+    "IMG_20261201_155555.jpg": "Tools Quiz 2",
+    "IMG_20261201_155558.jpg": "ANN Quiz 3",
+    "IMG_20261201_155604.jpg": "Tools Quiz 2",
+    "IMG_20261201_155607.jpg": "Tools Quiz 2",
+    "IMG_20261201_155612.jpg": "Tools Quiz 2",
+    "IMG_20261201_155615.jpg": "Tools Quiz 2",
+    "IMG_20261201_155623.jpg": "Tools Quiz 2",
+    "IMG_20261201_155625.jpg": "Tools Quiz 2",
+    "IMG_20261201_155632.jpg": "Tools Quiz 2",
+    "IMG_20261201_155635.jpg": "Tools Quiz 2",
+    "IMG_20261201_155640.jpg": "Tools Quiz 2",
+    "IMG_20261201_155643.jpg": "Tools Quiz 2",
+    "IMG_20261201_155648.jpg": "Tools Quiz 2",
+    "IMG_20261201_155651.jpg": "ANN Quiz 3",
+    "IMG_20261201_155659.jpg": "Tools Quiz 2",
+    "IMG_20261201_155702.jpg": "Tools Quiz 2",
+    "IMG_20261201_155710.jpg": "Tools Quiz 2",
+    "IMG_20261201_155713.jpg": "ANN Quiz 3",
+    "IMG_20261201_155719.jpg": "ANN Quiz 3",
+    "IMG_20261201_155721.jpg": "Tools Quiz 2",
+    "IMG_20261201_155726.jpg": "Tools Quiz 2",
+    "IMG_20261201_155730.jpg": "Tools Quiz 2",
+    "IMG_20261201_155738.jpg": "Tools Quiz 2",
+    "IMG_20261201_155741.jpg": "ANN Quiz 3",
+    "IMG_20261201_155746.jpg": "Tools Quiz 2",
+    "IMG_20261201_155749.jpg": "Tools Quiz 2",
+    "IMG_20261201_155756.jpg": "Tools Quiz 2",
+    "IMG_20261201_155759.jpg": "ANN Quiz 3",
+    "IMG_20261201_155806.jpg": "Tools Quiz 2",
+    "IMG_20261201_155809.jpg": "Tools Quiz 2",
+    "IMG_20261201_155816.jpg": "Tools Quiz 2",
+    "IMG_20261201_155819.jpg": "Tools Quiz 2",
+    "IMG_20261201_155824.jpg": "ANN Quiz 3",
+    "IMG_20261201_155827.jpg": "Tools Quiz 2",
+    "IMG_20261201_155832.jpg": "Tools Quiz 2",
+    "IMG_20261201_155835.jpg": "Tools Quiz 2"
+  },
+  "counts": {
+    "ANN Quiz 3": 52,
+    "ANN Quiz 2": 25,
+    "Tools Quiz 2": 40
+  },
+  "runs": [
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_154635.jpg",
+      "to": "IMG_20261201_154716.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_154724.jpg",
+      "to": "IMG_20261201_154724.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_154728.jpg",
+      "to": "IMG_20261201_154747.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_154751.jpg",
+      "to": "IMG_20261201_154751.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_154810.jpg",
+      "to": "IMG_20261201_154832.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_154837.jpg",
+      "to": "IMG_20261201_154837.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_154845.jpg",
+      "to": "IMG_20261201_154851.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_154856.jpg",
+      "to": "IMG_20261201_154856.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_154905.jpg",
+      "to": "IMG_20261201_154905.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_154915.jpg",
+      "to": "IMG_20261201_154915.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_154929.jpg",
+      "to": "IMG_20261201_154937.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_154941.jpg",
+      "to": "IMG_20261201_154941.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_154952.jpg",
+      "to": "IMG_20261201_155000.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155004.jpg",
+      "to": "IMG_20261201_155004.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155016.jpg",
+      "to": "IMG_20261201_155021.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155024.jpg",
+      "to": "IMG_20261201_155028.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155037.jpg",
+      "to": "IMG_20261201_155045.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155051.jpg",
+      "to": "IMG_20261201_155051.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155056.jpg",
+      "to": "IMG_20261201_155114.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155117.jpg",
+      "to": "IMG_20261201_155117.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155128.jpg",
+      "to": "IMG_20261201_155128.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155135.jpg",
+      "to": "IMG_20261201_155138.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155159.jpg",
+      "to": "IMG_20261201_155218.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155226.jpg",
+      "to": "IMG_20261201_155230.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155237.jpg",
+      "to": "IMG_20261201_155244.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155247.jpg",
+      "to": "IMG_20261201_155247.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155254.jpg",
+      "to": "IMG_20261201_155259.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155302.jpg",
+      "to": "IMG_20261201_155305.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155311.jpg",
+      "to": "IMG_20261201_155311.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155315.jpg",
+      "to": "IMG_20261201_155315.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155325.jpg",
+      "to": "IMG_20261201_155325.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155328.jpg",
+      "to": "IMG_20261201_155328.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155334.jpg",
+      "to": "IMG_20261201_155342.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155345.jpg",
+      "to": "IMG_20261201_155345.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155355.jpg",
+      "to": "IMG_20261201_155402.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155406.jpg",
+      "to": "IMG_20261201_155410.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155414.jpg",
+      "to": "IMG_20261201_155414.jpg"
+    },
+    {
+      "class": "ANN Quiz 2",
+      "from": "IMG_20261201_155418.jpg",
+      "to": "IMG_20261201_155423.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155459.jpg",
+      "to": "IMG_20261201_155511.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155516.jpg",
+      "to": "IMG_20261201_155516.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155521.jpg",
+      "to": "IMG_20261201_155555.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155558.jpg",
+      "to": "IMG_20261201_155558.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155604.jpg",
+      "to": "IMG_20261201_155648.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155651.jpg",
+      "to": "IMG_20261201_155651.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155659.jpg",
+      "to": "IMG_20261201_155710.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155713.jpg",
+      "to": "IMG_20261201_155719.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155721.jpg",
+      "to": "IMG_20261201_155738.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155741.jpg",
+      "to": "IMG_20261201_155741.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155746.jpg",
+      "to": "IMG_20261201_155756.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155759.jpg",
+      "to": "IMG_20261201_155759.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155806.jpg",
+      "to": "IMG_20261201_155819.jpg"
+    },
+    {
+      "class": "ANN Quiz 3",
+      "from": "IMG_20261201_155824.jpg",
+      "to": "IMG_20261201_155824.jpg"
+    },
+    {
+      "class": "Tools Quiz 2",
+      "from": "IMG_20261201_155827.jpg",
+      "to": "IMG_20261201_155835.jpg"
+    }
+  ]
+}

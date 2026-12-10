@@ -1,0 +1,26 @@
+{
+  "groups": [
+    {
+      "name": "Machine Learning Math Review",
+      "why": "All pages contain handwritten notes on machine learning concepts, mathematical equations, and optimization topics like gradient descent, batch normalization, and Adam optimizers."
+    },
+    {
+      "name": "Deep Learning Model Design & Analysis",
+      "why": "Pages discuss neural network architectures (CNN, ResNet), convolutional layers, pooling, and model parameters like input/output shapes and receptive fields."
+    },
+    {
+      "name": "Data Preprocessing & Signal Processing",
+      "why": "Some pages focus on data splitting rules, preprocessing steps, filter calculations, and handling of signals like EEG or EMG data."
+    },
+    {
+      "name": "Exam Notes & Quizzes",
+      "why": "Several entries are clearly exam preparation materials, including quizzes, quiz solutions, and study notes for courses like Data Science/Python Pandas and AI/Data Science."
+    },
+    {
+      "name": "SQL & Data Analysis",
+      "why": "Some pages cover data analysis topics such as merge operations, group summaries, pivot tables, and SQL masking in spreadsheets."
+    }
+  ],
+  "_model": "lfm3-vl:latest",
+  "_think": "off"
+}

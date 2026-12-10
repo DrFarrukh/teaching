@@ -1,0 +1,26 @@
+{
+  "groups": [
+    {
+      "name": "Physics Notes",
+      "why": "Contains multiple pages with physics-related content including gradient injection, weight decay, BN layer placement, spatial O/P size checks, convolutional neural network (CNN) architecture, Mel spectrogram analysis, and SEMG (stochastic and charge changes) analysis. All pages discuss physics concepts, mathematical derivations, and engineering applications relevant to physics education."
+    },
+    {
+      "name": "CNN & Deep Learning Notes",
+      "why": "Pages focus on convolutional neural networks, deep learning architectures, and optimization techniques. Includes detailed discussions of CNN layers (e.g., nn.Conv2d, nn.BatchNorm2d), gradient propagation in ResNet, Adam and Batch Normalization, parameter count calculations, and specific CNN configurations like 224x224x3 inputs with max pooling operations. Multiple pages cover CNN implementation, optimization challenges, and performance comparisons."
+    },
+    {
+      "name": "Machine Learning & ML Notes",
+      "why": "Pages address machine learning concepts such as Adam and L2 weight decay, batch normalization, bias cancellation, and parameter count calculations. Includes discussions of neural network architectures (E2CNN, ResNet), optimization degradation, overfitting, and parameter reduction techniques. Specific pages cover Adam variants, BatchNorm calculations, and CNN parameter comparisons."
+    },
+    {
+      "name": "Data Validation & SQL Notes",
+      "why": "Pages focus on data validation, database queries, and SQL-style exercises. Include questions about Boolean masks for non-negative TRANSPORT values, token interpretation (e.g., '1,250' -> 1250, 'bad' -> NaN, '0' -> 0, '-2' -> NaN), group summaries, and aggregation concepts. Pages discuss data cleaning, join operations, and group mean calculations relevant to database management systems."
+    },
+    {
+      "name": "Exam & Quiz Answers",
+      "why": "Pages contain handwritten exam answers and quiz solutions for various exams and quizzes. Include detailed explanations for questions on data validation, group summaries, and neural network performance comparisons. Pages provide step-by-step reasoning for multiple-choice questions and numerical calculations related to machine learning and data processing tasks."
+    }
+  ],
+  "_model": "lfm3-omni",
+  "_think": "off"
+}

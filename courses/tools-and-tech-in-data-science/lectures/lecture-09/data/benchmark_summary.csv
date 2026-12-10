@@ -1,0 +1,11 @@
+model,params,extraction_mode,clustering,throughput_s_per_page,ann_vs_tools_acc_pct,notes
+lfm3-vl,1.7B,agnostic,TF-IDF+kmeans,3.0,98,best speed/accuracy tradeoff
+qwen3.5:4b,4.7B,agnostic,TF-IDF+kmeans,10.0,100,best accuracy; some malformed JSON
+lfm3-omni,2.2B,agnostic,TF-IDF+kmeans,4.0,83,verbose prose hurts TF-IDF
+lfm3-vl,1.7B,targeted 3-class v1,LLM,3.0,0,'Quiz 2' label collision
+lfm3-vl,1.7B,targeted 3-class v2 (+unclear),LLM,3.0,0,unclear used 1/117 times
+lfm3-omni,2.2B,targeted 3-class,LLM,4.0,33,hallucinated runs (n=190)
+lfm3-vl,1.7B,agnostic,LLM think=off,3.0,,"5 topic tags, 0 assignments"
+qwen3.5:4b,4.7B,agnostic,LLM think=off,10.0,,"2 groups, 116/117 assigned"
+lfm3-omni,2.2B,agnostic,LLM think=off,4.0,,"5 groups incl. 'Physics', 0 assignments"
+all,-,any,LLM think=on,,,empty or truncated by length (8k tokens spent thinking)
