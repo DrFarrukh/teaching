@@ -1,0 +1,33 @@
+{
+  "title": "CS-808 Lecture 8 \u2014 Real Islamabad AQI + Airport Weather Raw Inputs",
+  "provenance": "Real observations from Pak-EPA daily monitor and Meteostat Station 41571 (Islamabad Airport). Zero synthetic values in main modeling tables.",
+  "prepared_on": "2026-11-26",
+  "window": {
+    "start": "2018-05-17",
+    "end": "2026-08-31",
+    "calendar_days": 3029
+  },
+  "files": {
+    "epa_daily.csv": {
+      "rows": 2555,
+      "sha256": "c7ef14067d6e55dfcb14d7d1ccd023b25a85b9a3ae11a38c72cb7e28791ca7b5"
+    },
+    "meteostat_daily_weather.csv": {
+      "rows": 2946,
+      "sha256": "13dc18a791246a10f2516161be997e3bed79c448c6cca654f81b877deb83549f"
+    },
+    "islamabad_aqi.duckdb": {
+      "tables": {
+        "epa_daily": 2555,
+        "airport_weather": 2946
+      },
+      "sha256": "a49b85372456050f9defc283c4b1f3bcc3dc452f7c501b3412cf10bbcd4e3797"
+    }
+  },
+  "caveats": [
+    "Single urban EPA monitor; not a city-wide exposure surface.",
+    "Airport weather (Meteostat 41571) is measured at a separate location.",
+    "489 calendar days have missing PM2.5 (15 nulls + 474 absent dates); never zero-fill.",
+    "2026 record ends on 31 August (partial year); 2024 covers 181 winter-heavy days."
+  ]
+}

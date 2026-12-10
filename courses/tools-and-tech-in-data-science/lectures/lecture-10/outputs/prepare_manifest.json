@@ -1,0 +1,9 @@
+{
+  "rows": 2540,
+  "date_min": "2018-05-17",
+  "date_max": "2026-08-31",
+  "positive_rate": 0.2051,
+  "epa_sha256": "c7ef14067d6e55dfcb14d7d1ccd023b25a85b9a3ae11a38c72cb7e28791ca7b5",
+  "weather_sha256": "13dc18a791246a10f2516161be997e3bed79c448c6cca654f81b877deb83549f",
+  "features_sha256": "232b070d72367da983436ed6b289a07374901805d26b6e52e7befffe85a47b64"
+}
