@@ -22,3 +22,7 @@ Lecture slides, notebooks and data. Each notebook is saved with its outputs; the
 ## Semester Project
 
 - [Semester Project: End-to-End Reproducible Pipeline & Interactive Dashboard](project/README.md) ([Web page](https://drfarrukh.github.io/teaching/courses/tools-and-tech-in-data-science/project/)) — teams of 2–3; locally reproducible data product (no paper); due **Friday 11 December 2026, 23:59 PKT** (Week 15 Peer Audit, Live Demo & Viva). [Starter repo](project/CS808_Project_Starter/) · [Download ZIP](project/CS808_Project_Starter.zip).
+
+## Standalone Study Notes
+
+- [Model / System Cards, Monitoring & Deployment Risks (PDF, 2 pages)](study-notes/CS808_Study_Notes_System_Cards_Deployment.pdf) — required reading handout covering System Card sections, serving-time input validation & pipeline bundling, drift monitoring signals, and operational/ethical red flags.
